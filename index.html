@@ -775,10 +775,10 @@ const ICONS={
 const TABS=[["echoes","Echoes",52,44],["roots","Roots",190,37],["relics","Relics",321,38]];
 function drawBar(active,h){const b=$("bar");b.style.top=(917-h)+"px";b.style.height=h+"px";
   b.innerHTML=TABS.map(([k,n,x,w])=>`<button class="tab" data-k="${k}" style="left:${x}px;width:${w}px" aria-label="${n}"${k===active?' aria-current="page"':''}><svg width="28" height="28" viewBox="0 0 24 24" style="position:absolute;left:${(w-28)/2}px;top:2px">${ICONS[k].replace(/CLR/g,k===active?'url(#iconG)':'#535642')}</svg><span>${n.toUpperCase()}</span></button>`).join("");
-  b.querySelectorAll(".tab").forEach(t=>t.onclick=()=>go(t.dataset.k==="echoes"?"cap":t.dataset.k==="roots"?"roots":"relics"));
+  b.querySelectorAll(".tab").forEach(t=>t.onclick=()=>(t.dataset.k==="echoes"?startCheckin():go(t.dataset.k==="roots"?"cap":"relics")));
   // offset so the bar's tabs always sit at y=837
   b.querySelectorAll(".tab").forEach(t=>t.style.top=(837-(917-h))+"px");}
-const BAR={gdn:["echoes",100],mem:["relics",100],snd:null,cap:["echoes",100],rec:["echoes",100],unp:["echoes",100],a1:["echoes",100],a2:["echoes",100],rest:["echoes",100],sav:["echoes",100],roots:["roots",100],rootS:["roots",100],rootE:["roots",100],relics:["relics",100],ck1:null,ck2:null,ck3:null,ck4:null,ck5:null,lockS:null};
+const BAR={gdn:["roots",100],mem:["relics",100],snd:null,cap:["roots",100],rec:["echoes",100],unp:["echoes",100],a1:["echoes",100],a2:["echoes",100],rest:["echoes",100],sav:["echoes",100],roots:["roots",100],rootS:["roots",100],rootE:["roots",100],relics:["relics",100],ck1:null,ck2:null,ck3:null,ck4:null,ck5:null,lockS:null};
 function go(id){
   document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));
   const bc=BAR[id];if(bc){$("bar").style.display="";drawBar(bc[0],bc[1]);}else $("bar").style.display="none";
