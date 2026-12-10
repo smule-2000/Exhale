@@ -552,6 +552,13 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
 #ntf em{font:400 13px/16px var(--sans)}
 #demoDot{display:none!important}
 .sb{height:54px}
+
+/* underline tabs */
+.vseg{display:flex;gap:0;margin-top:24px;border-bottom:1px solid rgba(22,59,105,.14)}
+.vseg button{flex:1;background:none!important;border-radius:0;height:52px;min-height:52px;line-height:52px;padding:0;font:400 16px/52px var(--sans);color:#475b73;position:relative;box-shadow:none}
+.vseg button.on{color:#0f62fe;font-weight:600;background:none!important}
+.vseg button.on::after{content:"";position:absolute;left:16px;right:16px;bottom:-1px;height:2px;background:#0f62fe;border-radius:2px}
+.vseg button:active{filter:none;opacity:.7}
 </style>
 </head>
 <body>
@@ -565,7 +572,7 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
     <h1 class="vh" id="vH">Gentler days are adding up</h1>
     <p class="vs" id="vS"></p>
     <div class="vchart" id="vChart" role="img" aria-label="Your mood over time. Tap or drag a day to see it."><svg id="vLine" viewBox="0 0 364 232" width="364" height="232"></svg><div id="vDots"></div></div>
-    <div class="vseg" id="vSeg"><button class="on" data-n="7">7 days</button><button data-n="14">14 days</button></div>
+    <div class="vseg" id="vSeg"><button data-n="3">3 days</button><button class="on" data-n="7">7 days</button><button data-n="14">14 days</button></div>
     <div class="vcard" id="vCard"></div>
     <div class="vsec"><h4>How your days have felt</h4><div id="vMix"></div></div>
     <div class="vsec"><h4>What’s weighing most</h4><div id="vImp"></div></div>
@@ -1140,7 +1147,7 @@ function renderViz(keepSel){const all=vDays();const days=all.slice(VN-vRange);if
  $("vLine").innerHTML=`<defs><linearGradient id="vlg" x1="0" x2="1"><stop offset="0" stop-color="#8a3ffc"/><stop offset=".38" stop-color="#0f62fe"/><stop offset=".7" stop-color="#007d79"/><stop offset="1" stop-color="#d02670"/></linearGradient></defs>
  <path d="${path}" fill="none" stroke="url(#vlg)" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>`;
  const sz=vRange===7?54:34,big=vRange===7?96:70;
- $("vDots").innerHTML=days.map((d,i)=>`<div class="vd${i===vSel?" sel":""}" data-i="${i}" style="left:${xs[i]}px;top:${ys[i]}px;width:${i===vSel?big:sz}px;height:${i===vSel?big:sz}px"><img alt="" src="mood/m${d.idx}.png"></div><span class="vdl${i===vSel?" sel":""}" style="left:${xs[i]}px">${vRange===7||i%2===(days.length-1)%2?d.d.toLocaleDateString([],{weekday:"short"}).slice(0,vRange===7?3:1):""}</span>`).join("");
+ $("vDots").innerHTML=days.map((d,i)=>`<div class="vd${i===vSel?" sel":""}" data-i="${i}" style="left:${xs[i]}px;top:${ys[i]}px;width:${i===vSel?big:sz}px;height:${i===vSel?big:sz}px"><img alt="" src="mood/m${d.idx}.png"></div><span class="vdl${i===vSel?" sel":""}" style="left:${xs[i]}px">${vRange<=7||i%2===(days.length-1)%2?d.d.toLocaleDateString([],{weekday:"short"}).slice(0,vRange<=7?3:1):""}</span>`).join("");
  const mean=a=>a.reduce((x,y)=>x+y.idx,0)/a.length,h=Math.floor(days.length/2);const diff=mean(days.slice(h))-mean(days.slice(0,h));
  const tc={};days.forEach(d=>d.imp.forEach(t=>tc[t]=(tc[t]||0)+1));const top1=Object.entries(tc).sort((a,b)=>b[1]-a[1])[0];
  $("vH").textContent=diff>.5?"Gentler days are adding up":diff<-.5?"A heavier stretch, and you’re still showing up":"Steady, with ups and downs";
