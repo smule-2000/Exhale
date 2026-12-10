@@ -340,7 +340,7 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
 .ck h2{position:absolute;left:28px;right:28px;text-align:center;font:600 24px/32px var(--sans);color:#163b69}
 .ck .q{position:absolute;left:28px;right:28px;font:600 18px/26px var(--sans);color:#163b69}
 .ck .vis{position:absolute;display:grid;place-items:center;pointer-events:none}
-.ck .blob{width:100%;height:100%;animation:ckB 6s ease-in-out infinite;transition:filter .5s}
+.ck .blob{width:100%;height:100%;object-fit:contain;animation:ckB 6s ease-in-out infinite;-webkit-mask-image:radial-gradient(closest-side,#000 68%,transparent 100%);mask-image:radial-gradient(closest-side,#000 68%,transparent 100%)}
 @keyframes ckB{50%{transform:scale(1.045)}}
 .ck .track{position:absolute;left:28px;width:346px;height:54px;border-radius:10px;touch-action:none;cursor:pointer;background:linear-gradient(90deg,rgba(138,63,252,.26),rgba(15,98,254,.26) 37.5%,rgba(0,125,121,.26) 70.7%,rgba(208,38,112,.26)),rgba(255,255,255,.2)}
 .ck .thumb{position:absolute;top:7px;left:7px;width:40px;height:40px;border-radius:8px;background:#fff;box-shadow:0 1px 4px rgba(22,59,105,.25);transition:box-shadow .2s}
@@ -531,7 +531,7 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
   <div class="eyebrow" style="top:80px">Breathe in</div>
   <h2 style="top:110px">How are you right now?</h2>
   <div class="eyebrow" style="top:152px;font-size:13px">Take a moment just for you.</div>
-  <div class="vis" style="left:78px;top:196px;width:244px;height:244px" id="ck1v"></div>
+  <div class="vis" style="left:79px;top:206px;width:244px;height:227px" id="ck1v"></div>
   <h2 id="ck1lbl" style="top:455px">Find your feeling</h2>
   <div class="track" id="ck1t" style="top:508px" role="slider" aria-label="Mood" aria-valuemin="0" aria-valuemax="100" tabindex="0"><div class="thumb" id="ck1th"></div></div>
   <div class="rng" style="top:572px"><span>Very unpleasant</span><span>Very pleasant</span></div>
@@ -541,8 +541,8 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
 
 <section class="scr ck" id="ck2" aria-label="Check in, name it"><div class="sheet2">
   <button class="x back" id="ck2b" aria-label="Back"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 5L7.5 11l6 6"/></svg></button><button class="x close" id="ck2x" aria-label="Close"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="2" stroke-linecap="round"><path d="M5 5l12 12M17 5L5 17"/></svg></button>
-  <div class="vis" style="left:145px;top:56px;width:112px;height:112px" id="ck2v"></div>
-  <h2 class="ckm" style="top:184px">Slightly unpleasant</h2>
+  <div class="vis" style="left:111px;top:50px;width:180px;height:132px" id="ck2v"></div>
+  <h2 class="ckm" style="top:192px">Slightly unpleasant</h2>
   <div class="eyebrow" style="top:236px;text-align:left;left:28px;font-size:12px;letter-spacing:.1em">1 of 3 · Name it</div>
   <div class="q" style="top:262px">What best describes this feeling?</div>
   <div class="chips" id="ck2c" style="top:306px"></div>
@@ -552,8 +552,8 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
 
 <section class="scr ck" id="ck3" aria-label="Check in, what matters"><div class="sheet2">
   <button class="x back" id="ck3b" aria-label="Back"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 5L7.5 11l6 6"/></svg></button><button class="x close" id="ck3x" aria-label="Close"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="2" stroke-linecap="round"><path d="M5 5l12 12M17 5L5 17"/></svg></button>
-  <div class="vis" style="left:145px;top:56px;width:112px;height:112px" id="ck3v"></div>
-  <h2 class="ckm" style="top:184px">Slightly unpleasant</h2>
+  <div class="vis" style="left:111px;top:50px;width:180px;height:132px" id="ck3v"></div>
+  <h2 class="ckm" style="top:192px">Slightly unpleasant</h2>
   <div class="eyebrow" style="top:236px;text-align:left;left:28px;font-size:12px;letter-spacing:.1em">2 of 3 · Notice it</div>
   <div class="q" style="top:262px">What’s having the biggest impact on you?</div>
   <div class="chips" id="ck3c" style="top:318px"></div>
@@ -563,8 +563,8 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
 
 <section class="scr ck" id="ck4" aria-label="Check in, note"><div class="sheet2">
   <button class="x back" id="ck4b" aria-label="Back"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 5L7.5 11l6 6"/></svg></button><button class="x close" id="ck4x" aria-label="Close"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="2" stroke-linecap="round"><path d="M5 5l12 12M17 5L5 17"/></svg></button>
-  <div class="vis" style="left:145px;top:56px;width:112px;height:112px" id="ck4v"></div>
-  <h2 class="ckm" style="top:184px">Slightly unpleasant</h2>
+  <div class="vis" style="left:111px;top:50px;width:180px;height:132px" id="ck4v"></div>
+  <h2 class="ckm" style="top:192px">Slightly unpleasant</h2>
   <div class="eyebrow" style="top:236px;text-align:left;left:28px;font-size:12px;letter-spacing:.1em">3 of 3 · Let it out</div>
   <div class="q" style="top:262px">Want to put it into words?</div>
   <div class="hint" style="top:298px;text-align:left;left:28px;right:28px;font-size:15px;line-height:22px">There’s no right way to feel as a parent. A few words are enough.</div>
@@ -576,7 +576,7 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
 <section class="scr ck" id="ck5" aria-label="Check in, logged"><div class="sheet2 flat" style="background:linear-gradient(180deg,#e3ebf6,#c6d8f3)">
   <div class="eyebrow" style="top:22px;left:16px;text-align:left;text-transform:none;font-size:14px">Breathe in</div>
   <button class="x close" id="ck5x" aria-label="Close"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="2" stroke-linecap="round"><path d="M5 5l12 12M17 5L5 17"/></svg></button>
-  <div class="vis" style="left:106px;top:150px;width:200px;height:200px" id="ck5v"></div>
+  
   <h2 style="top:376px">✓ Logged</h2>
   <div class="logd" style="top:424px;font:600 20px/28px var(--sans);color:#163b69">Your feelings belong here.</div>
   <div class="logd" style="top:466px;font:400 16px/24px var(--sans);color:#475b73" id="ck5s">A small check-in. A little more understanding.</div>
@@ -1096,17 +1096,16 @@ const MOODS=["Very unpleasant","Unpleasant","Slightly unpleasant","Mostly neutra
 const CKFEEL=["Angry","Anxious","Scared","Overwhelmed","Ashamed","Embarrassed","Frustrated","Annoyed","Jealous","Stressed","Worried","Guilty","Surprised","Hopeless","Irritated","Lonely","Discouraged","Disappointed","Drained","Sad"];
 const IMPACT=["Health","Fitness","Self-care","Hobbies","Identity","Spirituality","Community","Family","Friends","Partner","Parenting","Money","Tasks","Work","Education"];
 const CK={m:null,f:new Set(),i:new Set(),n:""};
-function blobSVG(){const id="bg"+Math.random().toString(36).slice(2,6);
- const L=[[.52,1,.98],[.62,.86,.7],[.72,.72,.56],[.82,.56,.42],[.9,.4,.3]];
- return `<svg class="blob" viewBox="0 0 244 244"><defs><radialGradient id="${id}" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#9ec3ff"/><stop offset=".55" stop-color="#2f7bff"/><stop offset="1" stop-color="#0f4fe0"/></radialGradient><filter id="${id}f" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter></defs>
- <ellipse cx="122" cy="196" rx="86" ry="22" fill="#0f62fe" opacity=".28" filter="url(#${id}f)"/>
- ${[0,1,2,3,4].map(i=>{const y=170-i*20,rx=104-i*17,ry=34-i*3;return `<ellipse cx="122" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${id})" opacity="${.5+i*.12}" stroke="rgba(255,255,255,.7)" stroke-width="1.2"/>`}).join("")}
- <ellipse cx="122" cy="82" rx="18" ry="7" fill="#d6e6ff" opacity=".9"/></svg>`;}
-function drawBlobs(){["ck1v","ck2v","ck3v","ck4v","ck5v"].forEach(i=>{const e=$(i);if(e)e.innerHTML=blobSVG();});}
-function moodHue(){const v=CK.m==null?3.5:(CK.i7==null?3.5:CK.i7);const deg=(v-2)*-4;document.querySelectorAll(".ck .blob").forEach(b=>b.style.filter=`hue-rotate(${deg}deg)`);}
+const MG=[["#dfebed", "#c3e1e6"], ["#e3ede4", "#cbe6d3"], ["#dfede8", "#c1e3db"], ["#dfebf2", "#cbe1ee"], ["#e9e3f5", "#dccff5"], ["#ede4f3", "#e6ccf3"], ["#f6e3ec", "#f2cbdf"], ["#eee4ef", "#e4cceb"]];
+function blobSVG(i){const src="mood/"+(i==null?"mstart":"m"+i)+".png";return `<img class="blob" alt="" src="${src}">`;}
+function paintMood(){const i=CK.i7;const g=i==null?["#e3ebf6","#c6d8f3"]:MG[i];
+ document.querySelectorAll(".ck .sheet2:not(.flat)").forEach(e=>e.style.background=`linear-gradient(180deg,${g[0]},${g[1]})`);
+ ["ck1v","ck2v","ck3v","ck4v"].forEach(id=>{const e=$(id);if(e)e.innerHTML=blobSVG(i);});}
+function drawBlobs(){paintMood();}
+function moodHue(){paintMood();}
 function setMood(v){CK.m=v;const i=Math.round(v/100*7);const tr=$("ck1t"),th=$("ck1th");
  th.style.left=(7+(v/100)*(346-54))+"px";$("ck1lbl").textContent=MOODS[i];tr.setAttribute("aria-valuenow",Math.round(v));
- const n=$("ck1n");n.disabled=false;n.textContent="Next";document.querySelectorAll(".ckm").forEach(h=>h.textContent=MOODS[i]);CK.i7=i;moodHue();}
+ const n=$("ck1n");n.disabled=false;n.textContent="Next";document.querySelectorAll(".ckm").forEach(h=>h.textContent=MOODS[i]);const ch=CK.i7!==i;CK.i7=i;if(ch||true)paintMood();}
 (()=>{const tr=$("ck1t");let drag=false;
  const at=e=>{const r=tr.getBoundingClientRect();const k=r.width/346;const x=(e.clientX-r.left)/k;setMood(Math.max(0,Math.min(100,(x-27)/(346-54)*100)));};
  tr.addEventListener("pointerdown",e=>{drag=true;tr.setPointerCapture(e.pointerId);tr.classList.add("hit");at(e);});
@@ -1117,7 +1116,7 @@ function chips(host,list,set,sq){const h=$(host);h.innerHTML=list.map(x=>`<butto
  h.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const x=b.textContent;set.has(x)?set.delete(x):set.add(x);b.classList.toggle("on");b.setAttribute("aria-pressed",set.has(x));});}
 function startCheckin(){CK.m=null;CK.f.clear();CK.i.clear();CK.n="";$("ck4t").value="";$("ck4c").textContent="0 / 1,000";
  $("ck1lbl").textContent="Find your feeling";$("ck1th").style.left="7px";$("ck1n").disabled=true;$("ck1n").textContent="Slide to choose a mood";
- drawBlobs();moodHue();chips("ck2c",CKFEEL,CK.f,false);chips("ck3c",IMPACT,CK.i,true);go("ck1");}
+ CK.i7=null;paintMood();chips("ck2c",CKFEEL,CK.f,false);chips("ck3c",IMPACT,CK.i,true);go("ck1");}
 $("ckStart").onclick=()=>go("lockS");$("lockBack").onclick=()=>go("cap");$("lockOpen").onclick=startCheckin;
 const ckEnd=()=>go("cap");
 ["ck1x","ck2x","ck3x","ck4x","ck5x","ck1s"].forEach(i=>$(i).onclick=ckEnd);
