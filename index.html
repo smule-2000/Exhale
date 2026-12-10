@@ -419,6 +419,47 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
 #cap #capStart{background:#0f62fe;color:#fff;border-radius:4px;font:600 16px/24px var(--sans);text-transform:none;letter-spacing:0;display:grid;place-items:center}
 #cap #capType{color:#0f62fe;font:600 14px/36px var(--sans);text-transform:none;letter-spacing:0}
 .vizon .sb b{color:#161616}
+
+#cap .vscroll{position:absolute;left:0;top:0;width:412px;height:817px;overflow-y:auto;overflow-x:hidden;padding:78px 24px 120px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#cap .vscroll::-webkit-scrollbar{display:none}
+#cap .vscroll>*{position:relative}
+#cap .veye{position:relative!important;left:auto;top:auto}
+#cap .vh,#cap .vs,#cap .vchart,#cap .vseg,#cap .vcard{position:relative;left:auto;top:auto}
+#cap .vh{margin:12px 0 0;width:auto}
+#cap .vs{margin:8px 0 0;width:auto}
+#cap .vchart{margin-top:18px;width:364px}
+#cap .vseg{margin-top:6px}
+#cap .vcard{margin-top:14px;width:364px;height:auto;min-height:150px}
+#cap .ckLink{z-index:6;box-shadow:0 2px 10px rgba(22,59,105,.15)!important}
+.vsec{margin-top:18px;border-radius:10px;background:rgba(255,255,255,.5);padding:16px 18px 18px}
+.vsec h4{font:600 15px/22px var(--sans);color:#163b69;margin:0 0 12px;text-transform:none;letter-spacing:0}
+.vbar{display:flex;align-items:center;gap:10px;margin-top:9px;font:400 13px/18px var(--sans);color:#26374d}
+.vbar span.l{width:92px;flex:none}
+.vbar i{display:block;height:12px;border-radius:6px;background:#0f62fe;min-width:6px;transition:width .5s var(--ease)}
+.vbar b{font:600 12px/18px var(--sans);color:#475b73;margin-left:2px}
+.vmix{display:flex;height:34px;border-radius:8px;overflow:hidden}
+.vmix div{display:flex;align-items:center;justify-content:center}
+.vmix img{height:30px}
+.vleg{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font:400 12px/16px var(--sans);color:#475b73}
+.vleg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.vtod{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.vtod div{border-radius:8px;padding:10px 6px 8px;text-align:center;background:rgba(255,255,255,.55)}
+.vtod img{width:40px;height:40px;object-fit:contain;display:block;margin:0 auto 4px;-webkit-mask-image:radial-gradient(closest-side,#000 66%,transparent 100%);mask-image:radial-gradient(closest-side,#000 66%,transparent 100%)}
+.vtod small{display:block;font:400 11px/14px var(--sans);color:#475b73}.vtod b{display:block;font:600 12px/16px var(--sans);color:#163b69}
+.vimp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vimp span{border-radius:20px;background:rgba(15,98,254,var(--a));color:#163b69;display:inline-grid;place-items:center;font:600 13px/16px var(--sans);padding:0 14px;height:var(--h)}
+.vnote{margin:14px 0 0;text-align:center;font:400 12px/16px var(--sans);color:#475b73}
+.vlink{display:block;margin:30px auto 0;background:none;font:400 14px/20px var(--sans)!important;color:#0f62fe;text-decoration:underline;text-underline-offset:3px;text-transform:none!important;letter-spacing:0!important;padding:8px}
+#gdn .gback{position:absolute;left:16px;top:62px;width:44px;height:44px;border-radius:22px;background:rgba(255,255,255,.4);display:grid;place-items:center;z-index:5}
+#gdn .vh{position:absolute;left:24px;width:364px;font:600 26px/32px var(--sans);color:#163b69;margin:0}
+#gdn .vs{position:absolute;left:24px;width:364px;font:400 15px/22px var(--sans);color:#475b73;margin:0}
+.gfield{position:absolute;left:0;top:190px;width:412px;height:520px}
+.gb{position:absolute;transform:translate(-50%,-50%);transition:transform .4s var(--ease);animation:gfl 7s ease-in-out infinite;cursor:pointer}
+.gb img{width:100%;height:100%;object-fit:contain;display:block;-webkit-mask-image:radial-gradient(closest-side,#000 66%,transparent 100%);mask-image:radial-gradient(closest-side,#000 66%,transparent 100%)}
+.gb.sel{z-index:3;transform:translate(-50%,-50%) scale(1.25)}
+@keyframes gfl{50%{margin-top:-6px}}
+#gdn .gcard{position:absolute;left:24px;top:712px;width:364px;height:auto;min-height:0;padding:12px 18px}
+#gdn .gcard h3{margin:2px 0 0}
 </style>
 </head>
 <body>
@@ -427,15 +468,29 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
 <!-- ========== 1. VOICE CAPTURE (Refined 1 · Voice capture, 1:95) ========== -->
 <section class="scr on viz" id="cap" aria-label="Home, your mood over time">
   <div class="vbg" id="vbg1"></div><div class="vbg" id="vbg2"></div>
-  <div class="veye" id="vEye">YOUR LAST 7 DAYS</div>
   <button class="ckLink" id="ckStart" aria-label="Quick mood check-in">Check in</button>
-  <h1 class="vh" id="vH">Gentler days are adding up</h1>
-  <p class="vs" id="vS"></p>
-  <div class="vchart" id="vChart" role="img" aria-label="Your mood over time. Tap or drag a day to see it."><svg id="vLine" viewBox="0 0 364 232" width="364" height="232"></svg><div id="vDots"></div></div>
-  <div class="vseg" id="vSeg"><button class="on" data-n="7">7 days</button><button data-n="14">14 days</button></div>
-  <div class="vcard" id="vCard"></div>
-  <button class="a" id="capStart" style="left:24px;top:700px;width:364px;height:50px">Say it out loud</button>
-  <button class="t tl" id="capType" style="left:24px;top:761px;width:364px;height:36px;font-size:14px;line-height:36px;text-align:center">Type quietly instead</button>
+  <div class="vscroll" id="vScroll">
+    <div class="veye" id="vEye">YOUR LAST 7 DAYS</div>
+    <h1 class="vh" id="vH">Gentler days are adding up</h1>
+    <p class="vs" id="vS"></p>
+    <div class="vchart" id="vChart" role="img" aria-label="Your mood over time. Tap or drag a day to see it."><svg id="vLine" viewBox="0 0 364 232" width="364" height="232"></svg><div id="vDots"></div></div>
+    <div class="vseg" id="vSeg"><button class="on" data-n="7">7 days</button><button data-n="14">14 days</button></div>
+    <div class="vcard" id="vCard"></div>
+    <div class="vsec"><h4>How your days have felt</h4><div id="vMix"></div></div>
+    <div class="vsec"><h4>Time of day</h4><div id="vTod"></div></div>
+    <div class="vsec"><h4>What’s weighing most</h4><div id="vImp"></div></div>
+    <div class="vsec"><h4>Feelings that keep coming up</h4><div id="vFeel"></div></div>
+    <p class="vnote">Sample data is shown until you check in.</p>
+    <button class="vlink" id="vGarden">View your mood garden</button>
+  </div>
+</section>
+<section class="scr viz" id="gdn" aria-label="Your mood garden">
+  <div class="vbg" id="gbg"></div>
+  <button class="x gback" id="gdnB" aria-label="Back"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M13.5 5L7.5 11l6 6"/></svg></button>
+  <h1 class="vh" style="top:96px">Your mood garden</h1>
+  <p class="vs" style="top:136px" id="gdnS">Every check-in, grown over two weeks. Tap one to revisit it.</p>
+  <div class="gfield" id="gdnF"></div>
+  <div class="vcard gcard" id="gdnC"></div>
 </section>
 
 <!-- ========== 2. RECORDING (1:123) ========== -->
@@ -723,7 +778,7 @@ function drawBar(active,h){const b=$("bar");b.style.top=(917-h)+"px";b.style.hei
   b.querySelectorAll(".tab").forEach(t=>t.onclick=()=>go(t.dataset.k==="echoes"?"cap":t.dataset.k==="roots"?"roots":"relics"));
   // offset so the bar's tabs always sit at y=837
   b.querySelectorAll(".tab").forEach(t=>t.style.top=(837-(917-h))+"px");}
-const BAR={mem:["relics",100],snd:null,cap:["echoes",100],rec:["echoes",100],unp:["echoes",100],a1:["echoes",100],a2:["echoes",100],rest:["echoes",100],sav:["echoes",100],roots:["roots",100],rootS:["roots",100],rootE:["roots",100],relics:["relics",100],ck1:null,ck2:null,ck3:null,ck4:null,ck5:null,lockS:null};
+const BAR={gdn:["echoes",100],mem:["relics",100],snd:null,cap:["echoes",100],rec:["echoes",100],unp:["echoes",100],a1:["echoes",100],a2:["echoes",100],rest:["echoes",100],sav:["echoes",100],roots:["roots",100],rootS:["roots",100],rootE:["roots",100],relics:["relics",100],ck1:null,ck2:null,ck3:null,ck4:null,ck5:null,lockS:null};
 function go(id){
   document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));
   const bc=BAR[id];if(bc){$("bar").style.display="";drawBar(bc[0],bc[1]);}else $("bar").style.display="none";
@@ -776,10 +831,10 @@ function bars(n,h,seed,color,w){let o="";for(let i=0;i<n;i++){const v=Math.abs(M
 let recFrom=null,pendingDur=0;
 function barcode(n){let x=0,h="",k=n;while(x<316){k=(k*9301+49297)%233280;const w=1+(k%4);h+=`<rect x="${x}" y="0" width="${w}" height="36" fill="#2b1c29"/>`;x+=w+1+(k%3);}return `<svg width="316" height="36" viewBox="0 0 316 36">${h}</svg>`;}
 function openUnpack(){$("unpTime").textContent=new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});$("unpDate").textContent=fmtDU(Date.now());const r=$("unpRec");if(pendingDur>0){r.textContent="Voice note attached · "+fmtDur(pendingDur);r.style.opacity=1;}else r.style.opacity=0;go("unp");}
-$("capStart").onclick=()=>{recFrom=null;startRec();};
+window.openRecord=()=>{recFrom=null;startRec();};
 $("tRec").onclick=()=>{recFrom="unp";startRec();};
 let pendingAtt=[],attKind="img";$("tImg").onclick=()=>{attKind="img";$("fileIn").click();};$("tDoc").onclick=()=>{attKind="doc";$("fileIn").click();};
-$("capType").onclick=()=>{$("unpText").value="";pendingDur=0;pendingAtt=[];openUnpack();};
+window.openType=()=>{$("unpText").value="";pendingDur=0;pendingAtt=[];openUnpack();};
 
 
 /* ---------- 2. recording ---------- */
@@ -1172,6 +1227,32 @@ function renderViz(keepSel){const all=vDays();const days=all.slice(VN-vRange);if
  const up=()=>drag=false;ch.addEventListener("pointerup",up);ch.addEventListener("pointercancel",up);
  $("vSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{vRange=+b.dataset.n;vSel=null;renderViz(false);});})();
 renderViz();
+
+
+/* ---------- home sections + garden ---------- */
+const GCOL=["#007d79","#2f9e6a","#3da38f","#4a90c2","#8a6bf0","#a56bd8","#e0559a","#b57acb"];
+function renderSections(days){
+ const n=days.length;const cnt=Array(8).fill(0);days.forEach(d=>cnt[d.idx]++);
+ $("vMix").innerHTML=`<div class="vmix">${cnt.map((c,i)=>c?`<div style="flex:${c};background:${MG[i][1]}" title="${MOODS[i]}"><img alt="" src="mood/m${i}.png"></div>`:"").join("")}</div><div class="vleg">${cnt.map((c,i)=>c?`<span><i style="background:${GCOL[i]}"></i>${MOODS[i]} · ${c}</span>`:"").join("")}</div>`;
+ const buckets=[["Morning",5,12],["Afternoon",12,17],["Evening",17,22],["Night",22,29]];
+ const hr=t=>{const m=/(\d+):(\d+)\s*(AM|PM)?/i.exec(t||"");if(!m)return 20;let h=+m[1]%12;if(/pm/i.test(m[3]||""))h+=12;if(!m[3]&&+m[1]<12&&false)h=+m[1];return h;};
+ $("vTod").innerHTML=`<div class="vtod">${buckets.map(([nm,a,b])=>{const set=days.filter(d=>{let h=hr(d.time);if(h<5)h+=24;return h>=a&&h<b;});if(!set.length)return `<div><small>${nm}</small><b>–</b></div>`;const av=set.reduce((x,y)=>x+y.idx,0)/set.length;const i=Math.round(av);return `<div><img alt="" src="mood/m${i}.png"><small>${nm}</small><b>${MOODS[i].replace("Slightly ","Sl. ")}</b></div>`;}).join("")}</div>`;
+ const tc={},fc={};days.forEach(d=>{d.imp.forEach(t=>tc[t]=(tc[t]||0)+1);d.feel.forEach(t=>fc[t]=(fc[t]||0)+1);});
+ const ti=Object.entries(tc).sort((a,b)=>b[1]-a[1]);const mx=ti.length?ti[0][1]:1;
+ $("vImp").innerHTML=`<div class="vimp">${ti.map(([t,c])=>{const h=30+Math.round(c/mx*20);return `<span style="--h:${h}px;--a:${(.14+c/mx*.32).toFixed(2)}">${t} · ${c}</span>`;}).join("")}</div>`;
+ const fi=Object.entries(fc).sort((a,b)=>b[1]-a[1]).slice(0,5);const fm=fi.length?fi[0][1]:1;
+ $("vFeel").innerHTML=fi.length?fi.map(([t,c])=>`<div class="vbar"><span class="l">${t}</span><i style="width:${Math.round(c/fm*170)}px"></i><b>${c}</b></div>`).join(""):`<p class="vnote" style="text-align:left;margin:0">Feelings you name will show up here.</p>`;
+}
+const _rv=renderViz;renderViz=function(k){_rv(k);const all=vDays();renderSections(all.slice(VN-vRange));};
+const GPOS=[[205,60,.9],[120,150,1],[300,110,.95],[75,300,.8],[330,280,.85],[200,235,1.15],[140,400,.9],[285,410,1],[55,470,.75],[355,470,.75],[210,470,.85],[100,85,.7],[360,70,.6],[30,190,.6]];
+function renderGarden(){const all=vDays();const n=all.length;let sel=n-1;
+ const draw=()=>{$("gdnF").innerHTML=all.map((d,i)=>{const rec=(i+1)/n;const base=44+rec*70;const[pos]= [GPOS[n-1-i]];const sz=Math.round(base*pos[2]);return `<div class="gb${i===sel?" sel":""}" data-i="${i}" style="left:${pos[0]}px;top:${pos[1]}px;width:${sz}px;height:${sz}px;animation-delay:-${(i*.9).toFixed(1)}s"><img alt="" src="mood/m${d.idx}.png"></div>`;}).join("");
+  const d=all[sel];$("gdnC").innerHTML=`<div class="d"><span>${d.d.toLocaleDateString([],{weekday:"long",month:"short",day:"numeric"})}</span>${d.real?"":"<i>Sample data</i>"}</div><h3>${MOODS[d.idx]}</h3>`;
+  const g=MG[d.idx];$("gbg").style.background=`linear-gradient(180deg,${g[0]},${g[1]})`;
+  $("gdnF").querySelectorAll(".gb").forEach(b=>b.onclick=()=>{sel=+b.dataset.i;draw();try{navigator.vibrate&&navigator.vibrate(8);}catch(_){}});};
+ const avg=all.reduce((x,y)=>x+y.idx,0)/n;$("gdnS").textContent=`Every check-in, grown over ${n} days. Tap one to revisit it.`;draw();}
+$("vGarden").onclick=()=>{renderGarden();go("gdn");};$("gdnB").onclick=()=>go("cap");
+renderViz(false);
 
 /* ---------- demo controls ---------- */
 document.addEventListener("click",e=>{const d=$("demo");if(d.classList.contains("on")&&!e.target.closest("#demo,#demoDot,#demoBtn"))d.classList.remove("on");});
