@@ -376,6 +376,11 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
 .lock .rep i{width:30px;height:30px;border-radius:50%;background:#0f62fe;display:grid;place-items:center;font-style:normal;color:#fff}
 .lock .open{margin-top:6px;border-top:1px solid rgba(0,0,0,.1);padding-top:10px;height:44px;font:500 15px/34px var(--sans);color:#0f62fe;display:flex;justify-content:space-between;width:100%;text-align:left}
 .ckLink{position:absolute;left:24px;top:62px;height:34px;padding:0 14px;border-radius:17px;background:rgba(202,186,215,.16);color:var(--alb);font:500 12px/34px var(--sans);letter-spacing:.1em;text-transform:uppercase;z-index:5}
+
+#ntf{position:absolute;left:12px;right:12px;top:10px;z-index:80;border-radius:22px;background:rgba(243,246,251,.94);color:#161616;padding:12px 14px;display:flex;gap:11px;align-items:center;box-shadow:0 12px 32px rgba(0,0,0,.35);transform:translateY(-130px);opacity:0;transition:transform .5s var(--ease),opacity .4s;font-family:var(--sans);text-align:left;width:auto;height:auto}
+#ntf.on{transform:none;opacity:1}
+#ntf .ic{flex:none;width:38px;height:38px;border-radius:9px;background:linear-gradient(160deg,#6fa0ff,#0f62fe)}
+#ntf b{display:block;font:600 14px/19px var(--sans)}#ntf span{display:block;font:400 13px/17px var(--sans);color:#475b73}#ntf em{margin-left:auto;align-self:flex-start;font:400 12px/17px var(--sans);font-style:normal;color:#6b7b8f}
 </style>
 </head>
 <body>
@@ -642,6 +647,7 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
 <!-- tab bar + system chrome -->
 <div class="amb" aria-hidden="true"><i></i><i></i></div>
 <div class="bar" id="bar"></div>
+<button id="ntf" aria-label="Open mood check-in"><i class="ic"></i><div><b>How are you feeling right now?</b><span>Take a moment just for you.</span></div><em>now</em></button>
 
 <button id="demoDot" aria-label="Open demo guide" title="Demo guide"><svg width="10" height="12" viewBox="0 0 10 12"><path d="M0 0l10 6L0 12z" fill="#F7E9DE"/></svg></button>
 <div class="sb" aria-hidden="true"><b>9:41</b>
@@ -1125,6 +1131,16 @@ const ckLog=()=>{CK.n=$("ck4t").value.trim();
  const bits=[...CK.f].slice(0,2).concat([...CK.i].slice(0,1));$("ck5s").textContent=bits.length?"Noted: "+bits.join(", ").toLowerCase()+". A little more understanding.":"A small check-in. A little more understanding.";go("ck5");};
 $("ck4n").onclick=$("ck4s").onclick=ckLog;
 $("ck5n").onclick=ckEnd;
+
+
+/* ---------- demo reminder: a notification pops up every minute and opens the check-in ---------- */
+const NTF_MS=60000,BUSY=/^(rec|a1|a2|unp|rest|ck\d|lockS)$/;let ntfT,ntfHide;
+function showNtf(){clearTimeout(ntfT);
+  if(BUSY.test(cur)||document.querySelector("#shr.on")){ntfT=setTimeout(showNtf,8000);return;}
+  const n=$("ntf");n.classList.add("on");try{navigator.vibrate&&navigator.vibrate([60,40,60]);}catch(e){}
+  clearTimeout(ntfHide);ntfHide=setTimeout(()=>{n.classList.remove("on");ntfT=setTimeout(showNtf,NTF_MS);},9000);}
+$("ntf").onclick=()=>{clearTimeout(ntfHide);$("ntf").classList.remove("on");startCheckin();ntfT=setTimeout(showNtf,NTF_MS);};
+ntfT=setTimeout(showNtf,NTF_MS);
 
 /* ---------- demo controls ---------- */
 document.addEventListener("click",e=>{const d=$("demo");if(d.classList.contains("on")&&!e.target.closest("#demo,#demoDot,#demoBtn"))d.classList.remove("on");});
