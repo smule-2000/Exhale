@@ -573,6 +573,24 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
 #exitD .btn{position:static;display:block;width:100%;height:52px;border-radius:4px;border:0;font:600 16px/24px var(--sans);text-transform:none;letter-spacing:0;cursor:pointer}
 #exitD .btn.pri{background:#0f62fe;color:#fff}
 #exitD .btn.sec{background:#edf4fd;color:#0f62fe;margin-top:8px}
+
+/* ===== nav bar on every check-in step: compact layout that clears the 100px tab bar ===== */
+#ck2 .sheet2,#ck3 .sheet2,#ck4 .sheet2,#ck5 .sheet2{top:0;height:874px}
+#ck2 .f,#ck3 .f,#ck4 .f,#ck5 .f{top:21px}
+#ck2 .back,#ck3 .back,#ck4 .back{top:40px}
+#ck2v,#ck3v,#ck4v{top:40px!important;left:153px!important;width:96px!important;height:90px!important}
+#ck2 .ckm,#ck3 .ckm,#ck4 .ckm{top:140px!important}
+#ck2 .e{top:196px!important}#ck3 .e{top:196px!important}#ck4 .e{top:196px!important}
+#ck2 .q,#ck3 .q{top:224px!important}#ck4 .q{top:224px!important}
+#ck2c{top:268px!important}#ck3c{top:268px!important}
+#ck2 .p16{top:520px!important}#ck3 .p16{top:600px!important}
+#ck4 .p16{top:262px!important;height:48px}
+#ck4t{top:326px!important;height:200px!important}
+#ck4 .meta{top:534px!important}
+#ck2n,#ck3n,#ck4n{top:631px!important}
+#ck2s,#ck3s,#ck4s{top:691px!important}
+#ck5n{top:691px!important}
+#ck5 .sheet2>div:first-child{top:64px!important}
 </style>
 </head>
 <body>
@@ -730,7 +748,7 @@ function drawBar(active,h){const b=$("bar");b.style.top="auto";b.style.bottom="0
     if(mid&&k!=="echoes"){askExit(dest);return;}dest();});
   // offset so the bar's tabs always sit at y=837
   b.querySelectorAll(".tab").forEach(t=>t.style.top=(837-(917-h))+"px");}
-const BAR={gdn:["roots",100],mem:["relics",100],snd:null,cap:["roots",100],rec:["echoes",100],unp:["echoes",100],a1:["echoes",100],a2:["echoes",100],rest:["echoes",100],sav:["echoes",100],roots:["roots",100],rootS:["roots",100],rootE:["roots",100],relics:["relics",100],ck1:["echoes",100],ck2:null,ck3:null,ck4:null,ck5:null,lockS:null};
+const BAR={gdn:["roots",100],mem:["relics",100],snd:null,cap:["roots",100],rec:["echoes",100],unp:["echoes",100],a1:["echoes",100],a2:["echoes",100],rest:["echoes",100],sav:["echoes",100],roots:["roots",100],rootS:["roots",100],rootE:["roots",100],relics:["relics",100],ck1:["echoes",100],ck2:["echoes",100],ck3:["echoes",100],ck4:["echoes",100],ck5:["echoes",100],lockS:null};
 function go(id){
   document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));
   const bc=BAR[id];if(bc){$("bar").style.display="";drawBar(bc[0],bc[1]);}else $("bar").style.display="none";
