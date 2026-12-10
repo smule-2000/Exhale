@@ -27,6 +27,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* status bar + home indicator */
 .sb{position:absolute;left:0;top:0;width:412px;height:54px;pointer-events:none;z-index:40}
 .sb b{position:absolute;left:24px;top:14px;font:600 17px/22px -apple-system,system-ui,sans-serif;color:var(--alb)}
+.ckon .sb b{color:#161616}
 @media(pointer:coarse){.sb{display:none}}
 /* tab bar */
 .bar{position:absolute;left:0;width:412px;background:var(--alb);z-index:30}
@@ -328,6 +329,53 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
 .memrow .mr2{display:flex;align-items:center;gap:12px}.memrow i{font:500 12px/16px var(--sans);font-style:normal;letter-spacing:.04em;color:var(--lav);background:rgba(229,146,129,.2);border-radius:10px;padding:2px 10px}.memrow em{font:400 20px/20px var(--sans);font-style:normal;color:var(--lav);display:inline-block}
 #a2I small{display:block;font:400 11px/16px var(--sans);color:rgba(202,186,215,.5)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+
+/* ===== Check-in flow (new blue UI from Figma "Check in" screens) ===== */
+.ck{background:#c5cbd3}
+.ck .sheet2{position:absolute;left:0;right:0;top:56px;bottom:0;border-radius:16px 16px 0 0;background:linear-gradient(180deg,#e3ebf6,#c6d8f3);overflow:hidden;font-family:var(--sans);color:#163b69}
+.ck .sheet2.flat{background:#f4f7fc}
+.ck .x{position:absolute;top:10px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.35)}
+.ck .x svg{width:20px;height:20px}
+.ck .eyebrow{position:absolute;left:0;right:0;text-align:center;font:400 14px/20px var(--sans);letter-spacing:.02em;text-transform:uppercase;color:#475b73}
+.ck h2{position:absolute;left:28px;right:28px;text-align:center;font:600 24px/32px var(--sans);color:#163b69}
+.ck .q{position:absolute;left:28px;right:28px;font:600 18px/26px var(--sans);color:#163b69}
+.ck .vis{position:absolute;display:grid;place-items:center;pointer-events:none}
+.ck .blob{width:100%;height:100%;animation:ckB 6s ease-in-out infinite;transition:filter .5s}
+@keyframes ckB{50%{transform:scale(1.045)}}
+.ck .track{position:absolute;left:28px;width:346px;height:54px;border-radius:10px;touch-action:none;cursor:pointer;background:linear-gradient(90deg,rgba(138,63,252,.26),rgba(15,98,254,.26) 37.5%,rgba(0,125,121,.26) 70.7%,rgba(208,38,112,.26)),rgba(255,255,255,.2)}
+.ck .thumb{position:absolute;top:7px;left:7px;width:40px;height:40px;border-radius:8px;background:#fff;box-shadow:0 1px 4px rgba(22,59,105,.25);transition:box-shadow .2s}
+.ck .track.hit .thumb{box-shadow:0 0 0 3px #0f62fe,0 1px 4px rgba(22,59,105,.25)}
+.ck .rng{position:absolute;left:28px;width:346px;display:flex;justify-content:space-between;font:400 13px/20px var(--sans);text-transform:uppercase;color:#475b73}
+.ck .hint{position:absolute;left:0;right:0;text-align:center;font:400 16px/24px var(--sans);color:#475b73}
+.ck .acts{position:absolute;left:0;right:0;bottom:0;padding:16px 24px 14px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.ck .pri,.ck .sec{width:100%;height:50px;border-radius:4px;font:600 16px/24px var(--sans);display:grid;place-items:center}
+.ck .pri{background:#0f62fe;color:#fff}.ck .pri[disabled]{background:#a1b8d9;cursor:default}
+.ck .sec{background:#edf4fd;color:#0f62fe}
+.ck .hi{width:134px;height:5px;border-radius:3px;background:#26374d}
+.ck button,.ck .chip,.ck .pri,.ck .sec,.lock button{text-transform:none;letter-spacing:0}
+.ck .chips{position:absolute;left:28px;right:28px;display:flex;flex-wrap:wrap;gap:9px 7px}
+.ck .chip{height:38px;padding:0 12px;border-radius:19px;background:rgba(255,255,255,.55);font:400 14px/38px var(--sans);color:#163b69;transition:background .2s,color .2s}
+.ck .chip.sq{border-radius:4px;background:#edf4fd}
+.ck .chip.on{background:#0f62fe;color:#fff}
+.ck .note{position:absolute;left:28px;width:346px;height:200px;border-radius:4px;background:rgba(255,255,255,.6);border:0;outline:none;resize:none;padding:16px 18px;font:400 16px/24px var(--sans);color:#163b69}
+.ck .note:focus{box-shadow:0 0 0 2px #0f62fe}
+.ck .meta{position:absolute;left:28px;width:346px;display:flex;justify-content:space-between;font:400 14px/24px var(--sans);color:#475b73}
+.ck .logd{position:absolute;left:28px;right:28px;text-align:center}
+.ck .back{left:16px}.ck .close{right:16px}
+.lock{background:linear-gradient(180deg,#0e2a52,#27507f 60%,#183258);font-family:var(--sans);color:#fff}
+.lock .clock{position:absolute;left:0;right:0;top:78px;text-align:center}
+.lock .clock small{display:block;font:500 17px/22px var(--sans);color:rgba(255,255,255,.85)}
+.lock .clock b{display:block;font:300 92px/100px var(--sans);letter-spacing:-.02em}
+.lock .ntf{position:absolute;left:16px;right:16px;top:330px;border-radius:22px;background:rgba(243,246,251,.88);color:#161616;padding:16px 18px 12px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.lock .ntf .hd{display:flex;align-items:center;gap:9px;font:500 13px/17px var(--sans);color:#475b73}
+.lock .ntf .ic{width:28px;height:28px;border-radius:7px;background:linear-gradient(160deg,#6fa0ff,#0f62fe)}
+.lock .ntf .hd em{margin-left:auto;font-style:normal;color:#6b7b8f}
+.lock .ntf h4{font:600 16px/23px var(--sans);margin-top:12px}
+.lock .ntf p{font:400 14px/18px var(--sans);color:#475b73}
+.lock .rep{margin-top:12px;height:46px;border-radius:23px;background:#fff;padding:0 14px;font:400 15px/46px var(--sans);display:flex;justify-content:space-between;align-items:center}
+.lock .rep i{width:30px;height:30px;border-radius:50%;background:#0f62fe;display:grid;place-items:center;font-style:normal;color:#fff}
+.lock .open{margin-top:6px;border-top:1px solid rgba(0,0,0,.1);padding-top:10px;height:44px;font:500 15px/34px var(--sans);color:#0f62fe;display:flex;justify-content:space-between;width:100%;text-align:left}
+.ckLink{position:absolute;left:24px;top:62px;height:34px;padding:0 14px;border-radius:17px;background:rgba(202,186,215,.16);color:var(--alb);font:500 12px/34px var(--sans);letter-spacing:.1em;text-transform:uppercase;z-index:5}
 </style>
 </head>
 <body>
@@ -346,6 +394,7 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
   </div>
   <h1 class="t serif bre" style="left:24px;top:486px;width:364px;font-size:34px;line-height:40px;text-align:center">Say whatever you couldn’t say out loud today</h1>
   <button class="a primary btnc exh" id="capStart" style="left:24px;top:693px;width:364px;height:52px;font-size:15px;line-height:20px">Tap to start</button>
+  <button class="ckLink" id="ckStart" aria-label="Quick mood check-in">Check in</button>
   <button class="t tl" id="capType" style="left:24px;top:761px;width:364px;height:36px;font-size:14px;line-height:36px;text-align:center;color:var(--alb)">Type quietly instead</button>
   
 </section>
@@ -460,6 +509,74 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
   <div class="t serif" style="left:24px;top:540px;width:364px;font-size:34px;line-height:40px;text-align:center">Breathe out.</div>
   <div class="t" style="left:24px;top:775px;width:364px;text-align:center;font:400 13px/18px var(--sans);color:rgba(202,186,215,.45)">Tap anywhere to continue.</div>
 </section>
+
+
+<!-- ========== CHECK-IN FLOW (Figma "Check in") ========== -->
+<section class="scr lock" id="lockS" aria-label="Reminder notification">
+  <div class="clock"><small>Monday, December 7</small><b>9:41</b></div>
+  <div class="ntf"><div class="hd"><span class="ic"></span>Exhale<em>now</em></div>
+    <h4>How are you feeling right now?</h4><p>Reply here, or explore your mood.</p>
+    <div class="rep"><span>It’s been a long day.</span><i>↑</i></div>
+    <button class="open" id="lockOpen">Open mood quiz <span>→</span></button></div>
+  <button class="a" id="lockBack" style="left:0;top:0;width:90px;height:56px" aria-label="Back to Exhale"></button>
+</section>
+
+<section class="scr ck" id="ck1" aria-label="Check in, mood"><div class="sheet2">
+  <button class="x close" id="ck1x" aria-label="Close"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="2" stroke-linecap="round"><path d="M5 5l12 12M17 5L5 17"/></svg></button>
+  <div class="eyebrow" style="top:80px">Breathe in</div>
+  <h2 style="top:110px">How are you right now?</h2>
+  <div class="eyebrow" style="top:152px;font-size:13px">Take a moment just for you.</div>
+  <div class="vis" style="left:78px;top:196px;width:244px;height:244px" id="ck1v"></div>
+  <h2 id="ck1lbl" style="top:455px">Find your feeling</h2>
+  <div class="track" id="ck1t" style="top:508px" role="slider" aria-label="Mood" aria-valuemin="0" aria-valuemax="100" tabindex="0"><div class="thumb" id="ck1th"></div></div>
+  <div class="rng" style="top:572px"><span>Very unpleasant</span><span>Very pleasant</span></div>
+  <div class="hint" style="top:620px">Slide to find what feels right</div>
+  <div class="acts"><button class="pri" id="ck1n" disabled>Slide to choose a mood</button><button class="sec" id="ck1s">Not now</button><i class="hi"></i></div>
+</div></section>
+
+<section class="scr ck" id="ck2" aria-label="Check in, name it"><div class="sheet2">
+  <button class="x back" id="ck2b" aria-label="Back"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 5L7.5 11l6 6"/></svg></button><button class="x close" id="ck2x" aria-label="Close"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="2" stroke-linecap="round"><path d="M5 5l12 12M17 5L5 17"/></svg></button>
+  <div class="vis" style="left:145px;top:56px;width:112px;height:112px" id="ck2v"></div>
+  <h2 class="ckm" style="top:184px">Slightly unpleasant</h2>
+  <div class="eyebrow" style="top:236px;text-align:left;left:28px;font-size:12px;letter-spacing:.1em">1 of 3 · Name it</div>
+  <div class="q" style="top:262px">What best describes this feeling?</div>
+  <div class="chips" id="ck2c" style="top:306px"></div>
+  <div class="hint" style="top:600px;text-align:left;left:28px;font-size:14px">Choose any that fit.</div>
+  <div class="acts"><button class="pri" id="ck2n">Next</button><button class="sec" id="ck2s">Skip this step</button><i class="hi"></i></div>
+</div></section>
+
+<section class="scr ck" id="ck3" aria-label="Check in, what matters"><div class="sheet2">
+  <button class="x back" id="ck3b" aria-label="Back"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 5L7.5 11l6 6"/></svg></button><button class="x close" id="ck3x" aria-label="Close"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="2" stroke-linecap="round"><path d="M5 5l12 12M17 5L5 17"/></svg></button>
+  <div class="vis" style="left:145px;top:56px;width:112px;height:112px" id="ck3v"></div>
+  <h2 class="ckm" style="top:184px">Slightly unpleasant</h2>
+  <div class="eyebrow" style="top:236px;text-align:left;left:28px;font-size:12px;letter-spacing:.1em">2 of 3 · Notice it</div>
+  <div class="q" style="top:262px">What’s having the biggest impact on you?</div>
+  <div class="chips" id="ck3c" style="top:318px"></div>
+  <div class="hint" style="top:600px;text-align:left;left:28px;font-size:14px">Choose any that fit.</div>
+  <div class="acts"><button class="pri" id="ck3n">Next</button><button class="sec" id="ck3s">Skip this step</button><i class="hi"></i></div>
+</div></section>
+
+<section class="scr ck" id="ck4" aria-label="Check in, note"><div class="sheet2">
+  <button class="x back" id="ck4b" aria-label="Back"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 5L7.5 11l6 6"/></svg></button><button class="x close" id="ck4x" aria-label="Close"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="2" stroke-linecap="round"><path d="M5 5l12 12M17 5L5 17"/></svg></button>
+  <div class="vis" style="left:145px;top:56px;width:112px;height:112px" id="ck4v"></div>
+  <h2 class="ckm" style="top:184px">Slightly unpleasant</h2>
+  <div class="eyebrow" style="top:236px;text-align:left;left:28px;font-size:12px;letter-spacing:.1em">3 of 3 · Let it out</div>
+  <div class="q" style="top:262px">Want to put it into words?</div>
+  <div class="hint" style="top:298px;text-align:left;left:28px;right:28px;font-size:15px;line-height:22px">There’s no right way to feel as a parent. A few words are enough.</div>
+  <textarea class="note" id="ck4t" maxlength="1000" placeholder="What’s on your mind today?" aria-label="Optional note" style="top:350px;height:200px"></textarea>
+  <div class="meta" style="top:560px"><span>Optional</span><span id="ck4c">0 / 1,000</span></div>
+  <div class="acts"><button class="pri" id="ck4n">Log mood</button><button class="sec" id="ck4s">Skip this step</button><i class="hi"></i></div>
+</div></section>
+
+<section class="scr ck" id="ck5" aria-label="Check in, logged"><div class="sheet2 flat" style="background:linear-gradient(180deg,#e3ebf6,#c6d8f3)">
+  <div class="eyebrow" style="top:22px;left:16px;text-align:left;text-transform:none;font-size:14px">Breathe in</div>
+  <button class="x close" id="ck5x" aria-label="Close"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="2" stroke-linecap="round"><path d="M5 5l12 12M17 5L5 17"/></svg></button>
+  <div class="vis" style="left:106px;top:150px;width:200px;height:200px" id="ck5v"></div>
+  <h2 style="top:376px">✓ Logged</h2>
+  <div class="logd" style="top:424px;font:600 20px/28px var(--sans);color:#163b69">Your feelings belong here.</div>
+  <div class="logd" style="top:466px;font:400 16px/24px var(--sans);color:#475b73" id="ck5s">A small check-in. A little more understanding.</div>
+  <div class="acts"><button class="pri" id="ck5n">Continue to home</button><i class="hi"></i></div>
+</div></section>
 
 <!-- ========== 8. ROOTS ========== -->
 <section class="scr" id="roots" aria-label="Roots">
@@ -617,13 +734,14 @@ function drawBar(active,h){const b=$("bar");b.style.top=(917-h)+"px";b.style.hei
   b.querySelectorAll(".tab").forEach(t=>t.onclick=()=>go(t.dataset.k==="echoes"?"cap":t.dataset.k==="roots"?"roots":"relics"));
   // offset so the bar's tabs always sit at y=837
   b.querySelectorAll(".tab").forEach(t=>t.style.top=(837-(917-h))+"px");}
-const BAR={mem:["relics",100],snd:null,cap:["echoes",100],rec:["echoes",100],unp:["echoes",100],a1:["echoes",100],a2:["echoes",100],rest:["echoes",100],sav:["echoes",100],roots:["roots",100],rootS:["roots",100],rootE:["roots",100],relics:["relics",100]};
+const BAR={mem:["relics",100],snd:null,cap:["echoes",100],rec:["echoes",100],unp:["echoes",100],a1:["echoes",100],a2:["echoes",100],rest:["echoes",100],sav:["echoes",100],roots:["roots",100],rootS:["roots",100],rootE:["roots",100],relics:["relics",100],ck1:null,ck2:null,ck3:null,ck4:null,ck5:null,lockS:null};
 function go(id){
   document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));
   const bc=BAR[id];if(bc){$("bar").style.display="";drawBar(bc[0],bc[1]);}else $("bar").style.display="none";
   $("bar").style.zIndex=30;
   if(id==="roots")renderRoots();if(id==="relics")renderRelics();
   if(id==="a2"){const e=$("a2");e.classList.remove("on");void e.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add("on")));}
+  document.body.classList.toggle("ckon",/^ck\d$/.test(id));
   cur=id;
 }
 let cur="cap";
@@ -965,6 +1083,48 @@ const PROMPTS=["Remember when…","I admire how you…","I still think about the
 function openSender(){$("sndText").value="";$("sndChips").innerHTML=PROMPTS.map(p=>`<button>${p}</button>`).join("");$("sndChips").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("sndText").value=b.textContent+" ";$("sndText").focus();});go("snd");}
 $("sndBack").onclick=()=>go("relics");
 $("sndSend").onclick=()=>{const t=$("sndText").value.trim();if(!t){toast("A few words is plenty.");return;}ensureRel();S.rel.mem.push({id:"m"+Date.now(),from:"Jess",rel:"College friend",kind:"memory",text:t,t:Date.now(),state:"new"});save();go("relics");toast("Sent. Sam will find it quietly.");};
+
+
+/* ---------- check-in flow ---------- */
+const MOODS=["Very unpleasant","Unpleasant","Slightly unpleasant","Mostly neutral","Neutral","Slightly pleasant","Pleasant","Very pleasant"];
+const CKFEEL=["Angry","Anxious","Scared","Overwhelmed","Ashamed","Embarrassed","Frustrated","Annoyed","Jealous","Stressed","Worried","Guilty","Surprised","Hopeless","Irritated","Lonely","Discouraged","Disappointed","Drained","Sad"];
+const IMPACT=["Health","Fitness","Self-care","Hobbies","Identity","Spirituality","Community","Family","Friends","Partner","Parenting","Money","Tasks","Work","Education"];
+const CK={m:null,f:new Set(),i:new Set(),n:""};
+function blobSVG(){const id="bg"+Math.random().toString(36).slice(2,6);
+ const L=[[.52,1,.98],[.62,.86,.7],[.72,.72,.56],[.82,.56,.42],[.9,.4,.3]];
+ return `<svg class="blob" viewBox="0 0 244 244"><defs><radialGradient id="${id}" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#9ec3ff"/><stop offset=".55" stop-color="#2f7bff"/><stop offset="1" stop-color="#0f4fe0"/></radialGradient><filter id="${id}f" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+ <ellipse cx="122" cy="196" rx="86" ry="22" fill="#0f62fe" opacity=".28" filter="url(#${id}f)"/>
+ ${[0,1,2,3,4].map(i=>{const y=170-i*20,rx=104-i*17,ry=34-i*3;return `<ellipse cx="122" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${id})" opacity="${.5+i*.12}" stroke="rgba(255,255,255,.7)" stroke-width="1.2"/>`}).join("")}
+ <ellipse cx="122" cy="82" rx="18" ry="7" fill="#d6e6ff" opacity=".9"/></svg>`;}
+function drawBlobs(){["ck1v","ck2v","ck3v","ck4v","ck5v"].forEach(i=>{const e=$(i);if(e)e.innerHTML=blobSVG();});}
+function moodHue(){const v=CK.m==null?3.5:(CK.i7==null?3.5:CK.i7);const deg=(v-2)*-4;document.querySelectorAll(".ck .blob").forEach(b=>b.style.filter=`hue-rotate(${deg}deg)`);}
+function setMood(v){CK.m=v;const i=Math.round(v/100*7);const tr=$("ck1t"),th=$("ck1th");
+ th.style.left=(7+(v/100)*(346-54))+"px";$("ck1lbl").textContent=MOODS[i];tr.setAttribute("aria-valuenow",Math.round(v));
+ const n=$("ck1n");n.disabled=false;n.textContent="Next";document.querySelectorAll(".ckm").forEach(h=>h.textContent=MOODS[i]);CK.i7=i;moodHue();}
+(()=>{const tr=$("ck1t");let drag=false;
+ const at=e=>{const r=tr.getBoundingClientRect();const k=r.width/346;const x=(e.clientX-r.left)/k;setMood(Math.max(0,Math.min(100,(x-27)/(346-54)*100)));};
+ tr.addEventListener("pointerdown",e=>{drag=true;tr.setPointerCapture(e.pointerId);tr.classList.add("hit");at(e);});
+ tr.addEventListener("pointermove",e=>{if(drag)at(e);});
+ const up=()=>{drag=false;tr.classList.remove("hit");};tr.addEventListener("pointerup",up);tr.addEventListener("pointercancel",up);
+ tr.addEventListener("keydown",e=>{const d=e.key==="ArrowRight"?100/7:e.key==="ArrowLeft"?-100/7:0;if(d){e.preventDefault();setMood(Math.max(0,Math.min(100,(CK.m==null?50:CK.m)+d)));}});})();
+function chips(host,list,set,sq){const h=$(host);h.innerHTML=list.map(x=>`<button class="chip${sq?" sq":""}${set.has(x)?" on":""}" aria-pressed="${set.has(x)}">${x}</button>`).join("");
+ h.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const x=b.textContent;set.has(x)?set.delete(x):set.add(x);b.classList.toggle("on");b.setAttribute("aria-pressed",set.has(x));});}
+function startCheckin(){CK.m=null;CK.f.clear();CK.i.clear();CK.n="";$("ck4t").value="";$("ck4c").textContent="0 / 1,000";
+ $("ck1lbl").textContent="Find your feeling";$("ck1th").style.left="7px";$("ck1n").disabled=true;$("ck1n").textContent="Slide to choose a mood";
+ drawBlobs();moodHue();chips("ck2c",CKFEEL,CK.f,false);chips("ck3c",IMPACT,CK.i,true);go("ck1");}
+$("ckStart").onclick=()=>go("lockS");$("lockBack").onclick=()=>go("cap");$("lockOpen").onclick=startCheckin;
+const ckEnd=()=>go("cap");
+["ck1x","ck2x","ck3x","ck4x","ck5x","ck1s"].forEach(i=>$(i).onclick=ckEnd);
+$("ck1n").onclick=()=>{if(CK.m!=null)go("ck2");};
+$("ck2b").onclick=()=>go("ck1");$("ck2n").onclick=$("ck2s").onclick=()=>go("ck3");
+$("ck3b").onclick=()=>go("ck2");$("ck3n").onclick=$("ck3s").onclick=()=>go("ck4");
+$("ck4b").onclick=()=>go("ck3");
+$("ck4t").oninput=e=>{$("ck4c").textContent=e.target.value.length.toLocaleString()+" / 1,000";};
+const ckLog=()=>{CK.n=$("ck4t").value.trim();
+ try{const L=JSON.parse(localStorage.getItem("exhale.checkins")||"[]");L.push({t:Date.now(),mood:MOODS[CK.i7||3],feelings:[...CK.f],impact:[...CK.i],note:CK.n});localStorage.setItem("exhale.checkins",JSON.stringify(L));}catch(e){}
+ const bits=[...CK.f].slice(0,2).concat([...CK.i].slice(0,1));$("ck5s").textContent=bits.length?"Noted: "+bits.join(", ").toLowerCase()+". A little more understanding.":"A small check-in. A little more understanding.";go("ck5");};
+$("ck4n").onclick=$("ck4s").onclick=ckLog;
+$("ck5n").onclick=ckEnd;
 
 /* ---------- demo controls ---------- */
 document.addEventListener("click",e=>{const d=$("demo");if(d.classList.contains("on")&&!e.target.closest("#demo,#demoDot,#demoBtn"))d.classList.remove("on");});
