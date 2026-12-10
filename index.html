@@ -330,38 +330,46 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
 #a2I small{display:block;font:400 11px/16px var(--sans);color:rgba(202,186,215,.5)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
 
-/* ===== Check-in flow (new blue UI from Figma "Check in" screens) ===== */
+/* ===== Check-in flow: pixel-matched to Figma (402 x 874 artboard) ===== */
 .ck{background:#c5cbd3}
-.ck .sheet2{position:absolute;left:0;right:0;top:56px;bottom:0;border-radius:16px 16px 0 0;background:linear-gradient(180deg,#e3ebf6,#c6d8f3);overflow:hidden;font-family:var(--sans);color:#163b69}
-.ck .sheet2.flat{background:#f4f7fc}
-.ck .x{position:absolute;top:10px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.35)}
-.ck .x svg{width:20px;height:20px}
-.ck .eyebrow{position:absolute;left:0;right:0;text-align:center;font:400 14px/20px var(--sans);letter-spacing:.02em;text-transform:uppercase;color:#475b73}
-.ck h2{position:absolute;left:28px;right:28px;text-align:center;font:600 24px/32px var(--sans);color:#163b69}
-.ck .q{position:absolute;left:28px;right:28px;font:600 18px/26px var(--sans);color:#163b69}
-.ck .vis{position:absolute;display:grid;place-items:center;pointer-events:none}
-.ck .blob{width:100%;height:100%;object-fit:contain;animation:ckB 6s ease-in-out infinite;-webkit-mask-image:radial-gradient(closest-side,#000 68%,transparent 100%);mask-image:radial-gradient(closest-side,#000 68%,transparent 100%)}
-@keyframes ckB{50%{transform:scale(1.045)}}
-.ck .track{position:absolute;left:28px;width:346px;height:54px;border-radius:10px;touch-action:none;cursor:pointer;background:linear-gradient(90deg,rgba(138,63,252,.26),rgba(15,98,254,.26) 37.5%,rgba(0,125,121,.26) 70.7%,rgba(208,38,112,.26)),rgba(255,255,255,.2)}
-.ck .thumb{position:absolute;top:7px;left:7px;width:40px;height:40px;border-radius:8px;background:#fff;box-shadow:0 1px 4px rgba(22,59,105,.25);transition:box-shadow .2s}
-.ck .track.hit .thumb{box-shadow:0 0 0 3px #0f62fe,0 1px 4px rgba(22,59,105,.25)}
-.ck .rng{position:absolute;left:28px;width:346px;display:flex;justify-content:space-between;font:400 13px/20px var(--sans);text-transform:uppercase;color:#475b73}
-.ck .hint{position:absolute;left:0;right:0;text-align:center;font:400 16px/24px var(--sans);color:#475b73}
-.ck .acts{position:absolute;left:0;right:0;bottom:0;padding:16px 24px 14px;display:flex;flex-direction:column;gap:12px;align-items:center}
-.ck .pri,.ck .sec{width:100%;height:50px;border-radius:4px;font:600 16px/24px var(--sans);display:grid;place-items:center}
-.ck .pri{background:#0f62fe;color:#fff}.ck .pri[disabled]{background:#a1b8d9;cursor:default}
-.ck .sec{background:#edf4fd;color:#0f62fe}
-.ck .hi{width:134px;height:5px;border-radius:3px;background:#26374d}
-.ck button,.ck .chip,.ck .pri,.ck .sec,.lock button{text-transform:none;letter-spacing:0}
-.ck .chips{position:absolute;left:28px;right:28px;display:flex;flex-wrap:wrap;gap:9px 7px}
-.ck .chip{height:38px;padding:0 12px;border-radius:19px;background:rgba(255,255,255,.55);font:400 14px/38px var(--sans);color:#163b69;transition:background .2s,color .2s}
-.ck .chip.sq{border-radius:4px;background:#edf4fd}
-.ck .chip.on{background:#0f62fe;color:#fff}
-.ck .note{position:absolute;left:28px;width:346px;height:200px;border-radius:4px;background:rgba(255,255,255,.6);border:0;outline:none;resize:none;padding:16px 18px;font:400 16px/24px var(--sans);color:#163b69}
-.ck .note:focus{box-shadow:0 0 0 2px #0f62fe}
-.ck .meta{position:absolute;left:28px;width:346px;display:flex;justify-content:space-between;font:400 14px/24px var(--sans);color:#475b73}
-.ck .logd{position:absolute;left:28px;right:28px;text-align:center}
-.ck .back{left:16px}.ck .close{right:16px}
+.ck .f{position:absolute;left:5px;top:21px;width:402px;height:874px;font-family:var(--sans);color:#163b69;overflow:hidden}
+.ck .st{position:absolute;left:0;top:0;width:402px;height:56px}
+.ck .st b{position:absolute;left:32px;top:18px;font:400 14px/20px var(--sans);color:#161616}
+.ck .st svg{position:absolute;right:28px;top:16.5px}
+.ck .sheet2{position:absolute;left:0;top:56px;width:402px;height:818px;border-radius:16px 16px 0 0;background:linear-gradient(180deg,#e3ebf6,#c6d8f3);overflow:hidden}
+.ck .sheet2.r34{border-radius:34px 34px 0 0}
+.ck .sheet2 *{box-sizing:border-box}
+.ck .sheet2>*{position:absolute}
+.ck .x{top:10px;width:44px;height:44px;border-radius:22px;display:grid;place-items:center;background:none;padding:0}
+.ck .x svg{width:22px;height:22px}
+.ck .x.bg{background:#eaf2fd}
+.ck .back{left:16px}.ck .close{left:342px}
+.ck .t14{left:0;width:402px;text-align:center;font:400 14px/20px var(--sans);text-transform:uppercase;color:#475b73}
+.ck h2{left:28px;width:346px;text-align:center;font:600 24px/32px var(--sans);color:#163b69;white-space:nowrap}
+.ck .q{white-space:nowrap;left:28px;width:346px;font:600 18px/26px var(--sans);color:#161616}
+.ck .e{left:28px;width:346px;font:400 14px/20px var(--sans);text-transform:uppercase;color:#475b73;white-space:pre}
+.ck .p16{left:28px;width:346px;font:400 16px/24px var(--sans);color:#475b73}
+.ck .vis{overflow:visible;pointer-events:none}
+.ck .blob{display:block;width:100%;height:100%;object-fit:contain;animation:ckB 6s ease-in-out infinite;-webkit-mask-image:radial-gradient(closest-side,#000 68%,transparent 100%);mask-image:radial-gradient(closest-side,#000 68%,transparent 100%)}
+@keyframes ckB{50%{transform:scale(1.04)}}
+.ck .track{left:28px;width:346px;height:54px;border-radius:10px;border:1px solid transparent;touch-action:none;cursor:pointer;background:linear-gradient(90deg,rgba(138,63,252,.259) 0%,rgba(15,98,254,.259) 37.5%,rgba(0,125,121,.259) 70.673%,rgba(208,38,112,.259) 100%),rgba(255,255,255,.2)}
+.ck .thumb{position:absolute;top:6.2px;left:6.2px;width:40px;height:40px;border-radius:7.692px;background:#fff;border:.77px solid rgba(71,91,115,0);transition:left .15s}
+.ck .rng{left:28px;width:346px;display:flex;justify-content:space-between;font:400 14px/20px var(--sans);text-transform:uppercase;color:#475b73}
+.ck .btn{left:24px;width:354px;height:50px;border-radius:4px;font:600 16px/24px var(--sans);display:grid;place-items:center;text-transform:none;letter-spacing:0;padding:0}
+.ck .btn.pri{background:#0f62fe;color:#fff}.ck .btn.pri[disabled]{background:#a1b8d9;cursor:default}
+.ck .btn.sec{background:#edf4fd;color:#0f62fe}
+.ck .btn.pill{border-radius:25px}
+.ck .hi{left:134px;width:134px;height:5px;border-radius:3px;background:#26374d}
+.ck .cks{left:28px;width:346px;display:flex;flex-direction:column}
+.ck .crow{display:flex;gap:7px}
+.ck .ckc{border-radius:4px;background:#edf4fd;color:#26374d;font:400 16px/20px var(--sans);padding:9px 12px;white-space:nowrap;text-transform:none;letter-spacing:0;height:38px}
+.ck .cks.sm .ckc{font-size:14px;line-height:18px;padding:7px 12px;height:32px}
+.ck .cks.sm .crow{margin-bottom:8px}.ck .cks:not(.sm) .crow{margin-bottom:16px}
+.ck .ckc.on{background:#0f62fe;color:#fff}
+.ck .note{left:28px;width:346px;height:217px;border-radius:4px;background:#edf4fd;border:0;outline:none;resize:none;padding:18px;font:400 16px/24px var(--sans);color:#161616}
+.ck .note::placeholder{color:#475b73}
+.ck .meta{left:28px;width:346px;display:flex;justify-content:space-between;font:400 16px/24px var(--sans);color:#475b73}
+.ckon .sb{display:none}
 .lock{background:linear-gradient(180deg,#0e2a52,#27507f 60%,#183258);font-family:var(--sans);color:#fff}
 .lock .clock{position:absolute;left:0;right:0;top:78px;text-align:center}
 .lock .clock small{display:block;font:500 17px/22px var(--sans);color:rgba(255,255,255,.85)}
@@ -526,62 +534,11 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
   <button class="a" id="lockBack" style="left:0;top:0;width:90px;height:56px" aria-label="Back to Exhale"></button>
 </section>
 
-<section class="scr ck" id="ck1" aria-label="Check in, mood"><div class="sheet2">
-  <button class="x close" id="ck1x" aria-label="Close"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="2" stroke-linecap="round"><path d="M5 5l12 12M17 5L5 17"/></svg></button>
-  <div class="eyebrow" style="top:80px">Breathe in</div>
-  <h2 style="top:110px">How are you right now?</h2>
-  <div class="eyebrow" style="top:152px;font-size:13px">Take a moment just for you.</div>
-  <div class="vis" style="left:79px;top:206px;width:244px;height:227px" id="ck1v"></div>
-  <h2 id="ck1lbl" style="top:455px">Find your feeling</h2>
-  <div class="track" id="ck1t" style="top:508px" role="slider" aria-label="Mood" aria-valuemin="0" aria-valuemax="100" tabindex="0"><div class="thumb" id="ck1th"></div></div>
-  <div class="rng" style="top:572px"><span>Very unpleasant</span><span>Very pleasant</span></div>
-  <div class="hint" style="top:620px">Slide to find what feels right</div>
-  <div class="acts"><button class="pri" id="ck1n" disabled>Slide to choose a mood</button><button class="sec" id="ck1s">Not now</button><i class="hi"></i></div>
-</div></section>
-
-<section class="scr ck" id="ck2" aria-label="Check in, name it"><div class="sheet2">
-  <button class="x back" id="ck2b" aria-label="Back"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 5L7.5 11l6 6"/></svg></button><button class="x close" id="ck2x" aria-label="Close"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="2" stroke-linecap="round"><path d="M5 5l12 12M17 5L5 17"/></svg></button>
-  <div class="vis" style="left:111px;top:50px;width:180px;height:132px" id="ck2v"></div>
-  <h2 class="ckm" style="top:192px">Slightly unpleasant</h2>
-  <div class="eyebrow" style="top:236px;text-align:left;left:28px;font-size:12px;letter-spacing:.1em">1 of 3 · Name it</div>
-  <div class="q" style="top:262px">What best describes this feeling?</div>
-  <div class="chips" id="ck2c" style="top:306px"></div>
-  <div class="hint" style="top:600px;text-align:left;left:28px;font-size:14px">Choose any that fit.</div>
-  <div class="acts"><button class="pri" id="ck2n">Next</button><button class="sec" id="ck2s">Skip this step</button><i class="hi"></i></div>
-</div></section>
-
-<section class="scr ck" id="ck3" aria-label="Check in, what matters"><div class="sheet2">
-  <button class="x back" id="ck3b" aria-label="Back"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 5L7.5 11l6 6"/></svg></button><button class="x close" id="ck3x" aria-label="Close"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="2" stroke-linecap="round"><path d="M5 5l12 12M17 5L5 17"/></svg></button>
-  <div class="vis" style="left:111px;top:50px;width:180px;height:132px" id="ck3v"></div>
-  <h2 class="ckm" style="top:192px">Slightly unpleasant</h2>
-  <div class="eyebrow" style="top:236px;text-align:left;left:28px;font-size:12px;letter-spacing:.1em">2 of 3 · Notice it</div>
-  <div class="q" style="top:262px">What’s having the biggest impact on you?</div>
-  <div class="chips" id="ck3c" style="top:318px"></div>
-  <div class="hint" style="top:600px;text-align:left;left:28px;font-size:14px">Choose any that fit.</div>
-  <div class="acts"><button class="pri" id="ck3n">Next</button><button class="sec" id="ck3s">Skip this step</button><i class="hi"></i></div>
-</div></section>
-
-<section class="scr ck" id="ck4" aria-label="Check in, note"><div class="sheet2">
-  <button class="x back" id="ck4b" aria-label="Back"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 5L7.5 11l6 6"/></svg></button><button class="x close" id="ck4x" aria-label="Close"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="2" stroke-linecap="round"><path d="M5 5l12 12M17 5L5 17"/></svg></button>
-  <div class="vis" style="left:111px;top:50px;width:180px;height:132px" id="ck4v"></div>
-  <h2 class="ckm" style="top:192px">Slightly unpleasant</h2>
-  <div class="eyebrow" style="top:236px;text-align:left;left:28px;font-size:12px;letter-spacing:.1em">3 of 3 · Let it out</div>
-  <div class="q" style="top:262px">Want to put it into words?</div>
-  <div class="hint" style="top:298px;text-align:left;left:28px;right:28px;font-size:15px;line-height:22px">There’s no right way to feel as a parent. A few words are enough.</div>
-  <textarea class="note" id="ck4t" maxlength="1000" placeholder="What’s on your mind today?" aria-label="Optional note" style="top:350px;height:200px"></textarea>
-  <div class="meta" style="top:560px"><span>Optional</span><span id="ck4c">0 / 1,000</span></div>
-  <div class="acts"><button class="pri" id="ck4n">Log mood</button><button class="sec" id="ck4s">Skip this step</button><i class="hi"></i></div>
-</div></section>
-
-<section class="scr ck" id="ck5" aria-label="Check in, logged"><div class="sheet2 flat" style="background:linear-gradient(180deg,#e3ebf6,#c6d8f3)">
-  <div class="eyebrow" style="top:22px;left:16px;text-align:left;text-transform:none;font-size:14px">Breathe in</div>
-  <button class="x close" id="ck5x" aria-label="Close"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="2" stroke-linecap="round"><path d="M5 5l12 12M17 5L5 17"/></svg></button>
-  
-  <h2 style="top:376px">✓ Logged</h2>
-  <div class="logd" style="top:424px;font:600 20px/28px var(--sans);color:#163b69">Your feelings belong here.</div>
-  <div class="logd" style="top:466px;font:400 16px/24px var(--sans);color:#475b73" id="ck5s">A small check-in. A little more understanding.</div>
-  <div class="acts"><button class="pri" id="ck5n">Continue to home</button><i class="hi"></i></div>
-</div></section>
+<section class="scr ck" id="ck1" aria-label="Check in, mood"><div class="f"><div class="st"><b>9:41</b><svg width="67" height="23" viewBox="0 0 67 23" fill="#161616"><g><rect x="1" y="12" width="3" height="5" rx=".8"/><rect x="6" y="9" width="3" height="8" rx=".8"/><rect x="11" y="6" width="3" height="11" rx=".8"/></g><path d="M31 7.5a8 8 0 0 1 11 0M33 10.5a5 5 0 0 1 7 0" stroke="#161616" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="36.5" cy="14.5" r="1.4"/><rect x="45" y="5.5" width="20" height="11" rx="3" fill="none" stroke="#161616" stroke-width="1.3"/><rect x="47" y="7.5" width="16" height="7" rx="1.5"/></svg></div><div class="sheet2"><button class="x close" id="ck1x" aria-label="Close"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l12 12M17 5L5 17"/></svg></button><div class="t14" style="top:80px">Breathe in</div><h2 style="top:110px">How are you right now?</h2><div class="t14" style="top:152px">Take a moment just for you.</div><div class="vis" id="ck1v" style="left:79px;top:194px;width:244px;height:227px"></div><h2 id="ck1lbl" style="top:443px">Find your feeling</h2><div class="track" id="ck1t" style="top:497px" role="slider" aria-label="Mood" aria-valuemin="0" aria-valuemax="7" tabindex="0"><div class="thumb" id="ck1th"></div></div><div class="rng" style="top:561px"><span>Very unpleasant</span><span>Very pleasant</span></div><div class="p16" style="top:606px;text-align:center">Slide to find what feels right</div><button class="btn pri" id="ck1n" style="top:675px" disabled>Slide to choose a mood</button><button class="btn sec" id="ck1s" style="top:737px">Not now</button><i class="hi" style="top:799px"></i></div></div></section>
+<section class="scr ck" id="ck2" aria-label="Check in, notice it"><div class="f"><div class="st"><b>9:41</b><svg width="67" height="23" viewBox="0 0 67 23" fill="#161616"><g><rect x="1" y="12" width="3" height="5" rx=".8"/><rect x="6" y="9" width="3" height="8" rx=".8"/><rect x="11" y="6" width="3" height="11" rx=".8"/></g><path d="M31 7.5a8 8 0 0 1 11 0M33 10.5a5 5 0 0 1 7 0" stroke="#161616" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="36.5" cy="14.5" r="1.4"/><rect x="45" y="5.5" width="20" height="11" rx="3" fill="none" stroke="#161616" stroke-width="1.3"/><rect x="47" y="7.5" width="16" height="7" rx="1.5"/></svg></div><div class="sheet2"><button class="x back" id="ck2b" aria-label="Back"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 5L7.5 11l6 6"/></svg></button><button class="x close" id="ck2x" aria-label="Close"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l12 12M17 5L5 17"/></svg></button><div class="vis" id="ck2v" style="left:126px;top:50px;width:150px;height:140px"></div><h2 class="ckm" style="top:190px">Slightly unpleasant</h2><div class="e" style="top:248px">1 OF 3  ·  NOTICE IT</div><div class="q" style="top:288px">What’s having the biggest impact on you?</div><div class="cks" id="ck2c" style="top:334px"></div><div class="p16" style="top:608px">Choose any that fit</div><button class="btn pri" id="ck2n" style="top:675px">Next</button><button class="btn sec" id="ck2s" style="top:737px">Skip this step</button><i class="hi" style="top:799px"></i></div></div></section>
+<section class="scr ck" id="ck3" aria-label="Check in, name it"><div class="f"><div class="st"><b>9:41</b><svg width="67" height="23" viewBox="0 0 67 23" fill="#161616"><g><rect x="1" y="12" width="3" height="5" rx=".8"/><rect x="6" y="9" width="3" height="8" rx=".8"/><rect x="11" y="6" width="3" height="11" rx=".8"/></g><path d="M31 7.5a8 8 0 0 1 11 0M33 10.5a5 5 0 0 1 7 0" stroke="#161616" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="36.5" cy="14.5" r="1.4"/><rect x="45" y="5.5" width="20" height="11" rx="3" fill="none" stroke="#161616" stroke-width="1.3"/><rect x="47" y="7.5" width="16" height="7" rx="1.5"/></svg></div><div class="sheet2"><button class="x back" id="ck3b" aria-label="Back"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 5L7.5 11l6 6"/></svg></button><button class="x close" id="ck3x" aria-label="Close"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l12 12M17 5L5 17"/></svg></button><div class="vis" id="ck3v" style="left:126px;top:50px;width:150px;height:140px"></div><h2 class="ckm" style="top:190px">Slightly unpleasant</h2><div class="e" style="top:259px">2 OF 3  ·  NAME IT</div><div class="q" style="top:288px">What best describes this feeling?</div><div class="cks sm" id="ck3c" style="top:328px"></div><div class="p16" style="top:615px;font-size:14px;line-height:17px">Choose any that fit.</div><button class="btn pri" id="ck3n" style="top:675px">Next</button><button class="btn sec" id="ck3s" style="top:737px">Skip this step</button><i class="hi" style="top:799px"></i></div></div></section>
+<section class="scr ck" id="ck4" aria-label="Check in, note"><div class="f"><div class="st"><b>9:41</b><svg width="67" height="23" viewBox="0 0 67 23" fill="#161616"><g><rect x="1" y="12" width="3" height="5" rx=".8"/><rect x="6" y="9" width="3" height="8" rx=".8"/><rect x="11" y="6" width="3" height="11" rx=".8"/></g><path d="M31 7.5a8 8 0 0 1 11 0M33 10.5a5 5 0 0 1 7 0" stroke="#161616" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="36.5" cy="14.5" r="1.4"/><rect x="45" y="5.5" width="20" height="11" rx="3" fill="none" stroke="#161616" stroke-width="1.3"/><rect x="47" y="7.5" width="16" height="7" rx="1.5"/></svg></div><div class="sheet2 r34"><button class="x back" id="ck4b" aria-label="Back"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 5L7.5 11l6 6"/></svg></button><button class="x close" id="ck4x" aria-label="Close"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l12 12M17 5L5 17"/></svg></button><div class="vis" id="ck4v" style="left:126px;top:50px;width:150px;height:140px"></div><h2 class="ckm" style="top:190px">Slightly unpleasant</h2><div class="e" style="top:243px">3 OF 3  ·  LET IT OUT</div><div class="q" style="top:278px">Want to put it into words?</div><div class="p16" style="top:319px;height:48px">There’s no right way to feel as a parent. A few words are enough.</div><textarea class="note" id="ck4t" maxlength="1000" placeholder="What’s on your mind today?" aria-label="Optional note" style="top:382px"></textarea><div class="meta" style="top:614px"><span>Optional</span><span id="ck4c">0 / 1,000</span></div><button class="btn pri" id="ck4n" style="top:675px">Next</button><button class="btn sec" id="ck4s" style="top:737px">Log Mood</button><i class="hi" style="top:799px"></i></div></div></section>
+<section class="scr ck" id="ck5" aria-label="Check in, logged"><div class="f"><div class="st"><b>9:41</b><svg width="67" height="23" viewBox="0 0 67 23" fill="#161616"><g><rect x="1" y="12" width="3" height="5" rx=".8"/><rect x="6" y="9" width="3" height="8" rx=".8"/><rect x="11" y="6" width="3" height="11" rx=".8"/></g><path d="M31 7.5a8 8 0 0 1 11 0M33 10.5a5 5 0 0 1 7 0" stroke="#161616" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="36.5" cy="14.5" r="1.4"/><rect x="45" y="5.5" width="20" height="11" rx="3" fill="none" stroke="#161616" stroke-width="1.3"/><rect x="47" y="7.5" width="16" height="7" rx="1.5"/></svg></div><div class="sheet2 r34"><div style="left:16px;top:22px;font:400 14px/20px var(--sans);color:#475b73">Breathe in</div><button class="x close bg" id="ck5x" aria-label="Close"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l12 12M17 5L5 17"/></svg></button><h2 style="top:328.5px;left:0;width:402px">✓  Logged</h2><div class="q" style="top:378.5px;color:#163b69;text-align:center">This will be tracked over a long period of time</div><div class="p16" id="ck5s" style="top:448.5px;text-align:center">A small check-in. A little more understanding.</div><button class="btn pri pill" id="ck5n" style="top:737px">Continue to home</button><i class="hi" style="top:799px"></i></div></div></section>
 
 <!-- ========== 8. ROOTS ========== -->
 <section class="scr" id="roots" aria-label="Roots">
@@ -1093,30 +1050,30 @@ $("sndSend").onclick=()=>{const t=$("sndText").value.trim();if(!t){toast("A few 
 
 /* ---------- check-in flow ---------- */
 const MOODS=["Very unpleasant","Unpleasant","Slightly unpleasant","Mostly neutral","Neutral","Slightly pleasant","Pleasant","Very pleasant"];
-const CKFEEL=["Angry","Anxious","Scared","Overwhelmed","Ashamed","Embarrassed","Frustrated","Annoyed","Jealous","Stressed","Worried","Guilty","Surprised","Hopeless","Irritated","Lonely","Discouraged","Disappointed","Drained","Sad"];
-const IMPACT=["Health","Fitness","Self-care","Hobbies","Identity","Spirituality","Community","Family","Friends","Partner","Parenting","Money","Tasks","Work","Education"];
-const CK={m:null,f:new Set(),i:new Set(),n:""};
-const MG=[["#dfebed", "#c3e1e6"], ["#e3ede4", "#cbe6d3"], ["#dfede8", "#c1e3db"], ["#dfebf2", "#cbe1ee"], ["#e9e3f5", "#dccff5"], ["#ede4f3", "#e6ccf3"], ["#f6e3ec", "#f2cbdf"], ["#eee4ef", "#e4cceb"]];
-function blobSVG(i){const src="mood/"+(i==null?"mstart":"m"+i)+".png";return `<img class="blob" alt="" src="${src}">`;}
+const CKFEEL=[["Angry","Anxious","Scared"],["Overwhelmed","Ashamed"],["Embarrassed","Frustrated","Annoyed"],["Jealous","Stressed","Worried"],["Guilty","Surprised","Hopeless"],["Irritated","Lonely","Discouraged"],["Disappointed","Drained","Sad"]];
+const IMPACT=[["Health","Fitness","Self-care","Hobbies"],["Identity","Spirituality"],["Community","Family","Friends"],["Partner","Parenting","Money"],["Tasks","Work","Education"]];
+const CK={m:null,i7:null,f:new Set(),i:new Set(),n:""};
+const MG=[["#dfebed","#c3e1e6"],["#e3ede4","#cbe6d3"],["#dfede8","#c1e3db"],["#dfebf2","#cbe1ee"],["#e9e3f5","#dccff5"],["#ede4f3","#e6ccf3"],["#f6e3ec","#f2cbdf"],["#eee4ef","#e4cceb"]];
+function blobSVG(i){return `<img class="blob" alt="" src="mood/${i==null?"mstart":"m"+i}.png">`;}
 function paintMood(){const i=CK.i7;const g=i==null?["#e3ebf6","#c6d8f3"]:MG[i];
- document.querySelectorAll(".ck .sheet2:not(.flat)").forEach(e=>e.style.background=`linear-gradient(180deg,${g[0]},${g[1]})`);
- ["ck1v","ck2v","ck3v","ck4v"].forEach(id=>{const e=$(id);if(e)e.innerHTML=blobSVG(i);});}
-function drawBlobs(){paintMood();}
-function moodHue(){paintMood();}
-function setMood(v){CK.m=v;const i=Math.round(v/100*7);const tr=$("ck1t"),th=$("ck1th");
- th.style.left=(7+(v/100)*(346-54))+"px";$("ck1lbl").textContent=MOODS[i];tr.setAttribute("aria-valuenow",Math.round(v));
- const n=$("ck1n");n.disabled=false;n.textContent="Next";document.querySelectorAll(".ckm").forEach(h=>h.textContent=MOODS[i]);const ch=CK.i7!==i;CK.i7=i;if(ch||true)paintMood();}
+ document.querySelectorAll(".ck").forEach(e=>e.style.background=`linear-gradient(180deg,#c5cbd3 0,#c5cbd3 77px,${g[0]} 77px,${g[1]} 895px,${g[1]} 100%)`);
+ document.querySelectorAll(".ck .sheet2:not(.r34)").forEach(e=>e.style.background=`linear-gradient(180deg,${g[0]},${g[1]})`);
+ document.querySelectorAll("#ck4 .sheet2").forEach(e=>e.style.background=`linear-gradient(180deg,${g[0]},${g[1]})`);
+ ["ck1v","ck2v","ck3v","ck4v"].forEach(id=>{const e=$(id);if(e)e.innerHTML=blobSVG(i);});
+ $("ck5").style.background="linear-gradient(180deg,#c5cbd3 0,#c5cbd3 77px,#e3ebf6 77px,#c6d8f3 895px,#c6d8f3 100%)";$("ck5").querySelector(".sheet2").style.background="linear-gradient(180deg,#e3ebf6,#c6d8f3)";}
+function setMoodIdx(i){const tr=$("ck1t");CK.i7=i;CK.m=i;$("ck1th").style.left=(40+i*(229/7)-1)+"px";$("ck1lbl").textContent=MOODS[i];tr.setAttribute("aria-valuenow",i);
+ const n=$("ck1n");n.disabled=false;n.textContent="Next";document.querySelectorAll(".ckm").forEach(h=>h.textContent=MOODS[i]);paintMood();}
 (()=>{const tr=$("ck1t");let drag=false;
- const at=e=>{const r=tr.getBoundingClientRect();const k=r.width/346;const x=(e.clientX-r.left)/k;setMood(Math.max(0,Math.min(100,(x-27)/(346-54)*100)));};
- tr.addEventListener("pointerdown",e=>{drag=true;tr.setPointerCapture(e.pointerId);tr.classList.add("hit");at(e);});
+ const at=e=>{const r=tr.getBoundingClientRect();const k=r.width/346;const x=(e.clientX-r.left)/k;const L=Math.max(40,Math.min(269,x-20));const i=Math.round((L-40)/(229/7));if(i!==CK.i7)setMoodIdx(i);};
+ tr.addEventListener("pointerdown",e=>{drag=true;tr.setPointerCapture(e.pointerId);at(e);});
  tr.addEventListener("pointermove",e=>{if(drag)at(e);});
- const up=()=>{drag=false;tr.classList.remove("hit");};tr.addEventListener("pointerup",up);tr.addEventListener("pointercancel",up);
- tr.addEventListener("keydown",e=>{const d=e.key==="ArrowRight"?100/7:e.key==="ArrowLeft"?-100/7:0;if(d){e.preventDefault();setMood(Math.max(0,Math.min(100,(CK.m==null?50:CK.m)+d)));}});})();
-function chips(host,list,set,sq){const h=$(host);h.innerHTML=list.map(x=>`<button class="chip${sq?" sq":""}${set.has(x)?" on":""}" aria-pressed="${set.has(x)}">${x}</button>`).join("");
- h.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const x=b.textContent;set.has(x)?set.delete(x):set.add(x);b.classList.toggle("on");b.setAttribute("aria-pressed",set.has(x));});}
-function startCheckin(){CK.m=null;CK.f.clear();CK.i.clear();CK.n="";$("ck4t").value="";$("ck4c").textContent="0 / 1,000";
- $("ck1lbl").textContent="Find your feeling";$("ck1th").style.left="7px";$("ck1n").disabled=true;$("ck1n").textContent="Slide to choose a mood";
- CK.i7=null;paintMood();chips("ck2c",CKFEEL,CK.f,false);chips("ck3c",IMPACT,CK.i,true);go("ck1");}
+ const up=()=>{drag=false;};tr.addEventListener("pointerup",up);tr.addEventListener("pointercancel",up);
+ tr.addEventListener("keydown",e=>{const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d){e.preventDefault();setMoodIdx(Math.max(0,Math.min(7,(CK.i7==null?3:CK.i7)+d)));}});})();
+function chips(host,rows,set){const h=$(host);h.innerHTML=rows.map(r=>`<div class="crow">${r.map(x=>`<button class="ckc${set.has(x)?" on":""}" aria-pressed="${set.has(x)}">${x}</button>`).join("")}</div>`).join("");
+ h.querySelectorAll(".ckc").forEach(b=>b.onclick=()=>{const x=b.textContent;set.has(x)?set.delete(x):set.add(x);b.classList.toggle("on");b.setAttribute("aria-pressed",set.has(x));});}
+function startCheckin(){CK.m=null;CK.i7=null;CK.f.clear();CK.i.clear();CK.n="";$("ck4t").value="";$("ck4c").textContent="0 / 1,000";
+ $("ck1lbl").textContent="Find your feeling";$("ck1th").style.left="6.2px";$("ck1n").disabled=true;$("ck1n").textContent="Slide to choose a mood";
+ paintMood();chips("ck2c",IMPACT,CK.i);chips("ck3c",CKFEEL,CK.f);go("ck1");}
 $("ckStart").onclick=()=>go("lockS");$("lockBack").onclick=()=>go("cap");$("lockOpen").onclick=startCheckin;
 const ckEnd=()=>go("cap");
 ["ck1x","ck2x","ck3x","ck4x","ck5x","ck1s"].forEach(i=>$(i).onclick=ckEnd);
@@ -1126,11 +1083,11 @@ $("ck3b").onclick=()=>go("ck2");$("ck3n").onclick=$("ck3s").onclick=()=>go("ck4"
 $("ck4b").onclick=()=>go("ck3");
 $("ck4t").oninput=e=>{$("ck4c").textContent=e.target.value.length.toLocaleString()+" / 1,000";};
 const ckLog=()=>{CK.n=$("ck4t").value.trim();
- try{const L=JSON.parse(localStorage.getItem("exhale.checkins")||"[]");L.push({t:Date.now(),mood:MOODS[CK.i7||3],feelings:[...CK.f],impact:[...CK.i],note:CK.n});localStorage.setItem("exhale.checkins",JSON.stringify(L));}catch(e){}
- const bits=[...CK.f].slice(0,2).concat([...CK.i].slice(0,1));$("ck5s").textContent=bits.length?"Noted: "+bits.join(", ").toLowerCase()+". A little more understanding.":"A small check-in. A little more understanding.";go("ck5");};
+ try{const L=JSON.parse(localStorage.getItem("exhale.checkins")||"[]");L.push({t:Date.now(),mood:MOODS[CK.i7==null?3:CK.i7],feelings:[...CK.f],impact:[...CK.i],note:CK.n});localStorage.setItem("exhale.checkins",JSON.stringify(L));}catch(e){}
+ go("ck5");};
 $("ck4n").onclick=$("ck4s").onclick=ckLog;
 $("ck5n").onclick=ckEnd;
-
+paintMood();
 
 /* ---------- demo reminder: a notification pops up every minute and opens the check-in ---------- */
 const NTF_MS=60000,BUSY=/^(rec|a1|a2|unp|rest|ck\d|lockS)$/;let ntfT,ntfHide;
