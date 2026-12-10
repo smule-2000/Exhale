@@ -332,7 +332,7 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
 
 /* ===== Check-in flow: pixel-matched to Figma (402 x 874 artboard) ===== */
 .ck{background:#c5cbd3}
-.ck .f{position:absolute;left:5px;top:21px;width:402px;height:874px;font-family:var(--sans);color:#163b69;overflow:hidden}
+.ck .f{position:absolute;left:5px;top:calc(21px + var(--dy,0px));width:402px;height:874px;font-family:var(--sans);color:#163b69;overflow:hidden}
 .ck .st{position:absolute;left:0;top:0;width:402px;height:56px}
 .ck .st b{position:absolute;left:32px;top:18px;font:400 14px/20px var(--sans);color:#161616}
 .ck .st svg{position:absolute;right:28px;top:16.5px}
@@ -369,7 +369,7 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
 .ck .note{left:28px;width:346px;height:217px;border-radius:4px;background:#edf4fd;border:0;outline:none;resize:none;padding:18px;font:400 16px/24px var(--sans);color:#161616}
 .ck .note::placeholder{color:#475b73}
 .ck .meta{left:28px;width:346px;display:flex;justify-content:space-between;font:400 16px/24px var(--sans);color:#475b73}
-.ckon .sb{display:none}
+.ck .st{display:none}.ck .sheet2,.ck .sheet2.r34{border-radius:0}
 .lock{background:linear-gradient(180deg,#0e2a52,#27507f 60%,#183258);font-family:var(--sans);color:#fff}
 .lock .clock{position:absolute;left:0;right:0;top:78px;text-align:center}
 .lock .clock small{display:block;font:500 17px/22px var(--sans);color:rgba(255,255,255,.85)}
@@ -653,9 +653,7 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
 <script>
 const $=id=>document.getElementById(id)||document.createElement("div"); // removed voice screens resolve to a harmless detached node
 /* ---------- fit the 412x917 design stage to any screen ---------- */
-function fit(){const s=Math.min(innerWidth/412,innerHeight/917);const st=$("stage");st.style.transform=`scale(${s}) translate(-50%,-50%)`;st.style.transformOrigin="0 0";st.style.left="50%";st.style.top="50%";
-  // translate in unscaled px: centre via margins
-  st.style.transform=`translate(-${412*s/2}px,-${917*s/2}px) scale(${s})`;}
+function fit(){const s=Math.min(innerWidth/412,innerHeight/880);const H=Math.max(880,innerHeight/s);const st=$("stage");st.style.height=H+"px";st.style.left="50%";st.style.top="0";st.style.transformOrigin="0 0";st.style.transform=`translateX(-${412*s/2}px) scale(${s})`;document.documentElement.style.setProperty("--dy",Math.max(0,(H-917)/2)+"px");}
 addEventListener("resize",fit);fit();
 
 
@@ -682,7 +680,7 @@ const ICONS={
  roots:'<g fill="none" stroke="CLR" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V10"/><path d="M12 14c-3.5 0-5.5-2-5.5-5 3.2 0 5.5 1.8 5.5 5z" fill="CLR"/><path d="M12 11c0-3.2 2-5.2 5.8-5.2 0 3.2-2 5.2-5.8 5.2z" fill="CLR"/><path d="M12 21c-1.5 0-2.8-.8-3.8-2M12 21c1.5 0 2.8-.8 3.8-2"/></g>',
  relics:'<g fill="CLR" fill-rule="evenodd"><rect x="7" y="2" width="10" height="3.4" rx="1.2"/><path d="M8 6.6h8c1.8 0 3.2 1.4 3.2 3.2v9c0 1.8-1.4 3.2-3.2 3.2H8c-1.8 0-3.2-1.4-3.2-3.2v-9C4.8 8 6.2 6.6 8 6.6zM12 11.2l1.3 2.6 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z"/></g>'};
 const TABS=[["echoes","Echoes",52,44],["roots","Roots",190,37],["relics","Relics",321,38]];
-function drawBar(active,h){const b=$("bar");b.style.top=(917-h)+"px";b.style.height=h+"px";
+function drawBar(active,h){const b=$("bar");b.style.top="auto";b.style.bottom="0";b.style.height=h+"px";
   b.innerHTML=TABS.map(([k,n,x,w])=>`<button class="tab" data-k="${k}" style="left:${x}px;width:${w}px" aria-label="${n}"${k===active?' aria-current="page"':''}><svg width="28" height="28" viewBox="0 0 24 24" style="position:absolute;left:${(w-28)/2}px;top:2px">${ICONS[k].replace(/CLR/g,k===active?'#0f62fe':'#475b73')}</svg><span>${n.toUpperCase()}</span></button>`).join("");
   b.querySelectorAll(".tab").forEach(t=>t.onclick=()=>(t.dataset.k==="echoes"?startCheckin():go(t.dataset.k==="roots"?"cap":"relics")));
   // offset so the bar's tabs always sit at y=837
@@ -1046,11 +1044,11 @@ const CK={m:null,i7:null,f:new Set(),i:new Set(),n:""};
 const MG=[["#dfebed","#c3e1e6"],["#e3ede4","#cbe6d3"],["#dfede8","#c1e3db"],["#dfebf2","#cbe1ee"],["#e9e3f5","#dccff5"],["#ede4f3","#e6ccf3"],["#f6e3ec","#f2cbdf"],["#eee4ef","#e4cceb"]];
 function blobSVG(i){return `<img class="blob" alt="" src="mood/${i==null?"mstart":"m"+i}.png">`;}
 function paintMood(){const i=CK.i7;const g=i==null?["#e3ebf6","#c6d8f3"]:MG[i];
- document.querySelectorAll(".ck").forEach(e=>e.style.background=`linear-gradient(180deg,#c5cbd3 0,#c5cbd3 77px,${g[0]} 77px,${g[1]} 895px,${g[1]} 100%)`);
+ document.querySelectorAll(".ck").forEach(e=>e.style.background=`linear-gradient(180deg,${g[0]} 0,${g[1]} 100%)`);
  document.querySelectorAll(".ck .sheet2:not(.r34)").forEach(e=>e.style.background=`linear-gradient(180deg,${g[0]},${g[1]})`);
  document.querySelectorAll("#ck4 .sheet2").forEach(e=>e.style.background=`linear-gradient(180deg,${g[0]},${g[1]})`);
  ["ck1v","ck2v","ck3v","ck4v"].forEach(id=>{const e=$(id);if(e)e.innerHTML=blobSVG(i);});
- $("ck5").style.background="linear-gradient(180deg,#c5cbd3 0,#c5cbd3 77px,#e3ebf6 77px,#c6d8f3 895px,#c6d8f3 100%)";$("ck5").querySelector(".sheet2").style.background="linear-gradient(180deg,#e3ebf6,#c6d8f3)";}
+ $("ck5").style.background="linear-gradient(180deg,#e3ebf6 0,#c6d8f3 100%)";$("ck5").querySelector(".sheet2").style.background="linear-gradient(180deg,#e3ebf6,#c6d8f3)";}
 function setMoodIdx(i){const tr=$("ck1t");CK.i7=i;CK.m=i;$("ck1th").style.left=(40+i*(229/7)-1)+"px";$("ck1lbl").textContent=MOODS[i];tr.setAttribute("aria-valuenow",i);
  const n=$("ck1n");n.disabled=false;n.textContent="Next";document.querySelectorAll(".ckm").forEach(h=>h.textContent=MOODS[i]);paintMood();}
 (()=>{const tr=$("ck1t");let drag=false;
