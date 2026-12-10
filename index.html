@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#4a3246">
 <title>Exhale</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Serif:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:wght@700&display=swap" rel="stylesheet">
 <style>
 /* Tokens read from the Figma file (PRD / L7CBJWI68jt8gPWnFfTRgI) */
 :root{--night:#4a3246;--eggplant:#4f364b;--lav:#cabad7;--cin:#db3e1d;--alb:#f7e9de;--olive:#535642;--ink:#1c1f0c;--btn-ink:#eef0d8;
@@ -481,6 +481,14 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
 .rc .tg{display:flex;flex-wrap:wrap;gap:6px}.rc .tg span{height:26px;padding:0 10px;border-radius:4px;background:#edf4fd;color:#26374d;font:400 13px/26px var(--sans)}.rc .tg span.f{background:rgba(15,98,254,.1);color:#0f62fe}
 .rc.open .more{display:block}
 .rc .more p{margin:10px 0 0;font:400 14px/21px var(--sans);color:#475b73}
+
+.ck .btn{height:52px;border-radius:12px;font-weight:600;transition:transform .15s var(--ease),filter .15s;-webkit-tap-highlight-color:transparent}
+.ck .btn.pri{background:linear-gradient(180deg,#2b78ff,#0f62fe);box-shadow:0 6px 16px rgba(15,98,254,.28)!important}
+.ck .btn.pri[disabled]{background:#a9bddb;box-shadow:none!important;color:rgba(255,255,255,.92)}
+.ck .btn.sec{background:rgba(255,255,255,.62);color:#0f62fe;box-shadow:inset 0 0 0 1px rgba(15,98,254,.16)!important}
+.ck .btn:active:not([disabled]){transform:scale(.98);filter:brightness(.97)}
+.ck .btn.pill{border-radius:26px}
+.ck .ckc{border-radius:10px}
 </style>
 </head>
 <body>
@@ -515,117 +523,11 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
 </section>
 
 <!-- ========== 2. RECORDING (1:123) ========== -->
-<section class="scr" id="rec" aria-label="Recording">
-  <div class="a" id="recOrb" style="left:78px;top:92px;width:256px;height:256px">
-    <div class="track"></div>
-    <div class="spin"><div class="arc"></div><div class="sat sat1"></div><div class="sat sat2" style="opacity:0"></div></div>
-    <div class="rip" style="left:44px;top:44px"></div><div class="rip" style="left:44px;top:44px;animation-delay:-3s"></div>
-    <div class="orb" id="recOrbBall" style="left:44px;top:44px">
-      <svg viewBox="0 0 168 168"><defs><linearGradient id="og2" x1="84.38" y1="-131.56" x2="84" y2="168" gradientUnits="userSpaceOnUse"><stop stop-color="#DB3E1D"/><stop offset="1" stop-color="#CABAD7"/></linearGradient></defs><circle cx="85.5" cy="85.2" r="84" fill="#e59281" opacity=".3"/><circle cx="84" cy="84" r="84" fill="url(#og2)"/></svg>
-      <svg class="glyph" viewBox="0 0 95 95"><use href="#micG"/></svg>
-      <div class="pbars"><i style="left:65px"></i><i style="left:89px"></i><u></u></div>
-    </div>
-  </div>
-  <svg width="0" height="0" style="position:absolute"><defs><g id="micG"><path d="M47.5 65.3125C52.2242 65.3125 56.7549 63.4358 60.0953 60.0953C63.4358 56.7548 65.3125 52.2242 65.3125 47.5V23.75C65.3125 19.0258 63.4358 14.4952 60.0953 11.1547C56.7549 7.81417 52.2242 5.9375 47.5 5.9375C42.7758 5.9375 38.2452 7.81417 34.9047 11.1547C31.5642 14.4952 29.6875 19.0258 29.6875 23.75V47.5C29.6875 52.2242 31.5642 56.7548 34.9047 60.0953C38.2452 63.4358 42.7758 65.3125 47.5 65.3125Z" fill="#F7E9DE"/><path d="M74.3672 47.5371C73.5906 47.4534 72.8123 47.6792 72.201 48.1654C71.5897 48.6517 71.1947 49.3593 71.1016 50.1348C70.4497 55.9381 67.6825 61.2978 63.3287 65.1899C58.975 69.082 53.3398 71.2336 47.5 71.2336C41.6602 71.2336 36.025 69.082 31.6713 65.1899C27.3175 61.2978 24.5503 55.9381 23.8984 50.1348C23.8053 49.3593 23.4103 48.6517 22.799 48.1654C22.1877 47.6792 21.4094 47.4534 20.6328 47.5371C20.2436 47.574 19.8656 47.6883 19.5212 47.8734C19.1768 48.0585 18.873 48.3106 18.6275 48.6149C18.3819 48.9191 18.1998 49.2695 18.0917 49.6452C17.9836 50.0209 17.9518 50.4145 17.998 50.8027C18.7573 57.5385 21.8072 63.8091 26.6373 68.5649C31.4674 73.3206 37.7845 76.273 44.5312 76.9277V86.0938C44.5312 86.8811 44.844 87.6362 45.4008 88.193C45.9575 88.7497 46.7126 89.0625 47.5 89.0625C48.2874 89.0625 49.0425 88.7497 49.5992 88.193C50.156 87.6362 50.4687 86.8811 50.4687 86.0938V76.9277C57.2155 76.273 63.5326 73.3206 68.3627 68.5649C73.1928 63.8091 76.2427 57.5385 77.0019 50.8027C77.0482 50.4145 77.0164 50.0209 76.9083 49.6452C76.8002 49.2695 76.618 48.9191 76.3725 48.6149C76.127 48.3106 75.8231 48.0585 75.4788 47.8734C75.1344 47.6883 74.7564 47.574 74.3672 47.5371Z" fill="#F7E9DE"/></g></defs></svg>
-  <h1 class="t serif bre" style="left:24px;top:370px;width:364px;font-size:34px;line-height:40px;text-align:center">Vent it out</h1>
-  <div class="t lbl" id="recTime" role="timer" style="left:24px;top:416px;width:364px;font-size:15px;line-height:14px;text-align:center">00:00</div>
-  <div class="a" id="recWave" aria-hidden="true" style="left:0;top:450px;width:412px;height:52px"></div>
-  <div class="t" id="recLive" role="textbox" aria-multiline="true" aria-label="Live transcript, tap to edit" contenteditable="true" spellcheck="false" data-ph="Listening…" style="left:24px;top:518px;width:364px;height:112px"></div>
-  <button class="circ" id="recExit" aria-label="Exit without saving" style="left:51px;top:669px;width:60px;height:60px;background:rgba(202,186,215,.16)"><svg width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M8.87512 8.87445L26.6251 26.6245" stroke-width="4.4375" stroke-linecap="round" stroke="url(#cg1)"/><path d="M26.6251 8.87445L8.87512 26.6245" stroke-width="4.4375" stroke-linecap="round" stroke="url(#cg2)"/><circle cx="17.75" cy="17.75" r="2.59" fill="#DB3E1D"/><defs><linearGradient id="cg1" x1="8.9" y1="17.7" x2="26.6" y2="17.7" gradientUnits="userSpaceOnUse"><stop stop-color="#CABAD7" stop-opacity=".38"/><stop offset="1" stop-color="#CABAD7"/></linearGradient><linearGradient id="cg2" x1="8.9" y1="17.7" x2="26.6" y2="17.7" gradientUnits="userSpaceOnUse"><stop stop-color="#CABAD7"/><stop offset="1" stop-color="#CABAD7" stop-opacity=".38"/></linearGradient></defs></svg></button>
-  <div class="t lbl" style="left:31px;top:741px;width:100px;font-size:11px;line-height:14px;text-align:center">Exit</div>
-  <button class="circ" id="recMain" aria-label="Resume recording" style="left:159px;top:655px;width:88px;height:88px;background:var(--cin)">
-    <svg id="recMainMic" width="49" height="49" viewBox="0 0 49 49" fill="none"><rect x="17.14" y="5.04" width="14.12" height="26.22" rx="7.06" fill="url(#mg1)"/><path d="M10.08 24.2C10.08 33.275 16.13 38.317 24.2 38.317C32.27 38.317 38.32 33.275 38.32 24.2" stroke-width="5.04" stroke-linecap="round" stroke="url(#mg2)"/><circle cx="24.2" cy="43.36" r="3.03" fill="#F7E9DE"/><defs><linearGradient id="mg1" x1="24.2" y1="5" x2="24.2" y2="31.26" gradientUnits="userSpaceOnUse"><stop stop-color="#F7E9DE"/><stop offset="1" stop-color="#F7E9DE" stop-opacity=".55"/></linearGradient><linearGradient id="mg2" x1="10.08" y1="31.26" x2="38.32" y2="31.26" gradientUnits="userSpaceOnUse"><stop stop-color="#F7E9DE" stop-opacity=".38"/><stop offset="1" stop-color="#F7E9DE"/></linearGradient></defs></svg>
-    <svg id="recMainPause" width="49" height="49" viewBox="0 0 49 49" style="position:absolute;display:none"><rect x="14" y="10" width="7.5" height="29" rx="3.7" fill="#F7E9DE"/><rect x="27.5" y="10" width="7.5" height="29" rx="3.7" fill="#F7E9DE"/></svg>
-  </button>
-  <div class="t lbl" id="recMainLbl" style="left:153px;top:755px;width:100px;font-size:11px;line-height:14px;text-align:center;color:var(--alb)">Resume</div>
-  <button class="circ" id="recDone" aria-label="Done" style="left:303px;top:669px;width:60px;height:60px;background:rgba(202,186,215,.16)"><svg width="33" height="33" viewBox="0 0 33 33" fill="none"><path d="M6.1875 17.1875L13.75 24.75L26.8125 8.9375" stroke-width="4.8125" stroke-linecap="round" stroke-linejoin="round" stroke="url(#ck1)"/><circle cx="26.81" cy="8.94" r="3.09" fill="#DB3E1D"/><defs><linearGradient id="ck1" x1="6.19" y1="16.84" x2="26.81" y2="16.84" gradientUnits="userSpaceOnUse"><stop stop-color="#CABAD7" stop-opacity=".18"/><stop offset="1" stop-color="#CABAD7"/></linearGradient></defs></svg></button>
-  <div class="t lbl" style="left:283px;top:741px;width:100px;font-size:11px;line-height:14px;text-align:center">Done</div>
-</section>
-
 <!-- ========== 3. UNPACK YOUR FEELINGS (1:198) ========== -->
-<section class="scr" id="unp" aria-label="Unpack your feelings">
-  <button class="t tl" id="unpBack" style="left:24px;top:62px">‹ Back</button>
-  <div class="a sheet torn" data-torn="364x700" style="left:24px;top:92px;width:364px;height:700px"></div>
-  <h1 class="t serif" style="left:48px;top:128px;width:316px;font-size:30px;line-height:38px;letter-spacing:-.05em;color:var(--night);text-shadow:none;white-space:nowrap">Unpack your feelings</h1>
-  <div class="t" style="left:48px;top:174px;height:20px;font:500 12px/20px var(--sans);letter-spacing:.11em;color:var(--night);white-space:nowrap"><span id="unpTime">9:41 PM</span><i style="display:inline-block;width:1px;height:16px;background:var(--night);margin:0 10px;vertical-align:-4px"></i><span id="unpDate"></span></div>
-  <div class="a" style="left:48px;top:214px;width:316px;height:196px;background:var(--alb);border-radius:4px"></div>
-  <textarea id="unpText" aria-label="Dump it out" placeholder="Dump it out..." style="position:absolute;left:48px;top:214px;width:316px;height:196px;padding:10px 14px;background:transparent;border:0;resize:none;outline:none;font:400 16px/24px var(--sans);color:#3e3e3e"></textarea>
-  <div class="t" id="unpRec" style="left:62px;top:384px;width:280px;font:500 12px/20px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--eggplant);opacity:0"></div>
-  <button class="tile" id="tImg" aria-label="Add images" style="left:48px;top:426px;width:150px;height:117px"><svg class="tart" width="100%" height="100%" viewBox="0 0 98 68" preserveAspectRatio="xMidYMid slice"><rect width="98" height="68" fill="#4A3246"/><g transform="rotate(-12 49 34)"><rect x="22" y="9" width="54" height="48" fill="#F7E9DE"/><rect x="28" y="15" width="42" height="36" fill="#4A3246"/><path d="M28 51V38l12-9 14 22z" fill="#DB3E1D"/><circle cx="58" cy="25" r="5" fill="#F7E9DE"/></g></svg><div class="glass"></div><em>Add images</em></button>
-  <button class="tile" id="tRec" aria-label="Add recording" style="left:214px;top:426px;width:150px;height:117px"><svg class="tart" width="100%" height="100%" viewBox="0 0 98 68" preserveAspectRatio="xMidYMid slice"><rect width="98" height="68" fill="#4A3246"/><rect y="10" width="98" height="34" fill="#DB3E1D"/><g transform="rotate(-8 70 22)"><rect x="56" y="3" width="34" height="38" fill="#F7E9DE"/><g fill="#4A3246"><rect x="62" y="16" width="3" height="12" rx="1.5"/><rect x="68" y="11" width="3" height="22" rx="1.5"/><rect x="74" y="14" width="3" height="16" rx="1.5"/><rect x="80" y="18" width="3" height="8" rx="1.5"/></g></g><path d="M0 68V38a8 8 0 0 1 8-8h90v38z" fill="#e59281" opacity=".95"/></svg><div class="glass"></div><em>Add recording</em></button>
-  <button class="tile" id="tDoc" aria-label="Add documents" style="left:48px;top:559px;width:316px;height:117px"><svg class="tart" width="100%" height="100%" viewBox="0 0 98 68" preserveAspectRatio="xMidYMid slice"><rect width="98" height="68" fill="#4A3246"/><rect width="98" height="12" fill="#DB3E1D"/><rect x="10" y="9" width="36" height="34" fill="#fdf4ee" transform="rotate(2 28 26)"/><rect x="40" y="14" width="30" height="30" fill="#fbefe7"/><rect x="58" y="8" width="32" height="34" fill="#fdf4ee" transform="rotate(-3 74 25)"/><path d="M0 68V38a8 8 0 0 1 8-8h90v38z" fill="#8a7a88" opacity=".95"/></svg><div class="glass"></div><em>Add documents</em></button>
-  <button class="a cta btnc" id="unpLog" style="left:48px;top:706px;width:316px;height:52px">Log record</button>
-  <input type="file" id="fileIn" accept="image/*,.pdf,.txt" hidden>
-</section>
-
 <!-- ========== 4. RECORDING SAVED (1:264) ========== -->
-<section class="scr" id="sav" aria-label="Recording saved">
-  <svg class="a rx" width="412" height="133" viewBox="0 0 412 133" fill="none" style="left:0;top:96px" aria-hidden="true"><path d="M-74.0234 110.836L5.82829 44.2052C32.9681 21.5589 73.3252 25.2013 95.9716 52.341L119.036 79.982C141.683 107.122 182.04 110.764 209.179 88.1178L270.604 36.8631C297.744 14.2167 338.101 17.8591 360.747 44.9989L383.812 72.6399C406.458 99.7796 446.815 103.422 473.955 80.7757L520.023 42.3346" stroke-width="44" stroke-linecap="round" stroke="url(#rg1)"/></svg>
-  <div class="a rx" style="left:215px;top:41px;width:168px;height:168px;border-radius:50%;background:rgba(202,186,215,.10)"></div>
-  <div class="a rx" style="left:237px;top:63px;width:124px;height:124px;border-radius:50%;background:rgba(202,186,215,.15)"></div>
-  <div class="a rx" style="left:254px;top:80px;width:90px;height:90px;border-radius:50%;background:rgba(202,186,215,.25)"></div>
-  <div class="a rx" style="left:271px;top:97px;width:56px;height:56px;border-radius:50%;background:var(--lav)"></div>
-  <div class="a rx" style="left:292px;top:118px;width:14px;height:14px;border-radius:50%;background:var(--cin)"></div>
-  <h1 class="t serif bre" style="left:24px;top:252px;width:348px;font-size:33px;line-height:38px;text-align:center">That took courage.</h1>
-  <div class="t lbl" id="savMeta" style="left:24px;top:298px;width:348px;font-size:14px;line-height:14px;text-align:center"></div>
-  <div class="a sheet torn" id="savSheet" data-torn="364x340" style="left:24px;top:338px;width:364px;height:340px"></div>
-  <div class="t" style="left:48px;top:364px;width:316px;font:500 12px/20px var(--sans);letter-spacing:.11em;color:var(--night)">NOTICE HOW YOU’VE GROWN</div>
-  <div class="a" style="left:48px;top:402px;width:316px;height:260px;pointer-events:none">
-    <div class="lbl" id="savDate" style="color:var(--eggplant);font-size:14px;line-height:14px"></div>
-    <div class="serif" id="savQ" style="position:absolute;top:28px;width:316px;font-size:28px;line-height:34px;color:var(--eggplant)"></div>
-    <div id="savS" style="position:absolute;top:140px;width:316px;font:400 16px/24px var(--sans);color:#575757"></div>
-  </div>
-  <button class="a cta btnc exh" id="savGo" style="left:24px;top:741px;width:364px;height:52px">Back to home</button>
-</section>
-
 <!-- ========== 5. A1 REFLECTING (1:292) ========== -->
-<section class="scr" id="a1" style="background:var(--eggplant)" aria-label="Reflecting">
-  <svg class="a" width="28" height="28" viewBox="0 0 28 28" style="left:24px;top:68px"><use href="#aiMono"/></svg>
-  <div class="t lbl" style="left:62px;top:76px;font-size:11px;line-height:14px">Reflecting…</div>
-  <button class="circ" id="a1Close" aria-label="Cancel" style="left:348px;top:62px;width:40px;height:40px;background:rgba(202,186,215,.14)"><svg width="12" height="12" viewBox="0 0 12 12" stroke="#F7E9DE" stroke-width="1.6" stroke-linecap="round"><path d="M1 1l10 10M11 1L1 11"/></svg></button>
-  <svg class="a rx aimark" id="aiBig" width="260" height="236" viewBox="0 0 220 200" fill="none" style="left:76px;top:282px;overflow:visible" aria-hidden="true">
-    <defs><linearGradient id="aiS" x1="20" y1="20" x2="200" y2="180" gradientUnits="userSpaceOnUse" spreadMethod="reflect"><stop stop-color="#CABAD7" stop-opacity=".9"/><stop offset=".5" stop-color="#e59281"/><stop offset="1" stop-color="#DB3E1D"/><animateTransform attributeName="gradientTransform" type="translate" values="-40 -30;40 30;-40 -30" dur="8s" repeatCount="indefinite"/></linearGradient></defs>
-    <g transform="translate(100 108)"><g class="spB"><path d="M0 -78Q12.48 -12.48 78 0Q12.48 12.48 0 78Q-12.48 12.48 -78 0Q-12.48 -12.48 0 -78Z" fill="#e59281" fill-opacity=".3" transform="translate(5 4)"/><path d="M0 -78Q12.48 -12.48 78 0Q12.48 12.48 0 78Q-12.48 12.48 -78 0Q-12.48 -12.48 0 -78Z" fill="url(#aiS)"/></g></g>
-    <g transform="translate(176 44)"><g class="spA"><path d="M0 -26Q4.16 -4.16 26 0Q4.16 4.16 0 26Q-4.16 4.16 -26 0Q-4.16 -4.16 0 -26Z" fill="#e59281" fill-opacity=".3" transform="translate(5 4)"/><path d="M0 -26Q4.16 -4.16 26 0Q4.16 4.16 0 26Q-4.16 4.16 -26 0Q-4.16 -4.16 0 -26Z" fill="url(#aiS)"/></g></g>
-    <g transform="translate(38 164)"><g class="spA spD"><path d="M0 -17Q2.72 -2.72 17 0Q2.72 2.72 0 17Q-2.72 2.72 -17 0Q-2.72 -2.72 0 -17Z" fill="#e59281" fill-opacity=".3" transform="translate(5 4)"/><path d="M0 -17Q2.72 -2.72 17 0Q2.72 2.72 0 17Q-2.72 2.72 -17 0Q-2.72 -2.72 0 -17Z" fill="url(#aiS)"/></g></g>
-  </svg>
-  <div class="a" id="synField" style="left:0;top:260px;width:412px;height:280px;pointer-events:none"></div>
-  <div class="t" id="synMsg" style="left:24px;top:556px;width:364px;font:400 16px/24px var(--sans);color:var(--lav);text-align:center;transition:opacity .35s">Listening back to what you said…</div>
-  <div class="a" style="display:none"><i id="synBar"></i></div>
-</section>
-
 <!-- ========== 6. A2 REFLECTION (1:320) ========== -->
-<section class="scr" id="a2" style="background:var(--eggplant)" aria-label="Reflection">
-  <svg class="a rx" width="299" height="311" viewBox="0 0 299 311" fill="none" style="left:112px;top:-2px" aria-hidden="true"><path d="M84.569 115.724L146.468 200.946L297.91 67.2805" stroke-width="47.3958" stroke-linecap="round" stroke-linejoin="round" stroke="url(#pg1)"/><circle cx="297.91" cy="67.2805" r="30.4687" fill="#DB3E1D"/><defs><linearGradient id="pg1" x1="85.1" y1="112.38" x2="285.72" y2="144.19" gradientUnits="userSpaceOnUse"><stop stop-color="#CABAD7" stop-opacity=".1"/><stop offset=".55" stop-color="#CABAD7" stop-opacity=".55"/><stop offset=".85" stop-color="#e59281" stop-opacity=".75"/><stop offset="1" stop-color="#DB3E1D" stop-opacity=".85"/><animateTransform attributeName="gradientTransform" type="translate" values="-30 0;30 0;-30 0" dur="10s" repeatCount="indefinite"/></linearGradient></defs></svg>
-  <div class="a rv d1" style="left:24px;top:448px;width:364px;height:277px;background:rgba(202,186,215,.12);border-radius:4px"></div>
-  <svg class="a rv d1" width="28" height="28" viewBox="0 0 28 28" style="left:24px;top:134px"><use href="#aiMono"/></svg>
-  <div class="t lbl rv d1" style="left:62px;top:141px;width:260px;font-size:14px;line-height:14px">A reflection for you</div>
-  <h1 class="t serif rv d2" id="a2Q" style="left:24px;top:186px;width:364px;font-size:41px;line-height:43px"></h1>
-  <div class="a rv d3" id="a2Rule" style="left:24px;top:342px;width:60px;height:2px;background:rgba(202,186,215,.6)"></div>
-  <p class="t rv d3" id="a2S" style="left:24px;top:371px;width:364px;font:400 18px/27px var(--sans);color:var(--lav)"></p>
-  <div class="a rv d4" style="left:44px;top:468px;width:324px;height:52px">
-    <button class="circ" id="a2Play" aria-label="Play your recording" style="left:0;top:0;width:52px;height:52px;background:rgba(202,186,215,.25)"><svg width="14" height="17" viewBox="0 0 14 17" style="margin-left:3px"><path d="M0 0l14 8.5L0 17z" fill="#F7E9DE"/></svg></button>
-    <div id="a2Wave" style="position:absolute;left:68px;top:13px;width:196px;height:26px"></div>
-    <div class="t" id="a2Dur" style="left:272px;top:17px;width:52px;font:400 12px/18px var(--sans);text-align:right;color:var(--alb);white-space:nowrap"></div>
-    </div>
-  <div class="a rv d4" style="left:44px;top:540px;width:324px;height:1px;background:rgba(202,186,215,.3)"></div>
-  <div class="a rv d4" style="left:44px;top:560px;width:324px;height:150px">
-    <div class="a2tabs"><button id="a2TabT" class="on">Transcript</button><button id="a2TabI">Insights</button></div>
-    <div id="a2I" style="position:absolute;top:34px;width:324px;height:116px;overflow-y:auto;scrollbar-width:none;display:none"></div>
-    <div id="a2T" style="position:absolute;top:34px;width:324px;height:104px;overflow:hidden;font:400 18px/27px var(--sans);color:var(--lav)"></div>
-  </div>
-  <button class="a cta btnc exh rv d5" id="a2Exhale" style="left:24px;top:741px;width:364px;height:52px">Exhale</button>
-</section>
-
 <!-- ========== 7. REST (after Exhale) ========== -->
-<section class="scr" id="rest" style="background:#2a1c28" aria-label="Breathe out">
-  <button class="a" id="restBtn" aria-label="Continue" style="inset:0;width:100%;height:100%"></button>
-  <div class="a" style="left:106px;top:290px;width:200px;height:200px;pointer-events:none"><div class="bo bo3"></div><div class="bo bo2"></div><div class="bo bo1"></div><i class="boDot"></i></div>
-  <div class="t serif" style="left:24px;top:540px;width:364px;font-size:34px;line-height:40px;text-align:center">Breathe out.</div>
-  <div class="t" style="left:24px;top:775px;width:364px;text-align:center;font:400 13px/18px var(--sans);color:rgba(202,186,215,.45)">Tap anywhere to continue.</div>
-</section>
-
-
 <!-- ========== CHECK-IN FLOW (Figma "Check in") ========== -->
 <section class="scr lock" id="lockS" aria-label="Reminder notification">
   <div class="clock"><small>Monday, December 7</small><b>9:41</b></div>
@@ -643,60 +545,9 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
 <section class="scr ck" id="ck5" aria-label="Check in, logged"><div class="f"><div class="st"><b>9:41</b><svg width="67" height="23" viewBox="0 0 67 23" fill="#161616"><g><rect x="1" y="12" width="3" height="5" rx=".8"/><rect x="6" y="9" width="3" height="8" rx=".8"/><rect x="11" y="6" width="3" height="11" rx=".8"/></g><path d="M31 7.5a8 8 0 0 1 11 0M33 10.5a5 5 0 0 1 7 0" stroke="#161616" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="36.5" cy="14.5" r="1.4"/><rect x="45" y="5.5" width="20" height="11" rx="3" fill="none" stroke="#161616" stroke-width="1.3"/><rect x="47" y="7.5" width="16" height="7" rx="1.5"/></svg></div><div class="sheet2 r34"><div style="left:16px;top:22px;font:400 14px/20px var(--sans);color:#475b73">Breathe in</div><button class="x close bg" id="ck5x" aria-label="Close"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l12 12M17 5L5 17"/></svg></button><h2 style="top:328.5px;left:0;width:402px">✓  Logged</h2><div class="q" style="top:378.5px;color:#163b69;text-align:center">This will be tracked over a long period of time</div><div class="p16" id="ck5s" style="top:448.5px;text-align:center">A small check-in. A little more understanding.</div><button class="btn pri pill" id="ck5n" style="top:737px">Continue to home</button><i class="hi" style="top:799px"></i></div></div></section>
 
 <!-- ========== 8. ROOTS ========== -->
-<section class="scr" id="roots" aria-label="Roots">
-  <h1 class="t serif" style="left:24px;top:84px;width:364px;font-size:33px;line-height:38px">Roots</h1>
-  <div class="seg" id="seg" role="group" aria-label="Time range"><button data-r="1M">1M</button><button data-r="3M">3M</button><button data-r="6M">6M</button><button data-r="1Y">1Y</button></div>
-  <div class="scroll" id="rootsList" style="top:192px;height:625px;padding-bottom:28px"></div>
-</section>
-<section class="scr" id="rootS" aria-label="Strength">
-  <button class="t tl" id="rsBack" style="left:24px;top:62px">‹ Back</button>
-  <h1 class="t serif" id="rsName" style="left:24px;top:112px;width:348px;font-size:33px;line-height:38px"></h1>
-  <div class="scroll" id="rsBody" style="top:210px;height:520px"></div>
-  <button class="t tl" id="rsRemove" style="left:0;top:742px;width:412px;text-align:center">This doesn’t fit. Remove it.</button>
-</section>
-<section class="scr" id="rootE" aria-label="Entry">
-  <button class="t tl" id="reBack" style="left:24px;top:62px">‹ Back</button>
-  <div class="a sheet torn" data-torn="364x580" style="left:24px;top:92px;width:364px;height:580px"></div>
-  <div class="a" id="reBody" style="left:24px;top:108px;width:364px;height:552px;overflow-y:auto;scrollbar-width:none;padding:12px 24px 24px;color:var(--night)">
-    <h1 class="serif" id="reDate" style="font-size:30px;line-height:38px;letter-spacing:-.05em;color:var(--night);text-shadow:none"></h1>
-    <div id="reMeta" class="rcpt"></div>
-    <div class="rdash"></div>
-    <div id="reMir"></div>
-    <div id="reTags" class="rtags"></div>
-    <div class="rplay"><span class="rp"><svg width="12" height="14" viewBox="0 0 14 17"><path d="M0 0l14 8.5L0 17z" fill="#F7E9DE"/></svg></span><span id="reWave" class="rwave"></span><span id="reDur" class="rdur"></span></div>
-    <div class="rdash"></div>
-    <div class="rl">What you said</div>
-    <p id="reText" class="rtxt"></p>
-    <div id="reAtt"></div>
-  </div>
-  <button class="a primary btnc" id="reShare" style="left:24px;top:677px;width:364px;height:52px;font-size:15px">Share with someone</button>
-  <button class="a cta btnc" id="reDone" style="left:24px;top:741px;width:364px;height:52px">Done for now</button>
-</section>
-
 <!-- ========== 9. RELICS ========== -->
 <section class="scr viz" id="relics" aria-label="Relics, your saved check-ins">
   <div class="vscroll" id="relList"></div>
-</section>
-
-<section class="scr" id="mem" aria-label="A memory for you">
-  <button class="t tl" id="memBack" style="left:24px;top:62px">‹ Back</button>
-  <div class="t lbl" id="memFrom" style="left:24px;top:124px;width:348px;font-size:14px;line-height:16px"></div>
-  <h1 class="t serif" id="memText" style="left:24px;top:156px;width:348px;font-size:32px;line-height:38px"></h1>
-  <div class="t" id="memNoteBox" style="left:24px;top:420px;width:348px;display:none"><textarea id="memNote" aria-label="Short note" placeholder="A few words is plenty…" style="width:348px;height:120px;background:var(--alb);border:0;border-radius:4px;padding:10px 14px;resize:none;outline:none"></textarea></div>
-  <button class="a cta btnc" id="memVoice" style="left:24px;top:617px;width:364px;height:52px">Reply by voice</button>
-  <button class="a primary btnc" id="memWrite" style="left:24px;top:681px;width:364px;height:52px;font-size:15px">Write a short note</button>
-  <button class="t tl" id="memSave" style="left:24px;top:749px;width:364px;text-align:center">Save for later</button>
-  <div class="t" style="left:24px;top:600px;width:348px;font:400 13px/18px var(--sans);color:rgba(202,186,215,.8)">No need to reply. Whatever you choose is enough.</div>
-</section>
-
-<section class="scr" id="snd" aria-label="Send a memory">
-  <button class="t tl" id="sndBack" style="left:24px;top:62px">‹ Close</button>
-  <div class="t lbl" style="left:24px;top:124px;width:348px;font-size:14px;line-height:16px">A friend’s view</div>
-  <h1 class="t serif" style="left:24px;top:152px;width:348px;font-size:32px;line-height:38px">Send Sam a memory.</h1>
-  <div class="t" style="left:24px;top:244px;width:348px;font:400 16px/24px var(--sans);color:var(--lav)">Sam won’t see a count or a reminder. Sam can answer if there’s energy, or just keep it.</div>
-  <div class="t chips" id="sndChips" style="left:24px;top:318px;width:348px"></div>
-  <textarea id="sndText" aria-label="Your memory" placeholder="Remember when…" style="position:absolute;left:24px;top:400px;width:348px;height:150px;background:var(--alb);border:0;border-radius:4px;padding:10px 14px;resize:none;outline:none;box-shadow:var(--ghost)"></textarea>
-  <button class="a cta btnc exh" id="sndSend" style="left:24px;top:741px;width:364px;height:52px">Send</button>
 </section>
 
 <div class="scrim" id="shr"><div class="sheetb" role="dialog" aria-label="Share"><h3>Share with someone</h3><p>Only the people you pick can see this. Nothing is shared unless you choose.</p><div id="shrOpts"></div><button class="tl" id="shrClose" style="color:var(--eggplant);text-shadow:none;margin:6px 0 0;width:100%;height:36px">Not now</button></div></div>
@@ -761,7 +612,7 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
 </div>
 
 <script>
-const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id)||document.createElement("div"); // removed voice screens resolve to a harmless detached node
 /* ---------- fit the 412x917 design stage to any screen ---------- */
 function fit(){const s=Math.min(innerWidth/412,innerHeight/917);const st=$("stage");st.style.transform=`scale(${s}) translate(-50%,-50%)`;st.style.transformOrigin="0 0";st.style.left="50%";st.style.top="50%";
   // translate in unscaled px: centre via margins
