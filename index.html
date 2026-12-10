@@ -460,6 +460,27 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
 @keyframes gfl{50%{margin-top:-6px}}
 #gdn .gcard{position:absolute;left:24px;top:712px;width:364px;height:auto;min-height:0;padding:12px 18px}
 #gdn .gcard h3{margin:2px 0 0}
+
+.bar{background:#f1f5fb!important;border-top:1px solid rgba(71,91,115,.14)}
+.tab span{font:600 11px/14px var(--sans)!important;letter-spacing:.04em!important;color:#475b73!important}
+.tab[aria-current=page] span{color:#0f62fe!important}
+#relics.viz{background:linear-gradient(180deg,#e3ebf6,#c6d8f3)}
+#relics .vscroll{position:absolute;left:0;top:0;width:412px;height:817px;overflow-y:auto;padding:78px 24px 60px;scrollbar-width:none}
+#relics .vscroll::-webkit-scrollbar{display:none}
+#relics .vh{position:relative;margin:6px 0 0;font:600 26px/32px var(--sans);color:#163b69;left:auto;top:auto;width:auto}
+#relics .vs{position:relative;margin:8px 0 0;font:400 15px/22px var(--sans);color:#475b73;left:auto;top:auto;width:auto}
+.rf{display:flex;gap:6px;margin:18px 0 4px;flex-wrap:wrap}
+.rf button{height:32px;padding:0 13px;border-radius:4px;background:rgba(237,244,253,.75);color:#26374d;font:400 14px/32px var(--sans);text-transform:none;letter-spacing:0}
+.rf button.on{background:#0f62fe;color:#fff}
+.rc{display:block;width:100%;text-align:left;margin-top:12px;border-radius:10px;background:rgba(255,255,255,.55);padding:12px 14px;text-transform:none;letter-spacing:0;color:#163b69}
+.rc .top{display:flex;align-items:center;gap:12px}
+.rc img{width:56px;height:56px;object-fit:contain;flex:none;-webkit-mask-image:radial-gradient(closest-side,#000 66%,transparent 100%);mask-image:radial-gradient(closest-side,#000 66%,transparent 100%)}
+.rc small{display:block;font:400 12px/16px var(--sans);letter-spacing:.05em;text-transform:uppercase;color:#475b73}
+.rc b{display:block;font:600 17px/24px var(--sans);color:#163b69}
+.rc .more{display:none;margin-top:10px}
+.rc .tg{display:flex;flex-wrap:wrap;gap:6px}.rc .tg span{height:26px;padding:0 10px;border-radius:4px;background:#edf4fd;color:#26374d;font:400 13px/26px var(--sans)}.rc .tg span.f{background:rgba(15,98,254,.1);color:#0f62fe}
+.rc.open .more{display:block}
+.rc .more p{margin:10px 0 0;font:400 14px/21px var(--sans);color:#475b73}
 </style>
 </head>
 <body>
@@ -653,10 +674,8 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
 </section>
 
 <!-- ========== 9. RELICS ========== -->
-<section class="scr" id="relics" aria-label="Relics">
-  <h1 class="t serif" style="left:24px;top:84px;width:364px;font-size:33px;line-height:38px">Relics</h1>
-  <div class="ptabs" id="relSeg" role="group" aria-label="Relics"><button data-t="mine">Yours</button><button data-t="shared">Shared with you</button></div>
-  <div class="scroll" id="relList" style="top:196px;height:621px;padding-bottom:28px"></div>
+<section class="scr viz" id="relics" aria-label="Relics, your saved check-ins">
+  <div class="vscroll" id="relList"></div>
 </section>
 
 <section class="scr" id="mem" aria-label="A memory for you">
@@ -774,7 +793,7 @@ const ICONS={
  relics:'<g fill="CLR" fill-rule="evenodd"><rect x="7" y="2" width="10" height="3.4" rx="1.2"/><path d="M8 6.6h8c1.8 0 3.2 1.4 3.2 3.2v9c0 1.8-1.4 3.2-3.2 3.2H8c-1.8 0-3.2-1.4-3.2-3.2v-9C4.8 8 6.2 6.6 8 6.6zM12 11.2l1.3 2.6 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z"/></g>'};
 const TABS=[["echoes","Echoes",52,44],["roots","Roots",190,37],["relics","Relics",321,38]];
 function drawBar(active,h){const b=$("bar");b.style.top=(917-h)+"px";b.style.height=h+"px";
-  b.innerHTML=TABS.map(([k,n,x,w])=>`<button class="tab" data-k="${k}" style="left:${x}px;width:${w}px" aria-label="${n}"${k===active?' aria-current="page"':''}><svg width="28" height="28" viewBox="0 0 24 24" style="position:absolute;left:${(w-28)/2}px;top:2px">${ICONS[k].replace(/CLR/g,k===active?'url(#iconG)':'#535642')}</svg><span>${n.toUpperCase()}</span></button>`).join("");
+  b.innerHTML=TABS.map(([k,n,x,w])=>`<button class="tab" data-k="${k}" style="left:${x}px;width:${w}px" aria-label="${n}"${k===active?' aria-current="page"':''}><svg width="28" height="28" viewBox="0 0 24 24" style="position:absolute;left:${(w-28)/2}px;top:2px">${ICONS[k].replace(/CLR/g,k===active?'#0f62fe':'#475b73')}</svg><span>${n.toUpperCase()}</span></button>`).join("");
   b.querySelectorAll(".tab").forEach(t=>t.onclick=()=>(t.dataset.k==="echoes"?startCheckin():go(t.dataset.k==="roots"?"cap":"relics")));
   // offset so the bar's tabs always sit at y=837
   b.querySelectorAll(".tab").forEach(t=>t.style.top=(837-(917-h))+"px");}
@@ -1253,6 +1272,18 @@ function renderGarden(){const all=vDays();const n=all.length;let sel=n-1;
  const avg=all.reduce((x,y)=>x+y.idx,0)/n;$("gdnS").textContent=`Every check-in, grown over ${n} days. Tap one to revisit it.`;draw();}
 $("vGarden").onclick=()=>{renderGarden();go("gdn");};$("gdnB").onclick=()=>go("cap");
 renderViz(false);
+
+
+/* ---------- Relics: your saved check-ins ---------- */
+let RELF="all";
+renderRelics=function(){const all=vDays().slice().reverse();const f=RELF;
+ const keep=d=>f==="all"||(f==="heavy"&&d.idx<=2)||(f==="mid"&&d.idx>=3&&d.idx<=4)||(f==="light"&&d.idx>=5);
+ const list=all.filter(keep);
+ $("relList").innerHTML=`<h1 class="vh">Relics</h1><p class="vs">Every check-in you’ve kept, newest first. Tap one to read it again.</p>
+ <div class="rf">${[["all","All"],["heavy","Heavier"],["mid","In between"],["light","Lighter"]].map(([k,n])=>`<button data-f="${k}" class="${k===f?"on":""}">${n}</button>`).join("")}</div>`+
+ (list.length?list.map((d,i)=>`<button class="rc" data-i="${i}"><div class="top"><img alt="" src="mood/m${d.idx}.png"><span><small>${d.d.toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"})} · ${d.time}${d.real?"":" · sample"}</small><b>${MOODS[d.idx]}</b></span></div><div class="more"><div class="tg">${d.imp.map(t=>`<span>${t}</span>`).join("")}${d.feel.map(t=>`<span class="f">${t}</span>`).join("")}</div><p>${d.note||"No note added."}</p></div></button>`).join(""):`<p class="vs" style="margin-top:24px">Nothing here yet. Check in from the Echoes tab.</p>`)+`<p class="vnote" style="margin-top:20px">Sample data is shown until you check in.</p>`;
+ $("relList").querySelectorAll(".rf button").forEach(b=>b.onclick=()=>{RELF=b.dataset.f;renderRelics();});
+ $("relList").querySelectorAll(".rc").forEach(b=>b.onclick=()=>b.classList.toggle("open"));};
 
 /* ---------- demo controls ---------- */
 document.addEventListener("click",e=>{const d=$("demo");if(d.classList.contains("on")&&!e.target.closest("#demo,#demoDot,#demoBtn"))d.classList.remove("on");});
