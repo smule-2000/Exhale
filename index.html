@@ -389,27 +389,53 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
 #ntf.on{transform:none;opacity:1}
 #ntf .ic{flex:none;width:38px;height:38px;border-radius:9px;background:linear-gradient(160deg,#6fa0ff,#0f62fe)}
 #ntf b{display:block;font:600 14px/19px var(--sans)}#ntf span{display:block;font:400 13px/17px var(--sans);color:#475b73}#ntf em{margin-left:auto;align-self:flex-start;font:400 12px/17px var(--sans);font-style:normal;color:#6b7b8f}
+
+/* ===== Home: mood data visualisation ===== */
+#cap.viz{background:#e3ebf6;font-family:var(--sans);color:#163b69}
+.vbg{position:absolute;inset:0;transition:opacity .7s ease;pointer-events:none}
+#vbg2{opacity:0}
+#cap .veye{position:absolute;left:24px;top:78px;font:400 13px/18px var(--sans);letter-spacing:.06em;color:#475b73}
+#cap .ckLink{left:auto;right:24px;top:68px;height:32px;line-height:32px;padding:0 14px;border-radius:4px;background:#edf4fd;color:#0f62fe;font:600 13px/32px var(--sans);letter-spacing:0;text-transform:none}
+#cap .vh{position:absolute;left:24px;top:108px;width:364px;font:600 26px/32px var(--sans);color:#163b69;margin:0}
+#cap .vs{position:absolute;left:24px;top:148px;width:364px;font:400 15px/22px var(--sans);color:#475b73;margin:0}
+.vchart{position:absolute;left:24px;top:208px;width:364px;height:232px;touch-action:none;cursor:pointer}
+.vchart svg{position:absolute;inset:0;overflow:visible}
+.vd{position:absolute;border-radius:50%;transform:translate(-50%,-50%);transition:width .3s var(--ease),height .3s var(--ease),opacity .3s;opacity:.92;pointer-events:none}
+.vd img{width:100%;height:100%;object-fit:contain;display:block;-webkit-mask-image:radial-gradient(closest-side,#000 66%,transparent 100%);mask-image:radial-gradient(closest-side,#000 66%,transparent 100%)}
+.vd.sel{opacity:1;z-index:2}
+.vdl{position:absolute;bottom:0;transform:translateX(-50%);font:400 11px/14px var(--sans);color:#475b73;letter-spacing:.04em;text-transform:uppercase}
+.vdl.sel{color:#163b69;font-weight:600}
+.vseg{position:absolute;left:24px;top:446px;display:flex;gap:6px}
+.vseg button{height:30px;padding:0 12px;border-radius:4px;background:rgba(237,244,253,.7);color:#26374d;font:400 13px/30px var(--sans);text-transform:none;letter-spacing:0}
+.vseg button.on{background:#0f62fe;color:#fff}
+.vcard{position:absolute;left:24px;top:488px;width:364px;height:196px;border-radius:10px;background:rgba(255,255,255,.55);padding:16px 18px;overflow:hidden}
+.vcard .d{font:400 12px/16px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#475b73;display:flex;justify-content:space-between}
+.vcard .d i{font-style:normal;color:#0f62fe}
+.vcard h3{font:600 20px/28px var(--sans)!important;text-transform:none;letter-spacing:0;color:#163b69;margin:6px 0 8px}
+.vcard .tg{display:flex;flex-wrap:wrap;gap:6px}
+.vcard .tg span{height:26px;padding:0 10px;border-radius:4px;background:#edf4fd;color:#26374d;font:400 13px/26px var(--sans)}
+.vcard .tg span.f{background:rgba(15,98,254,.1);color:#0f62fe}
+.vcard p{font:400 14px/21px var(--sans);color:#475b73;margin:10px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#cap #capStart{background:#0f62fe;color:#fff;border-radius:4px;font:600 16px/24px var(--sans);text-transform:none;letter-spacing:0;display:grid;place-items:center}
+#cap #capType{color:#0f62fe;font:600 14px/36px var(--sans);text-transform:none;letter-spacing:0}
+.vizon .sb b{color:#161616}
 </style>
 </head>
 <body>
 <div id="stage">
 
 <!-- ========== 1. VOICE CAPTURE (Refined 1 · Voice capture, 1:95) ========== -->
-<section class="scr on" id="cap" aria-label="Voice capture">
-  <div class="a static" style="left:78px;top:190px;width:256px;height:256px" id="capOrb">
-    <div class="track"></div>
-    <div class="spin"><div class="arc"></div><div class="sat sat1"></div><div class="sat sat2"></div></div>
-    <div class="rip" style="left:44px;top:46px"></div><div class="rip" style="left:44px;top:46px;animation-delay:-3s"></div>
-    <div class="orb breathe" style="left:44px;top:46px">
-      <svg viewBox="0 0 168 168"><defs><linearGradient id="og1" x1="84.38" y1="-131.56" x2="84" y2="168" gradientUnits="userSpaceOnUse"><stop stop-color="#DB3E1D"/><stop offset="1" stop-color="#CABAD7"/></linearGradient></defs><circle cx="85.5" cy="85.2" r="84" fill="#e59281" opacity=".3"/><circle cx="84" cy="84" r="84" fill="url(#og1)"/></svg>
-      <svg class="glyph" viewBox="0 0 95 95"><path d="M47.5 65.3125C52.2242 65.3125 56.7549 63.4358 60.0953 60.0953C63.4358 56.7548 65.3125 52.2242 65.3125 47.5V23.75C65.3125 19.0258 63.4358 14.4952 60.0953 11.1547C56.7549 7.81417 52.2242 5.9375 47.5 5.9375C42.7758 5.9375 38.2452 7.81417 34.9047 11.1547C31.5642 14.4952 29.6875 19.0258 29.6875 23.75V47.5C29.6875 52.2242 31.5642 56.7548 34.9047 60.0953C38.2452 63.4358 42.7758 65.3125 47.5 65.3125Z" fill="#F7E9DE"/><path d="M74.3672 47.5371C73.5906 47.4534 72.8123 47.6792 72.201 48.1654C71.5897 48.6517 71.1947 49.3593 71.1016 50.1348C70.4497 55.9381 67.6825 61.2978 63.3287 65.1899C58.975 69.082 53.3398 71.2336 47.5 71.2336C41.6602 71.2336 36.025 69.082 31.6713 65.1899C27.3175 61.2978 24.5503 55.9381 23.8984 50.1348C23.8053 49.3593 23.4103 48.6517 22.799 48.1654C22.1877 47.6792 21.4094 47.4534 20.6328 47.5371C20.2436 47.574 19.8656 47.6883 19.5212 47.8734C19.1768 48.0585 18.873 48.3106 18.6275 48.6149C18.3819 48.9191 18.1998 49.2695 18.0917 49.6452C17.9836 50.0209 17.9518 50.4145 17.998 50.8027C18.7573 57.5385 21.8072 63.8091 26.6373 68.5649C31.4674 73.3206 37.7845 76.273 44.5312 76.9277V86.0938C44.5312 86.8811 44.844 87.6362 45.4008 88.193C45.9575 88.7497 46.7126 89.0625 47.5 89.0625C48.2874 89.0625 49.0425 88.7497 49.5992 88.193C50.156 87.6362 50.4687 86.8811 50.4687 86.0938V76.9277C57.2155 76.273 63.5326 73.3206 68.3627 68.5649C73.1928 63.8091 76.2427 57.5385 77.0019 50.8027C77.0482 50.4145 77.0164 50.0209 76.9083 49.6452C76.8002 49.2695 76.618 48.9191 76.3725 48.6149C76.127 48.3106 75.8231 48.0585 75.4788 47.8734C75.1344 47.6883 74.7564 47.574 74.3672 47.5371Z" fill="#F7E9DE"/></svg>
-    </div>
-  </div>
-  <h1 class="t serif bre" style="left:24px;top:486px;width:364px;font-size:34px;line-height:40px;text-align:center">Say whatever you couldn’t say out loud today</h1>
-  <button class="a primary btnc exh" id="capStart" style="left:24px;top:693px;width:364px;height:52px;font-size:15px;line-height:20px">Tap to start</button>
+<section class="scr on viz" id="cap" aria-label="Home, your mood over time">
+  <div class="vbg" id="vbg1"></div><div class="vbg" id="vbg2"></div>
+  <div class="veye" id="vEye">YOUR LAST 7 DAYS</div>
   <button class="ckLink" id="ckStart" aria-label="Quick mood check-in">Check in</button>
-  <button class="t tl" id="capType" style="left:24px;top:761px;width:364px;height:36px;font-size:14px;line-height:36px;text-align:center;color:var(--alb)">Type quietly instead</button>
-  
+  <h1 class="vh" id="vH">Gentler days are adding up</h1>
+  <p class="vs" id="vS"></p>
+  <div class="vchart" id="vChart" role="img" aria-label="Your mood over time. Tap or drag a day to see it."><svg id="vLine" viewBox="0 0 364 232" width="364" height="232"></svg><div id="vDots"></div></div>
+  <div class="vseg" id="vSeg"><button class="on" data-n="7">7 days</button><button data-n="14">14 days</button></div>
+  <div class="vcard" id="vCard"></div>
+  <button class="a" id="capStart" style="left:24px;top:700px;width:364px;height:50px">Say it out loud</button>
+  <button class="t tl" id="capType" style="left:24px;top:761px;width:364px;height:36px;font-size:14px;line-height:36px;text-align:center">Type quietly instead</button>
 </section>
 
 <!-- ========== 2. RECORDING (1:123) ========== -->
@@ -704,7 +730,7 @@ function go(id){
   $("bar").style.zIndex=30;
   if(id==="roots")renderRoots();if(id==="relics")renderRelics();
   if(id==="a2"){const e=$("a2");e.classList.remove("on");void e.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add("on")));}
-  document.body.classList.toggle("ckon",/^ck\d$/.test(id));
+  document.body.classList.toggle("ckon",/^ck\d$/.test(id));document.body.classList.toggle("vizon",id==="cap");if(id==="cap"&&window.renderViz)renderViz();
   cur=id;
 }
 let cur="cap";
@@ -1083,7 +1109,7 @@ $("ck3b").onclick=()=>go("ck2");$("ck3n").onclick=$("ck3s").onclick=()=>go("ck4"
 $("ck4b").onclick=()=>go("ck3");
 $("ck4t").oninput=e=>{$("ck4c").textContent=e.target.value.length.toLocaleString()+" / 1,000";};
 const ckLog=()=>{CK.n=$("ck4t").value.trim();
- try{const L=JSON.parse(localStorage.getItem("exhale.checkins")||"[]");L.push({t:Date.now(),mood:MOODS[CK.i7==null?3:CK.i7],feelings:[...CK.f],impact:[...CK.i],note:CK.n});localStorage.setItem("exhale.checkins",JSON.stringify(L));}catch(e){}
+ try{const L=JSON.parse(localStorage.getItem("exhale.checkins")||"[]");L.push({t:Date.now(),idx:CK.i7==null?3:CK.i7,mood:MOODS[CK.i7==null?3:CK.i7],feelings:[...CK.f],impact:[...CK.i],note:CK.n});localStorage.setItem("exhale.checkins",JSON.stringify(L));}catch(e){}
  go("ck5");};
 $("ck4n").onclick=$("ck4s").onclick=ckLog;
 $("ck5n").onclick=ckEnd;
@@ -1097,6 +1123,55 @@ function showNtf(){clearTimeout(ntfT);
   clearTimeout(ntfHide);ntfHide=setTimeout(()=>{n.classList.remove("on");ntfT=setTimeout(showNtf,NTF_MS);},9000);}
 $("ntf").onclick=()=>{clearTimeout(ntfHide);$("ntf").classList.remove("on");startCheckin();ntfT=setTimeout(showNtf,NTF_MS);};
 ntfT=setTimeout(showNtf,NTF_MS);
+
+
+/* ---------- home: mood data visualisation ---------- */
+const VSEED=[[2,["Parenting","Family"],["Overwhelmed","Worried"],"Three wake-ups last night. I snapped at everyone and hated it.","9:12 PM"],
+[1,["Parenting","Self-care"],["Drained","Guilty"],"No time to myself again. I miss who I was before all this.","10:03 PM"],
+[2,["Partner","Parenting"],["Lonely","Stressed"],"We barely talked today. Just handoffs.","9:40 PM"],
+[3,["Family"],["Worried"],"Mum came over for an hour. That helped more than I expected.","8:55 PM"],
+[2,["Work","Parenting"],["Stressed","Annoyed"],"Meeting ran late, daycare pickup was chaos.","7:48 PM"],
+[1,["Parenting","Identity"],["Ashamed","Discouraged"],"Lost my temper over spilled milk. I felt awful after.","10:20 PM"],
+[3,["Partner","Family"],["Worried"],"Talked it through with my partner. Just being heard helped.","9:05 PM"],
+[3,["Self-care"],["Stressed"],"Fifteen minutes alone with tea. Small, but mine.","8:30 PM"],
+[4,["Parenting"],[],"A good morning. She laughed at breakfast and I actually noticed.","8:10 AM"],
+[2,["Money","Work"],["Anxious","Stressed"],"Bills and deadlines piling up at once.","9:50 PM"],
+[4,["Friends"],[],"Coffee with a friend who has a toddler too. Didn’t feel alone.","6:45 PM"],
+[3,["Parenting","Self-care"],["Tired"],"Short night, but I took a walk and it lifted a little.","8:20 PM"],
+[5,["Family","Parenting"],[],"Park day. Everyone was calm. I took a breath and meant it.","5:30 PM"],
+[4,["Self-care","Partner"],[],"Early bedtime. Felt rested for the first time in a while.","9:15 PM"]];
+const VN=14;let vRange=7,vSel=null,vTopBg=1,vShowLabel=true;
+function vDays(){const out=[];const now=new Date();now.setHours(12,0,0,0);
+ let real={};try{JSON.parse(localStorage.getItem("exhale.checkins")||"[]").forEach(c=>{const d=new Date(c.t);d.setHours(12,0,0,0);real[d.getTime()]=c;});}catch(e){}
+ for(let i=VN-1;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);const sd=VSEED[VN-1-i];const r=real[d.getTime()];
+  if(r){const idx=r.idx!=null?r.idx:Math.max(0,MOODS.indexOf(r.mood));out.push({d,idx,imp:r.impact||[],feel:r.feelings||[],note:r.note||"",time:new Date(r.t).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}),real:true});}
+  else out.push({d,idx:sd[0],imp:sd[1],feel:sd[2],note:sd[3],time:sd[4],real:false});}
+ return out;}
+function vBg(idx){const g=idx==null?["#e3ebf6","#c6d8f3"]:MG[idx];const n=$("vbg"+(vTopBg===1?2:1)),o=$("vbg"+vTopBg);
+ n.style.background=`linear-gradient(180deg,${g[0]},${g[1]})`;n.style.opacity=1;o.style.opacity=0;vTopBg=vTopBg===1?2:1;}
+function renderViz(keepSel){const all=vDays();const days=all.slice(VN-vRange);if(vSel==null||vSel>=days.length||!keepSel)vSel=days.length-1;
+ const W=364,H=232,padX=vRange===7?30:18,top=34,bot=176;const xs=days.map((_,i)=>padX+i*((W-2*padX)/(days.length-1)));
+ const ys=days.map(d=>bot-(d.idx/7)*(bot-top));
+ // smooth line
+ let path=`M${xs[0]},${ys[0]}`;for(let i=1;i<days.length;i++){const cx=(xs[i-1]+xs[i])/2;path+=` C${cx},${ys[i-1]} ${cx},${ys[i]} ${xs[i]},${ys[i]}`;}
+ $("vLine").innerHTML=`<defs><linearGradient id="vlg" x1="0" x2="1"><stop offset="0" stop-color="#8a3ffc"/><stop offset=".38" stop-color="#0f62fe"/><stop offset=".7" stop-color="#007d79"/><stop offset="1" stop-color="#d02670"/></linearGradient></defs>
+ <path d="${path}" fill="none" stroke="url(#vlg)" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>`;
+ const sz=vRange===7?54:34,big=vRange===7?96:70;
+ $("vDots").innerHTML=days.map((d,i)=>`<div class="vd${i===vSel?" sel":""}" data-i="${i}" style="left:${xs[i]}px;top:${ys[i]}px;width:${i===vSel?big:sz}px;height:${i===vSel?big:sz}px"><img alt="" src="mood/m${d.idx}.png"></div><span class="vdl${i===vSel?" sel":""}" style="left:${xs[i]}px">${vRange===7||i%2===(days.length-1)%2?d.d.toLocaleDateString([],{weekday:"short"}).slice(0,vRange===7?3:1):""}</span>`).join("");
+ const mean=a=>a.reduce((x,y)=>x+y.idx,0)/a.length,h=Math.floor(days.length/2);const diff=mean(days.slice(h))-mean(days.slice(0,h));
+ const tc={};days.forEach(d=>d.imp.forEach(t=>tc[t]=(tc[t]||0)+1));const top1=Object.entries(tc).sort((a,b)=>b[1]-a[1])[0];
+ $("vH").textContent=diff>.5?"Gentler days are adding up":diff<-.5?"A heavier stretch, and you’re still showing up":"Steady, with ups and downs";
+ $("vS").textContent=(top1?`${top1[0]} came up in ${top1[1]} of your last ${days.length} check-ins. `:"")+(diff>.5?"Your later days feel lighter than your earlier ones.":diff<-.5?"Be gentle with yourself this week.":"That’s a normal rhythm.");
+ $("vEye").textContent=`YOUR LAST ${vRange} DAYS`;
+ const d=days[vSel];$("vCard").innerHTML=`<div class="d"><span>${d.d.toLocaleDateString([],{weekday:"long",month:"short",day:"numeric"})} · ${d.time}</span>${d.real?"":"<i>Sample data</i>"}</div><h3>${MOODS[d.idx]}</h3><div class="tg">${d.imp.map(t=>`<span>${t}</span>`).join("")}${d.feel.map(t=>`<span class="f">${t}</span>`).join("")}</div><p>${d.note||"No note added."}</p>`;
+ vBg(d.idx);$("vSeg").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.n===vRange));
+ window._vx=xs;}
+(()=>{const ch=$("vChart");let drag=false;
+ const pick=e=>{const r=ch.getBoundingClientRect(),k=r.width/364,x=(e.clientX-r.left)/k;let bi=0,bd=1e9;(window._vx||[]).forEach((px,i)=>{const dd=Math.abs(px-x);if(dd<bd){bd=dd;bi=i;}});if(bi!==vSel){vSel=bi;renderViz(true);try{navigator.vibrate&&navigator.vibrate(8);}catch(_){}}};
+ ch.addEventListener("pointerdown",e=>{drag=true;ch.setPointerCapture(e.pointerId);pick(e);});ch.addEventListener("pointermove",e=>{if(drag)pick(e);});
+ const up=()=>drag=false;ch.addEventListener("pointerup",up);ch.addEventListener("pointercancel",up);
+ $("vSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{vRange=+b.dataset.n;vSel=null;renderViz(false);});})();
+renderViz();
 
 /* ---------- demo controls ---------- */
 document.addEventListener("click",e=>{const d=$("demo");if(d.classList.contains("on")&&!e.target.closest("#demo,#demoDot,#demoBtn"))d.classList.remove("on");});
