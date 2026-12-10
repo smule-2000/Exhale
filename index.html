@@ -593,6 +593,39 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
 #ck5 .sheet2>div:first-child{top:64px!important}
 .vcard .tg,.rc .tg{gap:8px;margin:16px 0}
 .vcard .tg span,.rc .tg span{height:36px;padding:0 16px;font:400 15px/36px var(--sans);border-radius:4px}
+
+.grp{margin-top:16px}
+.grp small{display:block;font:600 12px/16px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#475b73;margin-bottom:8px}
+.vcard .tg,.rc .tg{margin:0}
+.vcard .tg span.f,.rc .tg span.f{background:#edf4fd;color:#26374d}
+.vcard .nt,.rc .nt{margin-top:16px;padding-top:16px;border-top:1px solid rgba(22,59,105,.12);font:400 16px/24px var(--sans);color:#161616}
+
+/* ===== IBM Carbon alignment ===== */
+/* Tags: read-only, 8px gaps, two category colours (Carbon: use colour to tell categories apart), sentence case */
+.vcard .tg,.rc .tg{display:flex;flex-wrap:wrap;gap:8px}
+.vcard .tg span,.rc .tg span{height:32px;padding:0 12px;font:400 14px/32px var(--sans);border-radius:16px;white-space:nowrap}
+.tg span.t1{background:#d0e2ff;color:#002d9c}
+.tg span.t2{background:#e8daff;color:#491d8b}
+.grp small{font:400 14px/18px var(--sans);letter-spacing:0;text-transform:none;color:#525252;margin-bottom:8px}
+/* Line tabs: auto width, left-aligned, 2px selected rule */
+.vseg{justify-content:flex-start;gap:0;border-bottom:1px solid #c6c6c6}
+.vseg button{flex:none;padding:0 16px;font:400 16px/52px var(--sans);color:#525252}
+.vseg button.on{color:#161616;font-weight:600}
+.vseg button.on::after{left:0;right:0;height:2px;background:#0f62fe;border-radius:0}
+/* Sentence case labels outside the pixel-matched check-in */
+#cap *,#relics *,#gdn *,#bar *,#exitD *{text-transform:none!important;letter-spacing:0!important}
+/* Ghost button for the quiet action; secondary stays for paired negative actions */
+.ck .btn.sec{background:transparent;color:#0f62fe}
+/* Focus (Carbon: 2px #0f62fe inset ring) */
+button:focus-visible,.tab:focus-visible,[role=slider]:focus-visible,textarea:focus-visible{outline:2px solid #0f62fe;outline-offset:-2px}
+/* Confirmation dialog: sec left, danger primary right, 50% each */
+#exitD .box{border-radius:4px;padding:24px 24px 0;text-align:left;width:352px}
+#exitD h3{font:400 20px/28px var(--sans);color:#161616}
+#exitD p{font:400 16px/24px var(--sans);color:#525252;margin:8px 0 24px}
+#exitD .acts{display:flex;margin:0 -24px}
+#exitD .acts .btn{flex:1;height:64px;border-radius:0;margin:0;text-align:left;padding:0 16px;font:400 16px/24px var(--sans);display:flex;align-items:flex-start;padding-top:16px}
+#exitD .btn.sec{background:#e0e0e0;color:#161616}
+#exitD .btn.dng{background:#da1e28;color:#fff}
 </style>
 </head>
 <body>
@@ -602,7 +635,7 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
 <section class="scr on viz" id="cap" aria-label="Home, your mood over time">
   <div class="vbg" id="vbg1"></div><div class="vbg" id="vbg2"></div>
   <div class="vscroll" id="vScroll">
-    <div class="veye" id="vEye">YOUR LAST 7 DAYS</div>
+    <div class="veye" id="vEye">Your last 7 days</div>
     <h1 class="vh" id="vH">Gentler days are adding up</h1>
     <p class="vs" id="vS"></p>
     <div class="vchart" id="vChart" role="img" aria-label="Your mood over time. Tap or drag a day to see it."><svg id="vLine" viewBox="0 0 364 232" width="364" height="232"></svg><div id="vDots"></div></div>
@@ -642,7 +675,7 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
 <section class="scr ck" id="ck1" aria-label="Check in, mood"><div class="f"><div class="st"><b>9:41</b><svg width="67" height="23" viewBox="0 0 67 23" fill="#161616"><g><rect x="1" y="12" width="3" height="5" rx=".8"/><rect x="6" y="9" width="3" height="8" rx=".8"/><rect x="11" y="6" width="3" height="11" rx=".8"/></g><path d="M31 7.5a8 8 0 0 1 11 0M33 10.5a5 5 0 0 1 7 0" stroke="#161616" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="36.5" cy="14.5" r="1.4"/><rect x="45" y="5.5" width="20" height="11" rx="3" fill="none" stroke="#161616" stroke-width="1.3"/><rect x="47" y="7.5" width="16" height="7" rx="1.5"/></svg></div><div class="sheet2"><button class="x close" id="ck1x" aria-label="Close"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l12 12M17 5L5 17"/></svg></button><div class="t14" style="top:80px">Breathe in</div><h2 style="top:110px">How are you right now?</h2><div class="t14" style="top:152px">Take a moment just for you.</div><div class="vis" id="ck1v" style="left:79px;top:194px;width:244px;height:227px"></div><h2 id="ck1lbl" style="top:443px">Find your feeling</h2><div class="track" id="ck1t" style="top:497px" role="slider" aria-label="Mood" aria-valuemin="0" aria-valuemax="7" tabindex="0"><div class="thumb" id="ck1th"></div></div><div class="rng" style="top:561px"><span>Very unpleasant</span><span>Very pleasant</span></div><div class="p16" style="top:606px;text-align:center">Slide to find what feels right</div><button class="btn pri" id="ck1n" style="top:671px" disabled>Slide to choose a mood</button></div></div></section>
 <section class="scr ck" id="ck2" aria-label="Check in, notice it"><div class="f"><div class="st"><b>9:41</b><svg width="67" height="23" viewBox="0 0 67 23" fill="#161616"><g><rect x="1" y="12" width="3" height="5" rx=".8"/><rect x="6" y="9" width="3" height="8" rx=".8"/><rect x="11" y="6" width="3" height="11" rx=".8"/></g><path d="M31 7.5a8 8 0 0 1 11 0M33 10.5a5 5 0 0 1 7 0" stroke="#161616" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="36.5" cy="14.5" r="1.4"/><rect x="45" y="5.5" width="20" height="11" rx="3" fill="none" stroke="#161616" stroke-width="1.3"/><rect x="47" y="7.5" width="16" height="7" rx="1.5"/></svg></div><div class="sheet2"><button class="x back" id="ck2b" aria-label="Back"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 5L7.5 11l6 6"/></svg></button><button class="x close" id="ck2x" aria-label="Close"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l12 12M17 5L5 17"/></svg></button><div class="vis" id="ck2v" style="left:126px;top:50px;width:150px;height:140px"></div><h2 class="ckm" style="top:190px">Slightly unpleasant</h2><div class="e" style="top:248px">1 OF 3  ·  NOTICE IT</div><div class="q" style="top:288px">What’s having the biggest impact on you?</div><div class="cks" id="ck2c" style="top:330px"></div><div class="p16" style="top:558px">Choose any that fit</div><button class="btn pri" id="ck2n" style="top:671px">Next</button><button class="btn sec" id="ck2s" style="top:731px">Skip this step</button><i class="hi" style="top:795px"></i></div></div></section>
 <section class="scr ck" id="ck3" aria-label="Check in, name it"><div class="f"><div class="st"><b>9:41</b><svg width="67" height="23" viewBox="0 0 67 23" fill="#161616"><g><rect x="1" y="12" width="3" height="5" rx=".8"/><rect x="6" y="9" width="3" height="8" rx=".8"/><rect x="11" y="6" width="3" height="11" rx=".8"/></g><path d="M31 7.5a8 8 0 0 1 11 0M33 10.5a5 5 0 0 1 7 0" stroke="#161616" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="36.5" cy="14.5" r="1.4"/><rect x="45" y="5.5" width="20" height="11" rx="3" fill="none" stroke="#161616" stroke-width="1.3"/><rect x="47" y="7.5" width="16" height="7" rx="1.5"/></svg></div><div class="sheet2"><button class="x back" id="ck3b" aria-label="Back"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 5L7.5 11l6 6"/></svg></button><button class="x close" id="ck3x" aria-label="Close"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l12 12M17 5L5 17"/></svg></button><div class="vis" id="ck3v" style="left:126px;top:50px;width:150px;height:140px"></div><h2 class="ckm" style="top:190px">Slightly unpleasant</h2><div class="e" style="top:259px">2 OF 3  ·  NAME IT</div><div class="q" style="top:288px">What best describes this feeling?</div><div class="cks" id="ck3c" style="top:324px"></div><div class="p16" style="top:640px">Choose any that fit.</div><button class="btn pri" id="ck3n" style="top:671px">Next</button><button class="btn sec" id="ck3s" style="top:731px">Skip this step</button><i class="hi" style="top:795px"></i></div></div></section>
-<section class="scr ck" id="ck4" aria-label="Check in, note"><div class="f"><div class="st"><b>9:41</b><svg width="67" height="23" viewBox="0 0 67 23" fill="#161616"><g><rect x="1" y="12" width="3" height="5" rx=".8"/><rect x="6" y="9" width="3" height="8" rx=".8"/><rect x="11" y="6" width="3" height="11" rx=".8"/></g><path d="M31 7.5a8 8 0 0 1 11 0M33 10.5a5 5 0 0 1 7 0" stroke="#161616" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="36.5" cy="14.5" r="1.4"/><rect x="45" y="5.5" width="20" height="11" rx="3" fill="none" stroke="#161616" stroke-width="1.3"/><rect x="47" y="7.5" width="16" height="7" rx="1.5"/></svg></div><div class="sheet2 r34"><button class="x back" id="ck4b" aria-label="Back"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 5L7.5 11l6 6"/></svg></button><button class="x close" id="ck4x" aria-label="Close"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l12 12M17 5L5 17"/></svg></button><div class="vis" id="ck4v" style="left:126px;top:50px;width:150px;height:140px"></div><h2 class="ckm" style="top:190px">Slightly unpleasant</h2><div class="e" style="top:243px">3 OF 3  ·  LET IT OUT</div><div class="q" style="top:278px">Want to put it into words?</div><div class="p16" style="top:319px;height:48px">There’s no right way to feel as a parent. A few words are enough.</div><textarea class="note" id="ck4t" maxlength="1000" placeholder="What’s on your mind today?" aria-label="Optional note" style="top:382px"></textarea><div class="meta" style="top:614px"><span>Optional</span><span id="ck4c">0 / 1,000</span></div><button class="btn pri" id="ck4n" style="top:671px">Next</button><button class="btn sec" id="ck4s" style="top:731px">Log Mood</button><i class="hi" style="top:795px"></i></div></div></section>
+<section class="scr ck" id="ck4" aria-label="Check in, note"><div class="f"><div class="st"><b>9:41</b><svg width="67" height="23" viewBox="0 0 67 23" fill="#161616"><g><rect x="1" y="12" width="3" height="5" rx=".8"/><rect x="6" y="9" width="3" height="8" rx=".8"/><rect x="11" y="6" width="3" height="11" rx=".8"/></g><path d="M31 7.5a8 8 0 0 1 11 0M33 10.5a5 5 0 0 1 7 0" stroke="#161616" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="36.5" cy="14.5" r="1.4"/><rect x="45" y="5.5" width="20" height="11" rx="3" fill="none" stroke="#161616" stroke-width="1.3"/><rect x="47" y="7.5" width="16" height="7" rx="1.5"/></svg></div><div class="sheet2 r34"><button class="x back" id="ck4b" aria-label="Back"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 5L7.5 11l6 6"/></svg></button><button class="x close" id="ck4x" aria-label="Close"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l12 12M17 5L5 17"/></svg></button><div class="vis" id="ck4v" style="left:126px;top:50px;width:150px;height:140px"></div><h2 class="ckm" style="top:190px">Slightly unpleasant</h2><div class="e" style="top:243px">3 OF 3  ·  LET IT OUT</div><div class="q" style="top:278px">Want to put it into words?</div><div class="p16" style="top:319px;height:48px">There’s no right way to feel as a parent. A few words are enough.</div><textarea class="note" id="ck4t" maxlength="1000" placeholder="What’s on your mind today?" aria-label="Optional note" style="top:382px"></textarea><div class="meta" style="top:614px"><span>Optional</span><span id="ck4c">0 / 1,000</span></div><button class="btn pri" id="ck4n" style="top:671px">Next</button><button class="btn sec" id="ck4s" style="top:731px">Skip and log mood</button><i class="hi" style="top:795px"></i></div></div></section>
 <section class="scr ck" id="ck5" aria-label="Check in, logged"><div class="f"><div class="st"><b>9:41</b><svg width="67" height="23" viewBox="0 0 67 23" fill="#161616"><g><rect x="1" y="12" width="3" height="5" rx=".8"/><rect x="6" y="9" width="3" height="8" rx=".8"/><rect x="11" y="6" width="3" height="11" rx=".8"/></g><path d="M31 7.5a8 8 0 0 1 11 0M33 10.5a5 5 0 0 1 7 0" stroke="#161616" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="36.5" cy="14.5" r="1.4"/><rect x="45" y="5.5" width="20" height="11" rx="3" fill="none" stroke="#161616" stroke-width="1.3"/><rect x="47" y="7.5" width="16" height="7" rx="1.5"/></svg></div><div class="sheet2 r34"><div style="left:16px;top:22px;font:400 14px/20px var(--sans);color:#475b73">Breathe in</div><button class="x close bg" id="ck5x" aria-label="Close"><svg viewBox="0 0 22 22" fill="none" stroke="#26374d" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l12 12M17 5L5 17"/></svg></button><h2 style="top:328.5px;left:0;width:402px">✓  Logged</h2><div class="q" style="top:378.5px;color:#163b69;text-align:center;white-space:normal">This will be tracked over a long period of time</div><div class="p16" id="ck5s" style="top:448.5px;text-align:center">A small check-in. A little more understanding.</div><button class="btn pri pill" id="ck5n" style="top:731px">Continue to home</button><i class="hi" style="top:795px"></i></div></div></section>
 
 <!-- ========== 8. ROOTS ========== -->
@@ -664,7 +697,7 @@ textarea{font:400 16px/23px var(--sans);color:#3e3e3e}
   <svg style="position:absolute;left:322px;top:21px" width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="#161616" stroke-width="2" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0 1 14 0M4 7a6.5 6.5 0 0 1 9 0"/><circle cx="8.5" cy="10.2" r="1.2" fill="#161616" stroke="none"/></svg>
   <span style="position:absolute;left:346px;top:20px;width:26px;height:12px;border-radius:4px;border:1px solid rgba(22,22,22,.4)"></span><span style="position:absolute;left:348px;top:22px;width:22px;height:8px;border-radius:2.5px;background:#161616"></span>
 </div>
-<div id="exitD" role="alertdialog" aria-labelledby="exT" aria-hidden="true"><div class="box"><h3 id="exT">Exit this check-in?</h3><p>Your answers so far won’t be saved.</p><button class="btn pri" id="exStay">Keep going</button><button class="btn sec" id="exGo">Exit</button></div></div>
+<div id="exitD" role="alertdialog" aria-labelledby="exT" aria-hidden="true"><div class="box"><h3 id="exT">Exit check-in?</h3><p>Your answers so far won’t be saved.</p><div class="acts"><button class="btn sec" id="exStay">Keep going</button><button class="btn dng" id="exGo">Exit check-in</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 <svg width="0" height="0" style="position:absolute"><defs>
 <g id="aiMono"><path d="M12.5 3C13.2 8.5 14.8 11.6 21 13C14.8 14.4 13.2 17.5 12.5 23C11.8 17.5 10.2 14.4 4 13C10.2 11.6 11.8 8.5 12.5 3Z" fill="#F7E9DE"/><path d="M21.5 1C21.9 3.6 23 4.7 25.5 5.2C23 5.7 21.9 6.8 21.5 9.4C21.1 6.8 20 5.7 17.5 5.2C20 4.7 21.1 3.6 21.5 1Z" fill="#F7E9DE"/><circle cx="22.5" cy="20.5" r="1.4" fill="#F7E9DE"/></g>
@@ -744,7 +777,7 @@ const ICONS={
  relics:'<g fill="CLR" fill-rule="evenodd"><rect x="7" y="2" width="10" height="3.4" rx="1.2"/><path d="M8 6.6h8c1.8 0 3.2 1.4 3.2 3.2v9c0 1.8-1.4 3.2-3.2 3.2H8c-1.8 0-3.2-1.4-3.2-3.2v-9C4.8 8 6.2 6.6 8 6.6zM12 11.2l1.3 2.6 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z"/></g>'};
 const TABS=[["echoes","Echoes",52,44],["roots","Roots",190,37],["relics","Relics",321,38]];
 function drawBar(active,h){const b=$("bar");b.style.top="auto";b.style.bottom="0";b.style.height=h+"px";
-  b.innerHTML=TABS.map(([k,n,x,w])=>`<button class="tab" data-k="${k}" style="left:${x}px;width:${w}px" aria-label="${n}"${k===active?' aria-current="page"':''}><svg width="28" height="28" viewBox="0 0 24 24" style="position:absolute;left:${(w-28)/2}px;top:2px">${ICONS[k].replace(/CLR/g,k===active?'#0f62fe':'#475b73')}</svg><span>${n.toUpperCase()}</span></button>`).join("");
+  b.innerHTML=TABS.map(([k,n,x,w])=>`<button class="tab" data-k="${k}" style="left:${x}px;width:${w}px" aria-label="${n}"${k===active?' aria-current="page"':''}><svg width="28" height="28" viewBox="0 0 24 24" style="position:absolute;left:${(w-28)/2}px;top:2px">${ICONS[k].replace(/CLR/g,k===active?'#0f62fe':'#475b73')}</svg><span>${n}</span></button>`).join("");
   b.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{const k=t.dataset.k;const cur=document.querySelector(".scr.on");const mid=cur&&/^ck[1-4]$/.test(cur.id)&&(cur.id!=="ck1"||!$("ck1n").disabled);
     const dest=()=>k==="echoes"?startCheckin():go(k==="roots"?"cap":"relics");
     if(mid&&k!=="echoes"){askExit(dest);return;}dest();});
@@ -1130,7 +1163,8 @@ function startCheckin(){CK.m=null;CK.i7=null;CK.f.clear();CK.i.clear();CK.n="";$
 $("ckStart").onclick=()=>go("lockS");$("lockBack").onclick=()=>go("cap");$("lockOpen").onclick=startCheckin;
 
 let _exitCb=null;
-function askExit(cb){_exitCb=cb;const d=$("exitD");d.classList.add("on");d.setAttribute("aria-hidden","false");}
+function askExit(cb){_exitCb=cb;const d=$("exitD");d.classList.add("on");d.setAttribute("aria-hidden","false");setTimeout(()=>$("exGo").focus(),50);}
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("exitD").classList.contains("on"))closeExit();});
 function closeExit(){const d=$("exitD");d.classList.remove("on");d.setAttribute("aria-hidden","true");}
 $("exStay").onclick=closeExit;$("exGo").onclick=()=>{closeExit();const f=_exitCb;_exitCb=null;f&&f();};
 const ckEnd=()=>go("cap");
@@ -1172,6 +1206,7 @@ const VSEED=[[2,["Parenting","Family"],["Overwhelmed","Worried"],"Three wake-ups
 [3,["Parenting","Self-care"],["Tired"],"Short night, but I took a walk and it lifted a little.","8:20 PM"],
 [5,["Family","Parenting"],[],"Park day. Everyone was calm. I took a breath and meant it.","5:30 PM"],
 [4,["Self-care","Partner"],[],"Early bedtime. Felt rested for the first time in a while.","9:15 PM"]];
+function tagGrp(l,a,c){return a&&a.length?`<div class="grp"><small>${l}</small><div class="tg">${a.map(t=>`<span class="${c}">${t}</span>`).join("")}</div></div>`:"";}
 const VN=14;let vRange=7,vSel=null,vTopBg=1,vShowLabel=true;
 function vDays(){const out=[];const now=new Date();now.setHours(12,0,0,0);
  let real={};try{JSON.parse(localStorage.getItem("exhale.checkins")||"[]").forEach(c=>{const d=new Date(c.t);d.setHours(12,0,0,0);real[d.getTime()]=c;});}catch(e){}
@@ -1194,8 +1229,8 @@ function renderViz(keepSel){const all=vDays();const days=all.slice(VN-vRange);if
  const tc={};days.forEach(d=>d.imp.forEach(t=>tc[t]=(tc[t]||0)+1));const top1=Object.entries(tc).sort((a,b)=>b[1]-a[1])[0];
  $("vH").textContent=diff>.5?"Gentler days are adding up":diff<-.5?"A heavier stretch, and you’re still showing up":"Steady, with ups and downs";
  $("vS").textContent=(top1?`${top1[0]} came up in ${top1[1]} of your last ${days.length} check-ins. `:"")+(diff>.5?"Your later days feel lighter than your earlier ones.":diff<-.5?"Be gentle with yourself this week.":"That’s a normal rhythm.");
- $("vEye").textContent=`YOUR LAST ${vRange} DAYS`;
- const d=days[vSel];$("vCard").innerHTML=`<div class="d"><span>${d.d.toLocaleDateString([],{weekday:"long",month:"short",day:"numeric"})} · ${d.time}</span>${d.real?"":"<i>Sample data</i>"}</div><h3>${MOODS[d.idx]}</h3><div class="tg">${d.imp.map(t=>`<span>${t}</span>`).join("")}${d.feel.map(t=>`<span class="f">${t}</span>`).join("")}</div><p>${d.note||"No note added."}</p>`;
+ $("vEye").textContent=`Your last ${vRange} days`;
+ const d=days[vSel];$("vCard").innerHTML=`<div class="d"><span>${d.d.toLocaleDateString([],{weekday:"long",month:"short",day:"numeric"})} · ${d.time}</span>${d.real?"":"<i>Sample data</i>"}</div><h3>${MOODS[d.idx]}</h3>${tagGrp("What’s weighing on you",d.imp,"t1")}${tagGrp("How it felt",d.feel,"t2")}${d.note?`<p class="nt">${d.note}</p>`:""}`;
  vBg(d.idx);$("vSeg").querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.n===vRange));
  window._vx=xs;}
 (()=>{const ch=$("vChart");let drag=false;
@@ -1239,7 +1274,7 @@ renderRelics=function(){const all=vDays().slice().reverse();const f=RELF;
  const list=all.filter(keep);
  $("relList").innerHTML=`<h1 class="vh">Relics</h1><p class="vs">Every check-in you’ve kept, newest first. Tap one to read it again.</p>
  <div class="rf">${[["all","All"],["heavy","Heavier"],["mid","In between"],["light","Lighter"]].map(([k,n])=>`<button data-f="${k}" class="${k===f?"on":""}">${n}</button>`).join("")}</div>`+
- (list.length?list.map((d,i)=>`<button class="rc" data-i="${i}"><div class="top"><img alt="" src="mood/m${d.idx}.png"><span><small>${d.d.toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"})} · ${d.time}${d.real?"":" · sample"}</small><b>${MOODS[d.idx]}</b></span></div><div class="more"><div class="tg">${d.imp.map(t=>`<span>${t}</span>`).join("")}${d.feel.map(t=>`<span class="f">${t}</span>`).join("")}</div><p>${d.note||"No note added."}</p></div></button>`).join(""):`<p class="vs" style="margin-top:24px">Nothing here yet. Check in from the Echoes tab.</p>`)+`<p class="vnote" style="margin-top:20px">Sample data is shown until you check in.</p>`;
+ (list.length?list.map((d,i)=>`<button class="rc" data-i="${i}"><div class="top"><img alt="" src="mood/m${d.idx}.png"><span><small>${d.d.toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"})} · ${d.time}${d.real?"":" · sample"}</small><b>${MOODS[d.idx]}</b></span></div><div class="more">${tagGrp("What’s weighing on you",d.imp,"t1")}${tagGrp("How it felt",d.feel,"t2")}${d.note?`<p class="nt">${d.note}</p>`:""}</div></button>`).join(""):`<p class="vs" style="margin-top:24px">Nothing here yet. Check in from the Echoes tab.</p>`)+`<p class="vnote" style="margin-top:20px">Sample data is shown until you check in.</p>`;
  $("relList").querySelectorAll(".rf button").forEach(b=>b.onclick=()=>{RELF=b.dataset.f;renderRelics();});
  $("relList").querySelectorAll(".rc").forEach(b=>b.onclick=()=>b.classList.toggle("open"));};
 
