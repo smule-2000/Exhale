@@ -323,7 +323,7 @@ body.kbd button:focus-visible,body.kbd [role=slider]:focus-visible,body.kbd text
 <section class="scr" id="rel" aria-label="Your garden">
   <div class="fl" id="relF"></div>
   <div class="sc" id="relS"><h1>Look at the Garden you’ve grown</h1><button class="sb2" id="relL"><u>Log an echo</u> to grow your garden</button><label class="srch glass"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2L17 17"/></svg><input id="rQ" type="search" placeholder="Search your garden" aria-label="Search entries" autocomplete="off"></label>
-  <div class="chips" id="rChips" role="group" aria-label="Filter entries"><button data-f="all" class="on">All</button><button data-f="hard">Hard days</button><button data-f="steady">Steady</button><button data-f="bright">Bright</button><button data-f="media">Photos &amp; voice</button></div>
+  <div class="chips" id="rChips" role="group" aria-label="Filter entries"><button data-f="all" class="on">All</button><button data-f="hard" aria-label="Seeds: hard days">Seeds</button><button data-f="steady" aria-label="Sprouts: steady days">Sprouts</button><button data-f="bright" aria-label="Blooms: bright days">Blooms</button><button data-f="media">Photos &amp; voice</button></div>
   <p class="cnt" id="rCnt" aria-live="polite"></p>
   <div class="list" id="relList"></div></div>
 </section>
@@ -511,7 +511,7 @@ function renderRel(){const f=$("relF");f.innerHTML="";
   h+=`<button class="it${e.id===lastId?" new":""}" data-id="${e.id}"><b>${e.title}</b><small><i class="md" style="background:${MIXC[e.idx]}"></i>${MOODS[e.idx]} · ${fmtT(e.t)}${ic?" "+ic:""}</small></button>`;});
  if(!L.length)h+=`<div class="empty"><b>${ALL.length?"Nothing matches yet":"Your garden is waiting"}</b><p>${ALL.length?"Try a different word or filter.":"Log your first echo and watch it bloom."}</p><button id="rClr">${ALL.length?"Clear search":"Log an echo"}</button></div>`;
  $("relList").innerHTML=h;
- $("rCnt").textContent=(q||RF!=="all")?`${L.length} of ${ALL.length} blooms`:`${ALL.length} blooms in your garden`;
+ {const nm={hard:"seeds",steady:"sprouts",bright:"blooms"}[RF];const ex={hard:"Seeds are the hard days. They need care.",steady:"Sprouts are the steady days, quietly growing.",bright:"Blooms are the bright days. Savor them."}[RF];$("rCnt").textContent=q&&RF==="all"?`${L.length} of ${ALL.length} entries`:nm?`${L.length} ${L.length===1?nm.slice(0,-1):nm}. ${ex}`:`${ALL.length} entries in your garden`;}
  const rows=[...$("relList").querySelectorAll(".it")],H=$("relList").scrollHeight;let g="";
  rows.forEach((r,i)=>{const e=L.find(x=>x.id===r.dataset.id);const sz=250+((i*53)%90);const x=(i%2?150:-120)+((i*37)%40);const y=r.offsetTop-80+((i*29)%40);
   g+=`<img class="flw${e.id===lastId?" grow":""}" alt="" src="mood/m${e.idx}.png" style="left:${x-24}px;top:${y}px;width:${sz}px;height:${sz}px;transform:rotate(${(i*47)%360}deg)">`;if(e.id===lastId)g+=`<i class="rip" style="left:${x-24+sz/2}px;top:${y+sz/2}px"></i><i class="rip r2" style="left:${x-24+sz/2}px;top:${y+sz/2}px"></i>`;});
@@ -594,6 +594,10 @@ function renderExtra(){const L=allEntries();const byDay=new Map();L.forEach(e=>{
   c+=e?`<button class="e${isT?" today":""}" data-id="${e.id}" data-i="${e.idx}" style="--c:${MIXC[e.idx]};animation-delay:${i*22}ms" aria-label="${d.toLocaleDateString([],{weekday:"long",month:"short",day:"numeric"})}: ${MOODS[e.idx]}"></button>`:`<button class="n${isT?" today":""}" disabled style="animation-delay:${i*22}ms" aria-label="${d.toLocaleDateString([],{month:"short",day:"numeric"})}: no entry"></button>`;}
  $("vCal").innerHTML=c+"</div>";
  $("vCal").querySelectorAll("button.e").forEach(b=>b.onclick=()=>{chime(+b.dataset.i);openEntry(b.dataset.id);});
+ /* seeds / sprouts / blooms for the chosen range */
+ {const days=vDays().slice(-vRange);const c=[0,0,0];days.forEach(d=>c[d.e.idx<=2?0:d.e.idx<=4?1:2]++);const w=(n,a,b)=>`${n} ${n===1?a:b}`;
+  const old=$("vMix").querySelector(".sgb");if(old)old.remove();
+  $("vMix").insertAdjacentHTML("beforeend",`<p class="ins sgb">${w(c[0],"seed","seeds")} · ${w(c[1],"sprout","sprouts")} · ${w(c[2],"bloom","blooms")}. Seeds are hard days, sprouts are steady, blooms are bright.</p>`);}
  /* weekday rhythm */
  const sum=Array(7).fill(0),cn=Array(7).fill(0);L.forEach(e=>{const w=new Date(e.t).getDay();sum[w]+=e.idx;cn[w]++;});
  const av=sum.map((x,w)=>cn[w]?x/cn[w]:null);const order=[1,2,3,4,5,6,0];const vals=order.map(w=>av[w]).filter(v=>v!=null);
@@ -612,7 +616,7 @@ function showDone(e){const g=allEntries();const days=new Set(g.map(x=>dkey(x.t))
  $("done").style.background=bgOf(e.idx);
  let sp="";for(let i=0;i<10;i++)sp+=`<i class="sp" style="left:${10+Math.random()*80}%;top:${30+Math.random()*60}%;width:${3+Math.random()*4}px;height:${3+Math.random()*4}px;animation-delay:${1+Math.random()*3.5}s"></i>`;
  $("dFl").innerHTML=`<i class="ring"></i><i class="ring r2"></i><i class="ring r3"></i><img alt="" src="mood/m${e.idx}.png">${sp}`;
- $("dMood").textContent=MOODS[e.idx];$("dMsg").textContent=arr[Math.floor(Math.random()*arr.length)];
+ $("dMood").textContent=(e.idx<=2?"Seed":e.idx<=4?"Sprout":"Bloom")+" · "+MOODS[e.idx];$("dMsg").textContent=arr[Math.floor(Math.random()*arr.length)];
  $("dStt").innerHTML=`<span>${st}-day streak</span><span>${g.length} blooms</span>`;
  const a=$("done");a.querySelectorAll("h1,.chipm,.msg,.stt,.act2,.bar i,.fl img,.ring").forEach(n=>{n.style.animation="none";void n.offsetWidth;n.style.animation="";});
  go("done");chime("log");try{navigator.vibrate&&navigator.vibrate([20,40,20,40,90])}catch(_){}
