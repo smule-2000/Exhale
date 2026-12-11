@@ -310,7 +310,7 @@ body.kbd button:focus-visible,body.kbd [role=slider]:focus-visible,body.kbd text
 </section>
 
 <!-- 2b · logged -->
-<section class="scr" id="done" aria-label="Echo logged">
+<section class="scr" id="done" aria-label="Seed planted">
   <div class="fl" id="dFl"></div>
   <span class="chipm" id="dMood"></span>
   <h1>Your garden just grew</h1>
@@ -322,8 +322,8 @@ body.kbd button:focus-visible,body.kbd [role=slider]:focus-visible,body.kbd text
 <!-- 3 · garden (Relics) -->
 <section class="scr" id="rel" aria-label="Your garden">
   <div class="fl" id="relF"></div>
-  <div class="sc" id="relS"><h1>Look at the Garden you’ve grown</h1><button class="sb2" id="relL"><u>Log an echo</u> to grow your garden</button><label class="srch glass"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2L17 17"/></svg><input id="rQ" type="search" placeholder="Search your garden" aria-label="Search entries" autocomplete="off"></label>
-  <div class="chips" id="rChips" role="group" aria-label="Filter entries"><button data-f="all" class="on">All</button><button data-f="hard" aria-label="Seeds: hard days">Seeds</button><button data-f="steady" aria-label="Sprouts: steady days">Sprouts</button><button data-f="bright" aria-label="Blooms: bright days">Blooms</button><button data-f="media">Photos &amp; voice</button></div>
+  <div class="sc" id="relS"><h1>Look at the Garden you’ve grown</h1><button class="sb2" id="relL"><u>Plant a seed</u> to grow your garden</button><label class="srch glass"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2L17 17"/></svg><input id="rQ" type="search" placeholder="Search your garden" aria-label="Search entries" autocomplete="off"></label>
+  <div class="chips" id="rChips" role="group" aria-label="Filter entries"><button data-f="all" class="on">All</button><button data-f="hard">Hard days</button><button data-f="steady">Steady</button><button data-f="bright">Bright</button><button data-f="media">Photos &amp; voice</button></div>
   <p class="cnt" id="rCnt" aria-live="polite"></p>
   <div class="list" id="relList"></div></div>
 </section>
@@ -335,7 +335,7 @@ body.kbd button:focus-visible,body.kbd [role=slider]:focus-visible,body.kbd text
 </section>
 
 <!-- 5 · Roots -->
-<section class="scr" id="viz" aria-label="Roots: your patterns">
+<section class="scr" id="viz" aria-label="Sprouts: your patterns">
   <div class="vbg" id="vbg"></div>
   <div class="sc" id="vS">
     <span class="cap" id="vEye">Your last 7 days</span>
@@ -353,9 +353,9 @@ body.kbd button:focus-visible,body.kbd [role=slider]:focus-visible,body.kbd text
 </section>
 
 <nav id="bar" aria-label="Main">
-  <button class="tab" data-k="echoes"><svg viewBox="0 0 24 24"><path d="M10.6 3.3a2.4 2.4 0 0 1 2.8 0l6.8 5a2.4 2.4 0 0 1 1 1.9V19a2 2 0 0 1-2 2H4.8a2 2 0 0 1-2-2v-8.8a2.4 2.4 0 0 1 1-1.9z"/></svg><span>Echoes</span></button>
-  <button class="tab" data-k="roots"><svg viewBox="0 0 24 24"><path d="M12 21v-8.5M12 12.5C12 8 9 5.5 4.5 5.5c0 4.5 3 7 7.5 7zM12 14c0-3.6 2.4-6 7.5-6 0 4-2.6 6.2-7.5 6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Roots</span></button>
-  <button class="tab" data-k="relics"><svg viewBox="0 0 24 24"><path d="M10.6 3.3a2.4 2.4 0 0 1 2.8 0l6.8 5a2.4 2.4 0 0 1 1 1.9V19a2 2 0 0 1-2 2H4.8a2 2 0 0 1-2-2v-8.8a2.4 2.4 0 0 1 1-1.9z"/></svg><span>Relics</span></button>
+  <button class="tab" data-k="echoes"><svg viewBox="0 0 24 24"><path d="M10.6 3.3a2.4 2.4 0 0 1 2.8 0l6.8 5a2.4 2.4 0 0 1 1 1.9V19a2 2 0 0 1-2 2H4.8a2 2 0 0 1-2-2v-8.8a2.4 2.4 0 0 1 1-1.9z"/></svg><span>Seeds</span></button>
+  <button class="tab" data-k="roots"><svg viewBox="0 0 24 24"><path d="M12 21v-8.5M12 12.5C12 8 9 5.5 4.5 5.5c0 4.5 3 7 7.5 7zM12 14c0-3.6 2.4-6 7.5-6 0 4-2.6 6.2-7.5 6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sprouts</span></button>
+  <button class="tab" data-k="relics"><svg viewBox="0 0 24 24"><path d="M10.6 3.3a2.4 2.4 0 0 1 2.8 0l6.8 5a2.4 2.4 0 0 1 1 1.9V19a2 2 0 0 1-2 2H4.8a2 2 0 0 1-2-2v-8.8a2.4 2.4 0 0 1 1-1.9z"/></svg><span>Blooms</span></button>
 </nav>
 
 <button id="ntf" aria-label="Open mood check-in"><i class="ic"><svg viewBox="0 0 24 24"><path d="M12 3c2 3 2 6 0 9 2-1 4-1 7 1-2 3-5 4-7 3-2 1-5 0-7-3 3-2 5-2 7-1-2-3-2-6 0-9z"/></svg></i><div><u>Bloom</u><b>How are you right now?</b><span>Take a moment just for you.</span></div><em>now</em></button>
@@ -509,15 +509,15 @@ function renderRel(){const f=$("relF");f.innerHTML="";
  L.forEach(e=>{const sc=secOf(e.t);if(sc!==last){h+=`<h2 class="sec">${sc}</h2>`;last=sc;}
   const ic=(e.photo?IC.photo:"")+(e.video?IC.video:"")+(e.voice?IC.voice:"");
   h+=`<button class="it${e.id===lastId?" new":""}" data-id="${e.id}"><b>${e.title}</b><small><i class="md" style="background:${MIXC[e.idx]}"></i>${MOODS[e.idx]} · ${fmtT(e.t)}${ic?" "+ic:""}</small></button>`;});
- if(!L.length)h+=`<div class="empty"><b>${ALL.length?"Nothing matches yet":"Your garden is waiting"}</b><p>${ALL.length?"Try a different word or filter.":"Log your first echo and watch it bloom."}</p><button id="rClr">${ALL.length?"Clear search":"Log an echo"}</button></div>`;
+ if(!L.length)h+=`<div class="empty"><b>${ALL.length?"Nothing matches yet":"Your garden is waiting"}</b><p>${ALL.length?"Try a different word or filter.":"Plant your first seed and watch it bloom."}</p><button id="rClr">${ALL.length?"Clear search":"Plant a seed"}</button></div>`;
  $("relList").innerHTML=h;
- {const nm={hard:"seeds",steady:"sprouts",bright:"blooms"}[RF];const ex={hard:"Seeds are the hard days. They need care.",steady:"Sprouts are the steady days, quietly growing.",bright:"Blooms are the bright days. Savor them."}[RF];$("rCnt").textContent=q&&RF==="all"?`${L.length} of ${ALL.length} entries`:nm?`${L.length} ${L.length===1?nm.slice(0,-1):nm}. ${ex}`:`${ALL.length} entries in your garden`;}
+ {const nm={hard:"hard days",steady:"steady days",bright:"bright days"}[RF];$("rCnt").textContent=q&&RF==="all"?`${L.length} of ${ALL.length} entries`:nm?`${L.length} of ${ALL.length} entries · ${nm}`:`${ALL.length} entries in your garden`;}
  const rows=[...$("relList").querySelectorAll(".it")],H=$("relList").scrollHeight;let g="";
  rows.forEach((r,i)=>{const e=L.find(x=>x.id===r.dataset.id);const sz=250+((i*53)%90);const x=(i%2?150:-120)+((i*37)%40);const y=r.offsetTop-80+((i*29)%40);
   g+=`<img class="flw${e.id===lastId?" grow":""}" alt="" src="mood/m${e.idx}.png" style="left:${x-24}px;top:${y}px;width:${sz}px;height:${sz}px;transform:rotate(${(i*47)%360}deg)">`;if(e.id===lastId)g+=`<i class="rip" style="left:${x-24+sz/2}px;top:${y+sz/2}px"></i><i class="rip r2" style="left:${x-24+sz/2}px;top:${y+sz/2}px"></i>`;});
  [[59,277],[315,251],[24,411],[363,488],[276,548],[66,613],[327,677],[193,279],[42,331]].forEach(([x,y],i)=>{g+=`<i class="dew" style="left:${x}px;top:${(y*(i+1))%Math.max(600,H)}px;width:${3+i%5}px;height:${3+i%5}px"></i>`;});
  $("relG").innerHTML=g;
- {const wk=ALL.filter(e=>Date.now()-e.t<7*864e5).length;$("relL").innerHTML=`Your garden grew ${wk} bloom${wk===1?"":"s"} this week. <u>Log an echo</u>`;}
+ {const wk=ALL.filter(e=>Date.now()-e.t<7*864e5).length;$("relL").innerHTML=`Your garden grew ${wk} bloom${wk===1?"":"s"} this week. <u>Plant a seed</u>`;}
  $("relList").querySelectorAll(".it").forEach(b=>b.onclick=()=>openEntry(b.dataset.id));
  if($("rClr"))$("rClr").onclick=()=>{if(!ALL.length)return startCheckin();RQ="";RF="all";$("rQ").value="";syncChips();renderRel();};
  lastId=null;}
@@ -530,7 +530,7 @@ $("relL").onclick=startCheckin;
 function openEntry(id){const e=allEntries().find(x=>x.id===id);if(!e)return;
  $("detF").src=`mood/m${e.idx}.png`;$("det").style.background=bgOf(e.idx);
  let h=`<div class="top"><button class="back" id="detB" aria-label="Back to garden"><svg viewBox="0 0 22 22"><path d="M13.5 5L7.5 11l6 6"/></svg></button><div><h2>${e.title}</h2><p>${fmtD(e.t)} | ${fmtT(e.t)}${e.sample?" · Sample entry":""}</p></div></div>`;
- h+=`<div class="card mem"><span class="cap">${MOODS[e.idx]}${e.note?" · The memory":""}</span><p>${e.note||"No note added for this echo."}</p></div>`;
+ h+=`<div class="card mem"><span class="cap">${MOODS[e.idx]}${e.note?" · The memory":""}</span><p>${e.note||"No note added for this seed."}</p></div>`;
  if(e.photo)h+=`<div class="card"><div class="att" style="margin:0;padding:0;background:none"><div class="h"><span>Photo attached</span><span style="font-weight:400;color:var(--sub)">${e.sample?"":""}</span></div><img class="ph" alt="" src="${e.photo}">${e.photoCap?`<p class="cp">${e.photoCap}</p>`:""}</div></div>`;
  if(e.video)h+=`<div class="card"><div class="att" style="margin:0;padding:0;background:none"><div class="h"><span>Video attached</span></div><div class="vid" style="background:url(${e.video}) center/cover"><i></i></div></div></div>`;
  if(e.voice)h+=`<div class="card"><div class="att" id="dvn" style="margin:0;padding:0;background:none"><div class="h"><span>Voice note recorded</span><span style="font-weight:400;color:var(--sub)">0:${String(e.voice.dur).padStart(2,"0")}</span></div><div class="wave" id="wv">${bars.map(b=>`<i style="height:${b}px"></i>`).join("")}</div><div class="vr"><button id="vPlay">Play</button></div><div class="tr"><span class="cap">Sample transcript</span><p>${e.voice.tr}</p></div></div></div>`;
@@ -552,7 +552,7 @@ function renderViz(keep){const all=vDays();const days=all.slice(-vRange);if(!day
  const mean=a=>a.reduce((x,y)=>x+y.e.idx,0)/a.length,h=Math.floor(n/2);const diff=n>1?mean(days.slice(h))-mean(days.slice(0,h)):0;
  $("vH").textContent=diff>.5?"Gentler days are adding up":diff<-.5?"A heavier stretch, and you’re still showing up":"Steady, with ups and downs";
  const kept=days.filter(d=>d.e.photo||d.e.voice||d.e.video).length;
- $("vSub").textContent=`${n} echo${n===1?"":"s"} in this stretch${kept?`, ${kept} with a photo or voice note`:""}. `+(diff>.5?"Your later days feel lighter than your earlier ones.":diff<-.5?"Be gentle with yourself this week.":"That’s a normal rhythm.");
+ $("vSub").textContent=`${n} seed${n===1?"":"s"} planted in this stretch${kept?`, ${kept} with a photo or voice note`:""}. `+(diff>.5?"Your later days feel lighter than your earlier ones.":diff<-.5?"Be gentle with yourself this week.":"That’s a normal rhythm.");
  $("vEye").textContent=`Your last ${vRange} days`;
  const d=days[vSel],e=d.e;$("vCard").dataset.id=e.id;
  $("vCard").innerHTML=`<span class="d"><span>${d.d.toLocaleDateString([],{weekday:"long",month:"short",day:"numeric"})} · ${fmtT(e.t)}</span>${e.sample?"<span>Sample</span>":""}</span><h3>${e.title}</h3><div class="m">${MOODS[e.idx]}</div>${e.note?`<p>${e.note.length>140?e.note.slice(0,137)+"…":e.note}</p>`:""}<span class="go">Open in your garden</span>`;
@@ -594,10 +594,6 @@ function renderExtra(){const L=allEntries();const byDay=new Map();L.forEach(e=>{
   c+=e?`<button class="e${isT?" today":""}" data-id="${e.id}" data-i="${e.idx}" style="--c:${MIXC[e.idx]};animation-delay:${i*22}ms" aria-label="${d.toLocaleDateString([],{weekday:"long",month:"short",day:"numeric"})}: ${MOODS[e.idx]}"></button>`:`<button class="n${isT?" today":""}" disabled style="animation-delay:${i*22}ms" aria-label="${d.toLocaleDateString([],{month:"short",day:"numeric"})}: no entry"></button>`;}
  $("vCal").innerHTML=c+"</div>";
  $("vCal").querySelectorAll("button.e").forEach(b=>b.onclick=()=>{chime(+b.dataset.i);openEntry(b.dataset.id);});
- /* seeds / sprouts / blooms for the chosen range */
- {const days=vDays().slice(-vRange);const c=[0,0,0];days.forEach(d=>c[d.e.idx<=2?0:d.e.idx<=4?1:2]++);const w=(n,a,b)=>`${n} ${n===1?a:b}`;
-  const old=$("vMix").querySelector(".sgb");if(old)old.remove();
-  $("vMix").insertAdjacentHTML("beforeend",`<p class="ins sgb">${w(c[0],"seed","seeds")} · ${w(c[1],"sprout","sprouts")} · ${w(c[2],"bloom","blooms")}. Seeds are hard days, sprouts are steady, blooms are bright.</p>`);}
  /* weekday rhythm */
  const sum=Array(7).fill(0),cn=Array(7).fill(0);L.forEach(e=>{const w=new Date(e.t).getDay();sum[w]+=e.idx;cn[w]++;});
  const av=sum.map((x,w)=>cn[w]?x/cn[w]:null);const order=[1,2,3,4,5,6,0];const vals=order.map(w=>av[w]).filter(v=>v!=null);
@@ -607,7 +603,7 @@ function renderExtra(){const L=allEntries();const byDay=new Map();L.forEach(e=>{
  const B=[["Morning",5,12],["Afternoon",12,17],["Evening",17,22],["Night",22,29]];const bs=B.map(()=>[0,0]);
  L.forEach(e=>{let h=new Date(e.t).getHours();if(h<5)h+=24;B.forEach((b,k)=>{if(h>=b[1]&&h<b[2]){bs[k][0]+=e.idx;bs[k][1]++;}});});
  const ba=bs.map(x=>x[1]?x[0]/x[1]:null);let best=-1;ba.forEach((v,k)=>{if(v!=null&&(best<0||v>ba[best]))best=k;});
- $("vTod").innerHTML=`<div class="ttl">When you bloom</div><div class="tsub">Average mood by time of day</div><div class="tod">`+B.map((b,k)=>{const v=ba[k];if(v==null)return `<div><small>${b[0]}</small></div>`;const r=Math.round(v),sz=46+(v/7)*52;return `<div><img alt="" src="mood/m${r}.png" style="width:${sz}px;height:${sz}px;animation-delay:${k*120}ms"><small>${b[0]}</small><span>${bs[k][1]} echoes</span></div>`}).join("")+`</div><p class="ins">${best>=0?`${B[best][0]}s are your brightest time of day.`:""}</p>`;}
+ $("vTod").innerHTML=`<div class="ttl">When you bloom</div><div class="tsub">Average mood by time of day</div><div class="tod">`+B.map((b,k)=>{const v=ba[k];if(v==null)return `<div><small>${b[0]}</small></div>`;const r=Math.round(v),sz=46+(v/7)*52;return `<div><img alt="" src="mood/m${r}.png" style="width:${sz}px;height:${sz}px;animation-delay:${k*120}ms"><small>${b[0]}</small><span>${bs[k][1]} seeds</span></div>`}).join("")+`</div><p class="ins">${best>=0?`${B[best][0]}s are your brightest time of day.`:""}</p>`;}
 
 /* ---------- logged: celebration, then the garden ---------- */
 const DMSG=[["Thank you for being honest. Hard days count too, and so does this one.","You showed up for yourself. That’s the whole practice."],["Steady is its own kind of bloom.","A quiet check-in is still a check-in."],["Something bright is growing. Take a second to savor it.","Little joys add up. This one is yours."]];
@@ -616,7 +612,7 @@ function showDone(e){const g=allEntries();const days=new Set(g.map(x=>dkey(x.t))
  $("done").style.background=bgOf(e.idx);
  let sp="";for(let i=0;i<10;i++)sp+=`<i class="sp" style="left:${10+Math.random()*80}%;top:${30+Math.random()*60}%;width:${3+Math.random()*4}px;height:${3+Math.random()*4}px;animation-delay:${1+Math.random()*3.5}s"></i>`;
  $("dFl").innerHTML=`<i class="ring"></i><i class="ring r2"></i><i class="ring r3"></i><img alt="" src="mood/m${e.idx}.png">${sp}`;
- $("dMood").textContent=(e.idx<=2?"Seed":e.idx<=4?"Sprout":"Bloom")+" · "+MOODS[e.idx];$("dMsg").textContent=arr[Math.floor(Math.random()*arr.length)];
+ $("dMood").textContent=MOODS[e.idx];$("dMsg").textContent=arr[Math.floor(Math.random()*arr.length)];
  $("dStt").innerHTML=`<span>${st}-day streak</span><span>${g.length} blooms</span>`;
  const a=$("done");a.querySelectorAll("h1,.chipm,.msg,.stt,.act2,.bar i,.fl img,.ring").forEach(n=>{n.style.animation="none";void n.offsetWidth;n.style.animation="";});
  go("done");chime("log");try{navigator.vibrate&&navigator.vibrate([20,40,20,40,90])}catch(_){}
@@ -633,7 +629,7 @@ const _sm=setMood;setMood=function(i){const ch=i!==CK.i;_sm(i);if(ch){const im=$
 const _rv=renderViz;renderViz=function(keep){_rv(keep);if(keep){try{chime(vDays().slice(-vRange)[vSel].e.idx)}catch(e){}return;}renderExtra();
  $("vLine").querySelectorAll("path").forEach(p=>{try{const L=p.getTotalLength();p.style.transition="none";p.style.strokeDasharray=L;p.style.strokeDashoffset=L;void p.getBoundingClientRect();p.style.transition="stroke-dashoffset 1.2s cubic-bezier(.3,.7,.2,1)";p.style.strokeDashoffset=0;}catch(e){}});
  $("vDots").querySelectorAll(".dot").forEach((d,i)=>{d.style.animation=`dotin .6s ${.2+i*.1}s var(--ease) both`;});};
-const NT=[["How are you right now?","Take a moment just for you."],["Your garden misses you","One breath, one bloom."],["A quiet minute?","Log an echo while it’s still fresh."],["Something small bloomed today?","Tell your garden about it."]];let nti=1;
+const NT=[["How are you right now?","Take a moment just for you."],["Your garden misses you","One breath, one bloom."],["A quiet minute?","Plant a seed while it’s still fresh."],["Something small bloomed today?","Tell your garden about it."]];let nti=1;
 const _sn=showNtf;let relicTurn=false,lastRel=null;
 function ago(t){const d=Math.max(0,Math.round((Date.now()-t)/864e5));return d===0?"earlier today":d===1?"yesterday":d+" days ago";}
 showNtf=function(){const n=$("ntf");const L=allEntries().filter(e=>e.id!==lastRel&&Date.now()-e.t>36e5);
