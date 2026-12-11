@@ -805,7 +805,11 @@ let AC,SIL;function unlockAudio(){try{AC=AC||new(window.AudioContext||window.web
 addEventListener("click",e=>{if(e.target.closest&&e.target.closest("button,.chip,[role=button],.tab")){try{navigator.vibrate&&navigator.vibrate(14)}catch(_){}}},true);
 let _M;function MB(){if(!_M){const m=AC.createGain();m.gain.value=1.8;m.connect(AC.destination);_M=m;}return _M;}
 function tone(f,t,d,v){const o=AC.createOscillator(),g=AC.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(MB());o.start(t);o.stop(t+d+.05);}
-function chime(k){if(!SND)return;try{if(!AC||AC.state==="closed"){AC=new(window.AudioContext||window.webkitAudioContext)();_M=null;}
+const HA={};function haLoad(){["n0","n1","n2","n3","n4","n5","n6","n7","log"].forEach(n=>{if(!HA[n]){const a=new Audio("snd/"+n+".wav");a.preload="auto";a.setAttribute("playsinline","");HA[n]=a;}});}
+function haUnlock(){haLoad();Object.values(HA).forEach(a=>{if(a._u)return;a._u=1;a.muted=true;const p=a.play();if(p&&p.then)p.then(()=>{a.pause();a.currentTime=0;a.muted=false;}).catch(()=>{a._u=0;a.muted=false;});});}
+["touchend","pointerup","click"].forEach(ev=>addEventListener(ev,haUnlock,{passive:true,capture:true}));
+function chime(k){if(!SND)return;const key=k==="log"?"log":"n"+k;try{haLoad();const a=HA[key];a.muted=false;a.volume=1;a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>chimeWA(k));return;}catch(e){}chimeWA(k);}
+function chimeWA(k){try{if(!AC||AC.state==="closed"){AC=new(window.AudioContext||window.webkitAudioContext)();_M=null;}
  if(AC.state!=="running"){const p=AC.resume();p&&p.catch&&p.catch(()=>{});}
  const n=AC.currentTime+.03,P=[261.6,293.7,329.6,392,440,523.3,587.3,659.3];
  if(k==="log")[0,2,4,7].forEach((j,i)=>tone(P[j],n+i*.11,1.1,.5));else tone(P[k],n,.7,.45);}catch(e){}}
