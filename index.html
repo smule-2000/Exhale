@@ -72,14 +72,6 @@ body.kbd button:focus-visible,body.kbd [role=slider]:focus-visible,body.kbd text
 #rel .rip{position:absolute;width:40px;height:40px;margin:-20px;border-radius:50%;border:2px solid rgba(255,255,255,.95);pointer-events:none;animation:rip 1.7s ease-out .25s both}
 #rel .rip.r2{animation-delay:.6s}
 @keyframes dotin{from{scale:0;opacity:0}to{scale:1;opacity:1}}
-#intro{position:absolute;inset:0;z-index:200;display:grid;place-items:center;background:linear-gradient(180deg,#e4eefb,#dcd3f3);transition:opacity .9s var(--ease);cursor:pointer;text-align:center;border:0;width:100%}
-#intro.out{opacity:0;pointer-events:none}
-#intro .orb{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#cdbdf7 38%,#8f7bea 80%);box-shadow:0 0 90px rgba(143,123,234,.55);animation:breathe 4s ease-in-out infinite}
-#intro.out .orb{animation:none;scale:5;transition:scale .9s var(--ease)}
-#intro h1{position:absolute;left:0;right:0;top:140px;font:600 32px/40px var(--sans);color:var(--navy);letter-spacing:.02em}
-#intro p{position:absolute;left:0;right:0;bottom:190px;font:400 17px/24px var(--sans);color:var(--sub);animation:fadeb 4s ease-in-out infinite}
-@keyframes breathe{0%,100%{scale:.7}50%{scale:1.15}}
-@keyframes fadeb{0%,100%{opacity:.5}50%{opacity:1}}
 #viz .ttl{font:600 18px/24px var(--sans);color:var(--navy)}
 #viz .tsub{font:400 14px/20px var(--sans);color:var(--sub);margin-top:2px}
 #viz .stats{display:flex;gap:8px;margin-top:16px}
@@ -103,6 +95,24 @@ body.kbd button:focus-visible,body.kbd [role=slider]:focus-visible,body.kbd text
 #viz .cal button.n{background:rgba(255,255,255,.35);border:1px dashed rgba(22,59,105,.18)}
 #viz .cal button.today{outline:2px solid var(--navy);outline-offset:2px}
 #viz .ins{font:400 15px/22px var(--sans);color:var(--ink);margin-top:14px}
+#done{display:flex;flex-direction:column;align-items:center;text-align:center;padding:94px 28px 136px}
+#done .fl{position:relative;flex:none;width:300px;height:300px;margin-top:8px;display:grid;place-items:center}
+#done .fl img{width:300px;height:300px;object-fit:contain;-webkit-mask-image:radial-gradient(closest-side,#000 60%,transparent 100%);mask-image:radial-gradient(closest-side,#000 60%,transparent 100%);animation:grow 1.5s cubic-bezier(.2,.9,.3,1.1) both,bob 7s ease-in-out 1.5s infinite}
+#done .ring{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px;border-radius:50%;border:2px solid rgba(255,255,255,.95);animation:rip 2s ease-out .3s both}
+#done .ring.r2{animation-delay:.8s}#done .ring.r3{animation-delay:1.3s}
+#done .sp{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px rgba(255,255,255,.8);opacity:0;animation:rise 4.5s ease-in-out infinite}
+@keyframes rise{0%{transform:translateY(20px) scale(.4);opacity:0}25%{opacity:.95}100%{transform:translateY(-120px) scale(1);opacity:0}}
+#done .chipm{margin-top:12px;display:inline-block;padding:4px 16px;border-radius:16px;background:rgba(255,255,255,.55);font:500 14px/24px var(--sans);color:var(--navy);opacity:0;animation:fadeup .6s .9s both}
+#done h1{font:600 28px/36px var(--sans);color:var(--navy);margin-top:16px;opacity:0;animation:fadeup .7s 1s both}
+#done .msg{font:400 17px/26px var(--sans);color:var(--sub);margin-top:8px;max-width:310px;opacity:0;animation:fadeup .7s 1.2s both}
+#done .stt{display:flex;gap:8px;margin-top:20px;opacity:0;animation:fadeup .7s 1.45s both}
+#done .stt span{padding:8px 16px;border-radius:20px;background:rgba(255,255,255,.5);font:600 14px/20px var(--sans);color:var(--navy)}
+#done .act2{position:absolute;left:24px;right:24px;bottom:136px;opacity:0;animation:fadeup .7s 1.7s both}
+#done .act2 .btn{width:100%}
+#done .bar{height:4px;border-radius:2px;background:rgba(22,59,105,.12);margin-top:12px;overflow:hidden}
+#done .bar i{display:block;height:100%;background:var(--navy);width:0;animation:fillb 9s linear 1.8s forwards}
+@keyframes fillb{to{width:100%}}
+@keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes bob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.012)}}
 #ck1 .lbl{font:600 22px/32px var(--sans);flex:none;position:relative;z-index:2;color:var(--navy)}
 #ck1 .trk{position:relative;flex:none;height:54px;margin-top:30px;border-radius:12px;touch-action:none;cursor:pointer;
@@ -278,6 +288,16 @@ body.kbd button:focus-visible,body.kbd [role=slider]:focus-visible,body.kbd text
   <div class="dock"><button class="btn pri" id="ck2n">Next</button><button class="btn ghost" id="ck2k">Skip step</button></div>
 </section>
 
+<!-- 2b · logged -->
+<section class="scr" id="done" aria-label="Echo logged">
+  <div class="fl" id="dFl"></div>
+  <span class="chipm" id="dMood"></span>
+  <h1>Your garden just grew</h1>
+  <p class="msg" id="dMsg"></p>
+  <div class="stt" id="dStt"></div>
+  <div class="act2"><button class="btn pri" id="dGo">See it in your garden</button><div class="bar" aria-hidden="true"><i></i></div></div>
+</section>
+
 <!-- 3 · garden (Relics) -->
 <section class="scr" id="rel" aria-label="Your garden">
   <div class="fl" id="relF"></div>
@@ -317,7 +337,6 @@ body.kbd button:focus-visible,body.kbd [role=slider]:focus-visible,body.kbd text
 <button id="ntf" aria-label="Open mood check-in"><i class="ic"><svg viewBox="0 0 24 24"><path d="M12 3c2 3 2 6 0 9 2-1 4-1 7 1-2 3-5 4-7 3-2 1-5 0-7-3 3-2 5-2 7-1-2-3-2-6 0-9z"/></svg></i><div><u>Bloom</u><b>How are you right now?</b><span>Take a moment just for you.</span></div><em>now</em></button>
 
 <div id="exitD" role="alertdialog" aria-labelledby="exT" aria-hidden="true"><div class="box"><h3 id="exT">Exit check-in?</h3><p>Your answers so far won’t be saved.</p><button class="btn pri" id="exStay">Keep going</button><button class="btn ghost out" id="exGo">Exit check-in</button></div></div>
-<button id="intro" aria-label="Start Bloom"><h1>Bloom</h1><div class="orb"></div><p>Take a breath. Tap to begin.</p></button>
 <div id="toast" role="status"></div>
 </div>
 
@@ -385,9 +404,9 @@ const fmtD=t=>{const d=new Date(t);return `${String(d.getMonth()+1).padStart(2,"
 const fmtT=t=>new Date(t).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
 
 /* ---------- navigation ---------- */
-const TABOF={ck1:"echoes",ck2:"echoes",rel:"relics",det:"relics",viz:"roots"};
+const TABOF={ck1:"echoes",ck2:"echoes",done:"echoes",rel:"relics",det:"relics",viz:"roots"};
 let cur="ck1";
-function go(id){cur=id;document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));
+function go(id){cur=id;if(id!=="done")clearTimeout(window.doneT);document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));
  
  document.querySelectorAll("#bar .tab").forEach(t=>{if(t.dataset.k===TABOF[id])t.setAttribute("aria-current","page");else t.removeAttribute("aria-current")});
  $("stage").style.background=id==="ck1"?bgOf(CK.i):"";
@@ -446,7 +465,7 @@ function titleFor(note,i){const t=(note||"").trim().split(/[.!?\n]/)[0].trim();i
 let lastId=null;
 function logEcho(){const note=$("ck2t").value.trim();const e={id:"u"+Date.now(),t:Date.now(),idx:CK.i,title:titleFor(note,CK.i),note,photo:CK.photo,photoCap:CK.photoCap,video:CK.video,voice:CK.voice};
  const list=mine();list.push(e);if(!store.set("bloom.entries",list)){e.photo=null;e.video=null;list[list.length-1]=e;store.set("bloom.entries",list);}
- lastId=e.id;resetCK();go("rel");chime("log");try{navigator.vibrate&&navigator.vibrate([20,40,20,40,90])}catch(_){}toast("Echo logged. Your garden grew.");}
+ lastId=e.id;resetCK();showDone(e);;}
 $("ck2n").onclick=logEcho;$("ck2k").onclick=logEcho;
 
 /* ---------- 3 · garden ---------- */
@@ -541,6 +560,20 @@ function renderExtra(){const L=allEntries();const byDay=new Map();L.forEach(e=>{
  L.forEach(e=>{let h=new Date(e.t).getHours();if(h<5)h+=24;B.forEach((b,k)=>{if(h>=b[1]&&h<b[2]){bs[k][0]+=e.idx;bs[k][1]++;}});});
  const ba=bs.map(x=>x[1]?x[0]/x[1]:null);let best=-1;ba.forEach((v,k)=>{if(v!=null&&(best<0||v>ba[best]))best=k;});
  $("vTod").innerHTML=`<div class="ttl">When you bloom</div><div class="tsub">Average mood by time of day</div><div class="tod">`+B.map((b,k)=>{const v=ba[k];if(v==null)return `<div><small>${b[0]}</small></div>`;const r=Math.round(v),sz=46+(v/7)*52;return `<div><img alt="" src="mood/m${r}.png" style="width:${sz}px;height:${sz}px;animation-delay:${k*120}ms"><small>${b[0]}</small><span>${bs[k][1]} echoes</span></div>`}).join("")+`</div><p class="ins">${best>=0?`${B[best][0]}s are your brightest time of day.`:""}</p>`;}
+
+/* ---------- logged: celebration, then the garden ---------- */
+const DMSG=[["Thank you for being honest. Hard days count too, and so does this one.","You showed up for yourself. That’s the whole practice."],["Steady is its own kind of bloom.","A quiet check-in is still a check-in."],["Something bright is growing. Take a second to savor it.","Little joys add up. This one is yours."]];
+function showDone(e){const g=allEntries();const days=new Set(g.map(x=>dkey(x.t)));let st=0;const d=new Date();d.setHours(12,0,0,0);if(!days.has(dkey(d)))d.setDate(d.getDate()-1);while(days.has(dkey(d))){st++;d.setDate(d.getDate()-1);}
+ const grp=e.idx<=2?0:e.idx<=4?1:2,arr=DMSG[grp];
+ $("done").style.background=bgOf(e.idx);
+ let sp="";for(let i=0;i<10;i++)sp+=`<i class="sp" style="left:${10+Math.random()*80}%;top:${30+Math.random()*60}%;width:${3+Math.random()*4}px;height:${3+Math.random()*4}px;animation-delay:${1+Math.random()*3.5}s"></i>`;
+ $("dFl").innerHTML=`<i class="ring"></i><i class="ring r2"></i><i class="ring r3"></i><img alt="" src="mood/m${e.idx}.png">${sp}`;
+ $("dMood").textContent=MOODS[e.idx];$("dMsg").textContent=arr[Math.floor(Math.random()*arr.length)];
+ $("dStt").innerHTML=`<span>${st}-day streak</span><span>${g.length} blooms</span>`;
+ const a=$("done");a.querySelectorAll("h1,.chipm,.msg,.stt,.act2,.bar i,.fl img,.ring").forEach(n=>{n.style.animation="none";void n.offsetWidth;n.style.animation="";});
+ go("done");chime("log");try{navigator.vibrate&&navigator.vibrate([20,40,20,40,90])}catch(_){}
+ clearTimeout(window.doneT);window.doneT=setTimeout(()=>{if(cur==="done")go("rel");},10800);}
+$("dGo").onclick=()=>go("rel");
 /* ---------- delight ---------- */
 let SND=false;try{SND=localStorage.getItem("bloom.snd")==="1"}catch(e){}
 let AC;function tone(f,t,d,v){const o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.05);}
@@ -561,7 +594,6 @@ showNtf=function(){const n=$("ntf");const L=allEntries().filter(e=>e.id!==lastRe
  else{const v=NT[nti++%NT.length];delete n.dataset.relic;n.querySelector("u").textContent="Bloom";n.querySelector("b").textContent=v[0];n.querySelector("span").textContent=v[1];n.setAttribute("aria-label","Open mood check-in");}
  _sn();};
 $("ntf").onclick=()=>{const n=$("ntf"),id=n.dataset.relic;clearTimeout(ntfH);n.classList.remove("on");if(id)openEntry(id);else startCheckin();ntfT=setTimeout(showNtf,30000);};
-(()=>{const it=$("intro");if(/reset|nointro/.test(location.hash)){it.remove();return;}let done=false;const end=()=>{if(done)return;done=true;it.classList.add("out");try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}setTimeout(()=>it.remove(),1000);};it.onclick=end;setTimeout(end,3600);})();
 if(location.hash==="#reset"){try{localStorage.removeItem("bloom.entries")}catch(e){}}
 resetCK();go("ck1");
 </script>
