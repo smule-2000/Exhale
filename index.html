@@ -272,7 +272,6 @@ body.kbd button:focus-visible,body.kbd [role=slider]:focus-visible,body.kbd text
 
 <div id="exitD" role="alertdialog" aria-labelledby="exT" aria-hidden="true"><div class="box"><h3 id="exT">Exit check-in?</h3><p>Your answers so far won’t be saved.</p><button class="btn pri" id="exStay">Keep going</button><button class="btn ghost out" id="exGo">Exit check-in</button></div></div>
 <div id="toast" role="status"></div>
-<input type="file" id="fPh" accept="image/*" hidden><input type="file" id="fVd" accept="video/*" hidden>
 </div>
 
 <script>
@@ -361,17 +360,16 @@ function renderAtt(){let h="";
  if(CK.voice)h+=`<div class="att" id="vnote"><div class="h"><span>Voice note recorded</span><span style="font-weight:400;color:var(--sub)">0:14</span></div><div class="wave" id="wv">${bars.map(b=>`<i style="height:${b}px"></i>`).join("")}</div><div class="vr"><button id="vPlay">Play</button><button class="g" id="vRe">Record again</button></div><div class="tr"><span class="cap">Sample transcript</span><p>${CK.voice.tr}</p></div></div>`;
  $("ck2m").innerHTML=h;
  const k=$("ck2k");k.style.display=(CK.photo||CK.video||CK.voice)?"none":"flex";
- if($("rpPh"))$("rpPh").onclick=()=>$("fPh").click();if($("rpVd"))$("rpVd").onclick=()=>$("fVd").click();
+ if($("rpPh"))$("rpPh").onclick=()=>dummy("photo");if($("rpVd"))$("rpVd").onclick=()=>dummy("video");
  if($("vRe"))$("vRe").onclick=()=>{CK.voice={dur:14,tr:VOICE_TR};renderAtt();};
  if($("vPlay"))$("vPlay").onclick=playWave;}
 let waveT;function playWave(){const w=document.querySelectorAll("#wv i");clearInterval(waveT);let n=0;w.forEach(x=>x.classList.remove("d"));waveT=setInterval(()=>{if(n>=w.length){clearInterval(waveT);return;}w[n++].classList.add("d");},14000/w.length);}
-$("addPh").onclick=()=>$("fPh").click();$("addVd").onclick=()=>$("fVd").click();
+$("addPh").onclick=()=>dummy("photo");$("addVd").onclick=()=>dummy("video");
 $("addVo").onclick=()=>{CK.voice={dur:14,tr:VOICE_TR};renderAtt();setTimeout(()=>{$("vnote")&&$("vnote").scrollIntoView({behavior:"smooth",block:"center"})},60);};
 function shrink(src,cb){const im=new Image();im.onload=()=>{const k=Math.min(1,720/im.width);const c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.72));};im.src=src;}
-$("fPh").onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);shrink(u,d=>{CK.photo=d;CK.photoCap="";renderAtt();URL.revokeObjectURL(u);setTimeout(()=>$("ck2m").scrollIntoView({behavior:"smooth",block:"center"}),60);});e.target.value="";};
-$("fVd").onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);const v=document.createElement("video");v.muted=true;v.playsInline=true;v.preload="metadata";v.src=u;
- const grab=()=>{try{const k=Math.min(1,720/v.videoWidth);const c=document.createElement("canvas");c.width=v.videoWidth*k;c.height=v.videoHeight*k;c.getContext("2d").drawImage(v,0,0,c.width,c.height);CK.video=c.toDataURL("image/jpeg",.7);}catch(_){CK.video="";}renderAtt();URL.revokeObjectURL(u);};
- v.onloadeddata=()=>{v.currentTime=Math.min(.2,(v.duration||1)/2);};v.onseeked=grab;v.onerror=()=>{CK.video="";renderAtt();};e.target.value="";};
+const DUMMY=["mood/p_morning.jpg","mood/p_tea.jpg","mood/p_park.jpg","mood/river.png"];
+function dummy(kind){const cur=kind==="photo"?CK.photo:CK.video;const pool=DUMMY.filter(p=>p!==cur);const p=pool[Math.floor(Math.random()*pool.length)];
+ if(kind==="photo"){CK.photo=p;CK.photoCap="";}else CK.video=p;renderAtt();setTimeout(()=>$("ck2m").scrollIntoView({behavior:"smooth",block:"center"}),60);}
 $("ck2b").onclick=()=>go("ck1");
 function titleFor(note,i){const t=(note||"").trim().split(/[.!?\n]/)[0].trim();if(t){const w=t.split(/\s+/).slice(0,5).join(" ");return w.charAt(0).toUpperCase()+w.slice(1)+(t.split(/\s+/).length>5?"…":"");}return "A "+MOODS[i].toLowerCase()+" moment";}
 let lastId=null;
@@ -439,9 +437,9 @@ function renderViz(keep){const all=vDays();const days=all.slice(-vRange);if(!day
 let ntfT,ntfH;
 function showNtf(){if(midFlow()||cur==="det"||$("exitD").classList.contains("on")){ntfT=setTimeout(showNtf,8000);return;}
  const n=$("ntf");n.classList.add("on");try{navigator.vibrate&&navigator.vibrate([40,60,40])}catch(_){}
- clearTimeout(ntfH);ntfH=setTimeout(()=>{n.classList.remove("on");ntfT=setTimeout(showNtf,51000);},9000);}
-$("ntf").onclick=()=>{clearTimeout(ntfH);$("ntf").classList.remove("on");startCheckin();ntfT=setTimeout(showNtf,60000);};
-ntfT=setTimeout(showNtf,60000);
+ clearTimeout(ntfH);ntfH=setTimeout(()=>{n.classList.remove("on");ntfT=setTimeout(showNtf,22000);},8000);}
+$("ntf").onclick=()=>{clearTimeout(ntfH);$("ntf").classList.remove("on");startCheckin();ntfT=setTimeout(showNtf,30000);};
+ntfT=setTimeout(showNtf,30000);
 
 if(location.hash==="#reset"){try{localStorage.removeItem("bloom.entries")}catch(e){}}
 resetCK();go("ck1");
