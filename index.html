@@ -118,7 +118,9 @@ body.kbd button:focus-visible,body.kbd [role=slider]:focus-visible,body.kbd text
 #rel h1{font:600 28px/34px var(--sans);text-align:center;color:var(--navy);padding:0 -20px;margin:0 -21px}
 #rel .sb2{display:block;margin:9px auto 0;font:400 15px/24px var(--sans);color:var(--sub);text-align:center;width:100%;min-height:52px;padding-top:0}
 #rel .sb2 u{text-decoration:none;font-weight:600;color:var(--navy)}
-#rel .list{margin-top:18px;display:flex;flex-direction:column;gap:33px}
+#rel .list{margin-top:18px;display:flex;flex-direction:column;gap:33px;position:relative}
+#rel .gf{position:absolute;left:-66px;right:-66px;top:0;bottom:0;pointer-events:none;overflow:visible}
+#rel .it{position:relative;z-index:1}
 .it{display:block;width:100%;min-height:62px;padding:8px 12px;text-align:center;border-radius:12px;background:rgba(255,255,255,.48);border:1px solid rgba(255,255,255,.85);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:transform .2s var(--ease)}
 .it:active{transform:scale(.98)}
 .it b{display:block;font:600 18px/26px var(--sans);color:#0b1b30}
@@ -287,15 +289,15 @@ addEventListener("keydown",e=>{if(e.key==="Tab")document.body.classList.add("kbd
 /* ---------- data: sample entries (labelled) + your own ---------- */
 const SEED=[
  [0,7,"When the Lights Return","We took the river path instead of going straight home. The water turned gold, and we stopped to watch it. Neither of us reached for our phones until the light was almost gone.","10:23 PM","river"],
- [1,6,"Your Wedding Day","Found our wedding photos in a box. Cried a little, happily.","9:05 PM"],
- [2,1,"An Expensive Lesson","Forgot the permission slip and paid the late fee. I’m so tired of being the one who forgets.","8:40 PM"],
- [3,2,"The Cost of Waiting","Two hours at the clinic with a feverish toddler. Nobody tells you how long the waiting is.","6:15 PM"],
- [4,5,"A Risk Worth Taking","Said yes to the evening class. Terrified and a little proud.","9:30 PM"],
+ [1,6,"Your Wedding Day","Found our wedding photos in a box at the back of the closet. We sat on the floor and went through every one. Cried a little, happily.","9:05 PM",{voice:[22,"Ten years. I forgot how young we looked, and how much we laughed. I want more of that, even in the messy middle."]}],
+ [2,1,"An Expensive Lesson","Forgot the permission slip and paid the late fee. I’m so tired of being the one who forgets. Next time it goes on the fridge.","8:40 PM",{voice:[9,"Okay. Deep breath. It was one slip and one fee. I’m not failing, I’m just stretched thin."]}],
+ [3,2,"The Cost of Waiting","Two hours at the clinic with a feverish toddler. Nobody tells you how long the waiting is. She fell asleep on my shoulder at the end.","6:15 PM",{photo:"p_tea",cap:"The only quiet minute all day, waiting room window."}],
+ [4,5,"A Risk Worth Taking","Said yes to the evening class. Terrified and a little proud. My partner is covering bedtime on Thursdays so I can go.","9:30 PM",{photo:"p_morning",cap:"The walk to the first class, just before the sun came up."}],
  [5,3,"A Heavy Monday","Back-to-back meetings, then pickup chaos. I got through it.","8:50 PM"],
- [6,4,"The Long Way Home","Took the long way home on purpose. I needed the quiet.","7:20 PM"],
+ [6,4,"The Long Way Home","Took the long way home on purpose. I needed the quiet. Nobody asked me for anything for twenty minutes.","7:20 PM",{photo:"p_park",cap:"The park on the way back."}],
  [7,2,"Three Wake-Ups","Three wake-ups last night. I snapped at everyone and hated it.","9:12 AM"],
- [8,3,"Tea, Alone","Fifteen minutes alone with tea. Small, but mine.","8:30 PM"],
- [9,5,"Park Day","Everyone was calm. I took a breath and meant it.","5:30 PM"],
+ [8,3,"Tea, Alone","Fifteen minutes alone with tea. Small, but mine.","8:30 PM",{voice:[12,"Just sitting here with a hot cup that stayed hot. It’s the smallest thing and it feels huge."]}],
+ [9,5,"Park Day","Everyone was calm. I took a breath and meant it. She chased the ducks and laughed until she got the hiccups.","5:30 PM",{photo:"p_park",cap:"Duck chasing, pure joy."}],
  [10,4,"Coffee With a Friend","Coffee with a friend who has a toddler too. Didn’t feel alone.","6:45 PM"],
  [11,1,"No Time for Me","No time to myself again. I miss who I was before all this.","10:03 PM"],
  [12,3,"Handoffs","We barely talked today. Just handoffs.","9:40 PM"],
@@ -303,7 +305,7 @@ const SEED=[
 const VOICE_TR="I just wanted to say out loud that today was a lot. But we made it through bedtime, and that counts.";
 function parseTime(t,d){const m=/(\d+):(\d+)\s*(AM|PM)/i.exec(t);let h=+m[1]%12;if(/pm/i.test(m[3]))h+=12;const x=new Date(d);x.setHours(h,+m[2],0,0);return x;}
 function seedEntries(){const now=new Date();return SEED.map(([ago,idx,title,note,time,river],i)=>{const d=new Date(now);d.setDate(now.getDate()-ago);
- return {id:"s"+i,t:parseTime(time,d).getTime(),idx,title,note,sample:true,photo:river?"mood/river.png":null,photoCap:river?"The river just before the light changed.":"",voice:river?{dur:14,tr:VOICE_TR}:null};});}
+ const x=typeof river==="object"?river:{};const isR=river==="river";return {id:"s"+i,t:parseTime(time,d).getTime(),idx,title,note,sample:true,photo:isR?"mood/river.png":x.photo?`mood/${x.photo}.jpg`:null,photoCap:isR?"The river just before the light changed.":x.cap||"",voice:isR?{dur:14,tr:VOICE_TR}:x.voice?{dur:x.voice[0],tr:x.voice[1]}:null};});}
 const mine=()=>store.get("bloom.entries",[]);
 const allEntries=()=>seedEntries().concat(mine()).sort((a,b)=>b.t-a.t);
 const fmtD=t=>{const d=new Date(t);return `${String(d.getMonth()+1).padStart(2,"0")}/${String(d.getDate()).padStart(2,"0")}/${d.getFullYear()}`};
@@ -377,11 +379,16 @@ $("ck2n").onclick=logEcho;$("ck2k").onclick=logEcho;
 
 /* ---------- 3 · garden ---------- */
 const FPOS=[[-31,565,224,4],[156,417,303,6],[-42,322,329,0],[138,245,297,1],[-78,132,359,7]];
-function renderRel(){const f=$("relF");
- f.innerHTML=FPOS.map(([x,y,s,m])=>`<img class="flw" alt="" src="mood/m${m}.png" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;opacity:.95">`).join("")+
- [[59,277,8],[315,251,8],[24,411,6],[363,488,7],[276,548,5],[66,613,7],[327,677,6],[193,279,4],[42,331,3]].map(([x,y,s])=>`<i class="dew" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px"></i>`).join("");
- $("rel").style.background=bgOf(null).replace(START[0],"#e4eefb").replace(START[1],"#d9d6f1");
- const L=allEntries();$("relList").innerHTML=L.map(e=>`<button class="it${e.id===lastId?" new":""}" data-id="${e.id}"><b>${e.title}</b><small>Logged: ${fmtD(e.t)}${e.sample?" · Sample":""}</small></button>`).join("");
+function renderRel(){const f=$("relF");f.innerHTML="";
+ $("rel").style.background="linear-gradient(180deg,#e4eefb,#d9d6f1)";
+ const L=allEntries();
+ $("relList").innerHTML=`<div class="gf" id="relG" aria-hidden="true"></div>`+L.map(e=>`<button class="it${e.id===lastId?" new":""}" data-id="${e.id}"><b>${e.title}</b><small>Logged: ${fmtD(e.t)}${e.sample?" · Sample":""}</small></button>`).join("");
+ /* every echo grows a flower behind the list, so the garden fills as you log */
+ const pitch=95,H=L.length*pitch;let g="";
+ L.forEach((e,i)=>{const sz=250+((i*53)%90);const x=(i%2?150:-120)+((i*37)%40);const y=i*pitch-60+((i*29)%40);
+  g+=`<img class="flw" alt="" src="mood/m${e.idx}.png" style="left:${x-24}px;top:${y}px;width:${sz}px;height:${sz}px;transform:rotate(${(i*47)%360}deg)">`;});
+ [[59,277],[315,251],[24,411],[363,488],[276,548],[66,613],[327,677],[193,279],[42,331]].forEach(([x,y],i)=>{g+=`<i class="dew" style="left:${x}px;top:${(y*(i+1))%Math.max(600,H)}px;width:${3+i%5}px;height:${3+i%5}px"></i>`;});
+ $("relG").innerHTML=g;
  $("relList").querySelectorAll(".it").forEach(b=>b.onclick=()=>openEntry(b.dataset.id));lastId=null;}
 $("relL").onclick=startCheckin;
 
