@@ -2,8 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#dfe9f7">
+<meta name="color-scheme" content="light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bloom">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
 <title>Bloom</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -11,7 +20,16 @@
 :root{--navy:#163b69;--ink:#161616;--sub:#455a75;--pri:#163b69;--sans:'IBM Plex Sans',system-ui,-apple-system,sans-serif;--ease:cubic-bezier(.16,1,.3,1);
 --glass:rgba(255,255,255,.42);--glass-b:rgba(255,255,255,.75)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;background:#1f2a3d;overflow:hidden}
+html,body{height:100%;background:#1f2a3d;overflow:hidden;overscroll-behavior:none}
+body{position:fixed;inset:0;width:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-text-size-adjust:100%}
+input,textarea{-webkit-user-select:text;user-select:text}
+button,[role=slider],.tab{touch-action:manipulation}
+button{transition:transform .12s var(--ease),opacity .12s}
+.tab:active{transform:scale(.94)}
+.chips button:active,#snd:active,#rel .empty button:active{transform:scale(.95)}
+#stage.frame{border-radius:44px;box-shadow:0 0 0 10px #0d1420,0 40px 100px rgba(0,0,0,.55)}
+@media (max-width:699px){.sb{display:none}}
+@media (min-width:700px){html,body{background:radial-gradient(circle at 30% 20%,#2c3b57,#141c2b 70%)}}
 body{font-family:var(--sans);color:var(--navy);-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
 button:focus,textarea:focus{outline:none}
@@ -132,6 +150,27 @@ body.kbd button:focus-visible,body.kbd [role=slider]:focus-visible,body.kbd text
 #rel .empty p{font:400 15px/22px var(--sans);color:var(--sub);margin-top:4px}
 #rel .empty button{margin-top:12px;min-height:52px;padding:0 24px;border-radius:14px;background:var(--navy);color:#fff;font:600 16px/24px var(--sans)}
 #det .delb{margin:24px 0 8px;width:100%;color:#b3261e}
+.sc{overflow-x:hidden!important;touch-action:pan-y;overscroll-behavior:contain}
+#rel .sc,#viz .sc,#det .sc,#ck2 .sc{overflow-x:hidden!important}
+#ck2 .seg{display:flex;gap:4px;padding:4px;border-radius:26px;margin-top:20px}
+#ck2 .seg button{flex:1;height:44px;border-radius:22px;font:500 15px/20px var(--sans);color:var(--navy);text-align:center;transition:background .2s,color .2s}
+#ck2 .seg button.on{background:var(--navy);color:#fff}
+#ck2 .qc{margin-top:16px;padding:18px 17px;border-radius:24px}
+#ck2 .qc h3{font:600 17px/24px var(--sans);color:var(--navy)}
+#ck2 .qc small{display:block;font:400 14px/20px var(--sans);color:var(--sub);margin-top:2px}
+#ck2 .qch{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#ck2 .qch button{height:44px;padding:0 16px;border-radius:22px;font:500 15px/20px var(--sans);color:var(--navy);background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);transition:background .15s,color .15s,transform .12s}
+#ck2 .qch button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+#ck2 .qch button:active{transform:scale(.95)}
+#det .qa{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#det .qa span{padding:6px 14px;border-radius:18px;background:rgba(255,255,255,.6);font:500 14px/20px var(--sans);color:var(--navy)}
+#det .qa small{width:100%;font:500 12px/16px var(--sans);color:var(--sub);text-transform:uppercase;letter-spacing:.05em;margin-top:6px}
+#viz .why{margin-top:14px;display:grid;gap:10px}
+#viz .why div{display:grid;grid-template-columns:96px 1fr 28px;align-items:center;gap:10px}
+#viz .why span{font:500 14px/20px var(--sans);color:var(--navy)}
+#viz .why i{display:block;height:16px;border-radius:8px;transform-origin:left;animation:barx .8s var(--ease) both}
+#viz .why b{font:600 14px/20px var(--sans);color:var(--sub);text-align:right}
+@keyframes barx{from{scale:0 1}to{scale:1 1}}
 @keyframes bob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.012)}}
 #ck1 .lbl{font:600 22px/32px var(--sans);flex:none;position:relative;z-index:2;color:var(--navy)}
 #ck1 .trk{position:relative;flex:none;height:54px;margin-top:30px;border-radius:12px;touch-action:none;cursor:pointer;
@@ -193,7 +232,7 @@ body.kbd button:focus-visible,body.kbd [role=slider]:focus-visible,body.kbd text
 #rel .sb2{display:block;margin:9px auto 0;font:400 15px/24px var(--sans);color:var(--sub);text-align:center;width:100%;min-height:52px;padding-top:0}
 #rel .sb2 u{text-decoration:none;font-weight:600;color:var(--navy)}
 #rel .list{margin-top:18px;display:flex;flex-direction:column;gap:33px;position:relative}
-#rel .gf{position:absolute;left:-66px;right:-66px;top:0;bottom:0;pointer-events:none;overflow:visible}
+#rel .gf{position:absolute;left:-66px;right:-66px;top:-90px;bottom:-160px;pointer-events:none;overflow:hidden}
 #rel .it{position:relative;z-index:1}
 .it{display:block;width:100%;min-height:62px;padding:8px 12px;text-align:center;border-radius:12px;background:rgba(255,255,255,.48);border:1px solid rgba(255,255,255,.85);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:transform .2s var(--ease)}
 .it:active{transform:scale(.98)}
@@ -297,12 +336,16 @@ body.kbd button:focus-visible,body.kbd [role=slider]:focus-visible,body.kbd text
   <div class="sc" id="ck2s">
     <div class="ttl"><button class="back" id="ck2b" aria-label="Back"><svg viewBox="0 0 22 22"><path d="M13.5 5L7.5 11l6 6"/></svg></button><h2>Let’s dig into that</h2></div>
     <p class="lead">Add a little context before you log your mood.</p>
+    <div class="seg glass" id="qSeg" role="tablist" aria-label="How to add context"><button role="tab" data-m="q" class="on">Quick questions</button><button role="tab" data-m="w">Write your own</button></div>
+    <div id="qWrap"></div>
+    <div id="wWrap">
     <div class="note glass"><label for="ck2t">Note</label><textarea id="ck2t" maxlength="1000" placeholder="What’s on your mind today?"></textarea></div>
     <div class="ah"><h3>Attachments</h3><span>Optional</span></div>
     <div class="rows">
       <button class="row glass" id="addPh"><span class="ic"><svg viewBox="0 0 20 20"><rect x="3" y="3.5" width="14" height="13" rx="2.5"/><circle cx="7.5" cy="8" r="1.4"/><path d="M3.5 14l4-3.5 3 2.5 2.5-2 3.5 3"/></svg></span><span class="tx"><b>Add photos</b><small>Choose pictures from your library</small></span><span class="pl" aria-hidden="true">+</span></button>
       <button class="row glass" id="addVd"><span class="ic"><svg viewBox="0 0 20 20"><rect x="2.5" y="5" width="11" height="10" rx="2.5"/><path d="M13.5 9l4-2.2v6.4l-4-2.2"/></svg></span><span class="tx"><b>Add videos</b><small>Choose clips from your library</small></span><span class="pl" aria-hidden="true">+</span></button>
       <button class="row glass" id="addVo"><span class="ic"><svg viewBox="0 0 20 20"><rect x="7.5" y="2.5" width="5" height="9" rx="2.5"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></svg></span><span class="tx"><b>Add a recording</b><small>Record a voice note or attach audio</small></span><span class="pl" aria-hidden="true">+</span></button>
+    </div>
     </div>
     <div id="ck2m"></div>
   </div>
@@ -322,7 +365,7 @@ body.kbd button:focus-visible,body.kbd [role=slider]:focus-visible,body.kbd text
 <!-- 3 · garden (Relics) -->
 <section class="scr" id="rel" aria-label="Your garden">
   <div class="fl" id="relF"></div>
-  <div class="sc" id="relS"><h1>Look at the Garden you’ve grown</h1><button class="sb2" id="relL"><u>Plant a seed</u> to grow your garden</button><label class="srch glass"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2L17 17"/></svg><input id="rQ" type="search" placeholder="Search your garden" aria-label="Search entries" autocomplete="off"></label>
+  <div class="sc" id="relS"><h1>Look at the Garden you’ve grown</h1><label class="srch glass"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2L17 17"/></svg><input id="rQ" type="search" placeholder="Search your garden" aria-label="Search entries" autocomplete="off"></label>
   <div class="chips" id="rChips" role="group" aria-label="Filter entries"><button data-f="all" class="on">All</button><button data-f="hard">Hard days</button><button data-f="steady">Steady</button><button data-f="bright">Bright</button><button data-f="media">Photos &amp; voice</button></div>
   <p class="cnt" id="rCnt" aria-live="polite"></p>
   <div class="list" id="relList"></div></div>
@@ -346,6 +389,7 @@ body.kbd button:focus-visible,body.kbd [role=slider]:focus-visible,body.kbd text
     <div class="card glass" id="vMix"></div>
     <div class="card glass" id="vStats"></div>
     <div class="card glass" id="vCal"></div>
+    <div class="card glass" id="vWhy"></div>
     <div class="card glass" id="vWk"></div>
     <div class="card glass" id="vTod"></div>
     <p class="note" id="vNote">Sample entries are shown until you log your own.</p>
@@ -373,8 +417,10 @@ const START=["#dfe9f7","#d3ddf2"];
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 
 /* ---------- fit to the phone: scale by width, stretch the stage to the full height ---------- */
-function fit(){const s=Math.min(innerWidth/402,innerHeight/780);const H=Math.max(780,innerHeight/s);const st=$("stage");
- st.style.height=H+"px";st.style.transform=`translateX(-${201*s}px) scale(${s})`;}
+function fit(){const st=$("stage"),W=innerWidth,Hh=(window.visualViewport&&visualViewport.height)||innerHeight,wide=W>=700;
+ let s,H,top=0;if(wide){s=Math.min((Hh-56)/874,W/402);H=874;top=(Hh-874*s)/2;}else{s=Math.min(W/402,Hh/780);H=Math.max(780,Hh/s);}
+ st.classList.toggle("frame",wide);st.style.top=top+"px";st.style.height=H+"px";st.style.transform=`translateX(-${201*s}px) scale(${s})`;}
+if(window.visualViewport)visualViewport.addEventListener("resize",()=>fit());
 addEventListener("resize",fit);fit();
 addEventListener("keydown",e=>{if(e.key==="Tab")document.body.classList.add("kbd")});addEventListener("pointerdown",()=>document.body.classList.remove("kbd"));
 
@@ -418,10 +464,11 @@ const SEED=[
  [16,2,"Morning Dread","Dreading the day’s schedule.","7:30 AM"],
  [25,3,"Early Alarm","Up before the sun.","6:15 AM"],
  [32,2,"Sleepy Start","Up at five.","5:30 AM"]];
+const SQ={"When the Lights Return":[["Time for me","Partner"],"Energized","Yes"],"Your Wedding Day":[["Partner"],"Energized","Yes"],"An Expensive Lesson":[["Money","Kids"],"Drained","A little"],"The Cost of Waiting":[["Kids","Health"],"Drained","Not really"],"A Risk Worth Taking":[["Time for me","Partner"],"Okay","Yes"],"A Heavy Monday":[["Work","Kids"],"Drained","A little"],"The Long Way Home":[["Time for me"],"Okay","A little"],"Three Wake-Ups":[["Sleep","Kids"],"Drained","A little"],"Tea, Alone":[["Time for me"],"Okay","A little"],"Park Day":[["Kids"],"Energized","Yes"],"Coffee With a Friend":[["Time for me"],"Okay","Yes"],"No Time for Me":[["Time for me","Work"],"Drained","Not really"],"Handoffs":[["Partner","Work"],"Okay","Not really"],"An Early Night":[["Sleep"],"Okay","A little"],"Daycare Closed":[["Work","Kids"],"Drained","Not really"],"Fever Night":[["Health","Sleep","Kids"],"Drained","Not really"],"Everything at Once":[["Health","Work","Money"],"Drained","Not really"],"Running on Fumes":[["Sleep","Health"],"Drained","Not really"],"A Call From Mom":[["Health"],"Okay","Yes"],"Rough Start":[["Sleep","Kids"],"Drained","A little"],"Couldn’t Get Going":[["Sleep"],"Drained","A little"],"Morning Fog":[["Sleep"],"Drained","A little"],"Morning Dread":[["Work"],"Drained","A little"],"Monday Blues":[["Work","Kids"],"Drained","A little"],"Date Night, Finally":[["Partner","Time for me"],"Energized","Yes"],"First Steps":[["Kids"],"Energized","Yes"],"Sunshine Walk":[["Health","Time for me"],"Energized","Yes"],"Story Time":[["Kids"],"Okay","Yes"],"Friday Pizza":[["Partner","Kids"],"Okay","Yes"],"Bath-Time Giggles":[["Kids"],"Energized","Yes"]};
 const VOICE_TR="I just wanted to say out loud that today was a lot. But we made it through bedtime, and that counts.";
 function parseTime(t,d){const m=/(\d+):(\d+)\s*(AM|PM)/i.exec(t);let h=+m[1]%12;if(/pm/i.test(m[3]))h+=12;const x=new Date(d);x.setHours(h,+m[2],0,0);return x;}
 function seedEntries(){const now=new Date();return SEED.map(([ago,idx,title,note,time,river],i)=>{const d=new Date(now);d.setDate(now.getDate()-ago);
- const x=typeof river==="object"?river:{};const isR=river==="river";return {id:"s"+i,t:parseTime(time,d).getTime(),idx,title,note,sample:true,photo:isR?"mood/river.png":x.photo?`mood/${x.photo}.jpg`:null,photoCap:isR?"The river just before the light changed.":x.cap||"",voice:isR?{dur:14,tr:VOICE_TR}:x.voice?{dur:x.voice[0],tr:x.voice[1]}:null};});}
+ const x=typeof river==="object"?river:{};const isR=river==="river";return {id:"s"+i,t:parseTime(time,d).getTime(),idx,title,note,sample:true,q:SQ[title]?{why:SQ[title][0],energy:SQ[title][1],support:SQ[title][2]}:null,photo:isR?"mood/river.png":x.photo?`mood/${x.photo}.jpg`:null,photoCap:isR?"The river just before the light changed.":x.cap||"",voice:isR?{dur:14,tr:VOICE_TR}:x.voice?{dur:x.voice[0],tr:x.voice[1]}:null};});}
 const mine=()=>store.get("bloom.entries",[]);
 const hiddenIds=()=>store.get("bloom.hidden",[]);
 const allEntries=()=>{const h=hiddenIds();return seedEntries().concat(mine()).filter(e=>!h.includes(e.id)).sort((a,b)=>b.t-a.t);};
@@ -442,7 +489,7 @@ function paintBg(i){const b=bgOf(i);["ck1","ck2"].forEach(id=>$(id).style.backgr
 function toast(m,al,fn){const t=$("toast");t.textContent=m;if(al){const b=document.createElement("button");b.textContent=al;b.onclick=()=>{t.classList.remove("on");fn&&fn();};t.appendChild(b);}t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),al?5500:2600);}
 
 /* tabs, with exit confirmation in the middle of a check-in */
-const CK={i:null,note:"",photo:null,photoCap:"",video:null,voice:null};
+const CK={i:null,note:"",photo:null,photoCap:"",video:null,voice:null,q:{why:[],energy:null,support:null},mode:"q"};
 function midFlow(){return (cur==="ck1"&&CK.i!=null)||cur==="ck2";}
 function askExit(cb,custom){askExit.cb=cb;askExit.mode=custom||null;if(!custom){$("exT").textContent="Exit check-in?";$("exitD").querySelector("p").textContent="Your answers so far won’t be saved.";$("exStay").textContent="Keep going";$("exGo").textContent="Exit check-in";}const d=$("exitD");d.classList.add("on");d.setAttribute("aria-hidden","false");setTimeout(()=>$("exStay").focus({preventScroll:true}),50);}
 function closeExit(){const d=$("exitD");d.classList.remove("on");d.setAttribute("aria-hidden","true");}
@@ -463,7 +510,7 @@ function setMood(i){CK.i=i;$("ck1th").style.left=THUMB(i)+"px";$("ck1l").textCon
  tr.addEventListener("pointerdown",e=>{drag=true;tr.setPointerCapture(e.pointerId);at(e);});
  tr.addEventListener("pointermove",e=>{if(drag)at(e);});const up=()=>drag=false;tr.addEventListener("pointerup",up);tr.addEventListener("pointercancel",up);
  tr.addEventListener("keydown",e=>{const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d){e.preventDefault();setMood(Math.max(0,Math.min(7,(CK.i==null?3:CK.i)+d)));}});})();
-function resetCK(){CK.i=null;CK.note="";CK.photo=null;CK.photoCap="";CK.video=null;CK.voice=null;$("ck2t").value="";
+function resetCK(){CK.q={why:[],energy:null,support:null};CK.mode="q";if(typeof renderQ==="function")renderQ();CK.i=null;CK.note="";CK.photo=null;CK.photoCap="";CK.video=null;CK.voice=null;$("ck2t").value="";
  $("ck1").classList.remove("picked");$("ck1th").style.left="7px";$("ck1l").textContent="Name how you feel";$("ck1t").setAttribute("aria-valuetext","Not chosen yet");$("ck1i").src="mood/mstart.png";paintBg(null);renderAtt();}
 function greet(){const h=new Date().getHours();return h<5?"Still up?":h<12?"Good morning":h<17?"Good afternoon":h<21?"Good evening":"Good night";}
 function startCheckin(){resetCK();document.querySelector("#ck1 .hd .cap").textContent=greet();go("ck1");}
@@ -476,7 +523,7 @@ function renderAtt(){let h="";
  if(CK.video)h+=`<div class="att"><div class="h"><span>Video attached</span><button id="rpVd">Replace</button></div><div class="vid" style="background:url(${CK.video}) center/cover"><i></i></div></div>`;
  if(CK.voice)h+=`<div class="att" id="vnote"><div class="h"><span>Voice note recorded</span><span style="font-weight:400;color:var(--sub)">0:14</span></div><div class="wave" id="wv">${bars.map(b=>`<i style="height:${b}px"></i>`).join("")}</div><div class="vr"><button id="vPlay">Play</button><button class="g" id="vRe">Record again</button></div><div class="tr"><span class="cap">Sample transcript</span><p>${CK.voice.tr}</p></div></div>`;
  $("ck2m").innerHTML=h;
- const k=$("ck2k");k.style.display=(CK.photo||CK.video||CK.voice)?"none":"flex";
+ const k=$("ck2k");k.style.display=(CK.photo||CK.video||CK.voice||qAny())?"none":"flex";
  if($("rpPh"))$("rpPh").onclick=()=>dummy("photo");if($("rpVd"))$("rpVd").onclick=()=>dummy("video");
  if($("vRe"))$("vRe").onclick=()=>{CK.voice={dur:14,tr:VOICE_TR};renderAtt();};
  if($("vPlay"))$("vPlay").onclick=playWave;}
@@ -490,7 +537,7 @@ function dummy(kind){const cur=kind==="photo"?CK.photo:CK.video;const pool=DUMMY
 $("ck2b").onclick=()=>go("ck1");
 function titleFor(note,i){const t=(note||"").trim().split(/[.!?\n]/)[0].trim();if(t){const w=t.split(/\s+/).slice(0,5).join(" ");return w.charAt(0).toUpperCase()+w.slice(1)+(t.split(/\s+/).length>5?"…":"");}return "A "+MOODS[i].toLowerCase()+" moment";}
 let lastId=null;
-function logEcho(){const note=$("ck2t").value.trim();const e={id:"u"+Date.now(),t:Date.now(),idx:CK.i,title:titleFor(note,CK.i),note,photo:CK.photo,photoCap:CK.photoCap,video:CK.video,voice:CK.voice};
+function logEcho(){const note=$("ck2t").value.trim();const e={id:"u"+Date.now(),t:Date.now(),idx:CK.i,title:titleFor(note,CK.i),note,q:qAny()?{why:CK.q.why.slice(),energy:CK.q.energy,support:CK.q.support}:null,photo:CK.photo,photoCap:CK.photoCap,video:CK.video,voice:CK.voice};
  const list=mine();list.push(e);if(!store.set("bloom.entries",list)){e.photo=null;e.video=null;list[list.length-1]=e;store.set("bloom.entries",list);}
  lastId=e.id;resetCK();showDone(e);;}
 $("ck2n").onclick=logEcho;$("ck2k").onclick=logEcho;
@@ -504,7 +551,7 @@ function secOf(t){const a=new Date(t),b=new Date();a.setHours(12,0,0,0);b.setHou
 function renderRel(){const f=$("relF");f.innerHTML="";
  $("rel").style.background="linear-gradient(180deg,#e4eefb,#d9d6f1)";
  const ALL=allEntries(),q=RQ.trim().toLowerCase();
- const L=ALL.filter(FF[RF]).filter(e=>!q||(e.title+" "+(e.note||"")+" "+MOODS[e.idx]).toLowerCase().includes(q));
+ const L=ALL.filter(FF[RF]).filter(e=>!q||(e.title+" "+(e.note||"")+" "+MOODS[e.idx]+" "+(e.q?e.q.why.join(" "):"")).toLowerCase().includes(q));
  let h=`<div class="gf" id="relG" aria-hidden="true"></div>`,last="";
  L.forEach(e=>{const sc=secOf(e.t);if(sc!==last){h+=`<h2 class="sec">${sc}</h2>`;last=sc;}
   const ic=(e.photo?IC.photo:"")+(e.video?IC.video:"")+(e.voice?IC.voice:"");
@@ -517,20 +564,21 @@ function renderRel(){const f=$("relF");f.innerHTML="";
   g+=`<img class="flw${e.id===lastId?" grow":""}" alt="" src="mood/m${e.idx}.png" style="left:${x-24}px;top:${y}px;width:${sz}px;height:${sz}px;transform:rotate(${(i*47)%360}deg)">`;if(e.id===lastId)g+=`<i class="rip" style="left:${x-24+sz/2}px;top:${y+sz/2}px"></i><i class="rip r2" style="left:${x-24+sz/2}px;top:${y+sz/2}px"></i>`;});
  [[59,277],[315,251],[24,411],[363,488],[276,548],[66,613],[327,677],[193,279],[42,331]].forEach(([x,y],i)=>{g+=`<i class="dew" style="left:${x}px;top:${(y*(i+1))%Math.max(600,H)}px;width:${3+i%5}px;height:${3+i%5}px"></i>`;});
  $("relG").innerHTML=g;
- {const wk=ALL.filter(e=>Date.now()-e.t<7*864e5).length;$("relL").innerHTML=`Your garden grew ${wk} bloom${wk===1?"":"s"} this week. <u>Plant a seed</u>`;}
+ 
  $("relList").querySelectorAll(".it").forEach(b=>b.onclick=()=>openEntry(b.dataset.id));
  if($("rClr"))$("rClr").onclick=()=>{if(!ALL.length)return startCheckin();RQ="";RF="all";$("rQ").value="";syncChips();renderRel();};
  lastId=null;}
 function syncChips(){$("rChips").querySelectorAll("button").forEach(b=>{const on=b.dataset.f===RF;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});}
 $("rQ").oninput=e=>{RQ=e.target.value;renderRel();};
 $("rChips").querySelectorAll("button").forEach(b=>b.onclick=()=>{RF=b.dataset.f;syncChips();renderRel();});
-$("relL").onclick=startCheckin;
+
 
 /* ---------- 4 · entry detail ---------- */
 function openEntry(id){const e=allEntries().find(x=>x.id===id);if(!e)return;
  $("detF").src=`mood/m${e.idx}.png`;$("det").style.background=bgOf(e.idx);
  let h=`<div class="top"><button class="back" id="detB" aria-label="Back to garden"><svg viewBox="0 0 22 22"><path d="M13.5 5L7.5 11l6 6"/></svg></button><div><h2>${e.title}</h2><p>${fmtD(e.t)} | ${fmtT(e.t)}${e.sample?" · Sample entry":""}</p></div></div>`;
- h+=`<div class="card mem"><span class="cap">${MOODS[e.idx]}${e.note?" · The memory":""}</span><p>${e.note||"No note added for this seed."}</p></div>`;
+ h+=`<div class="card mem"><span class="cap">${MOODS[e.idx]}${(e.note||e.q)?" · The memory":""}</span><p>${e.note||qSum(e.q)||"No note added for this seed."}</p></div>`;
+ if(e.q)h+=`<div class="card"><div class="att" style="margin:0;padding:0;background:none"><div class="h"><span>Your answers</span></div><div class="qa">${e.q.why.length?`<small>Shaping this feeling</small>`+e.q.why.map(w=>`<span>${w}</span>`).join(""):""}${e.q.energy?`<small>Energy</small><span>${e.q.energy}</span>`:""}${e.q.support?`<small>Feeling supported</small><span>${e.q.support}</span>`:""}</div></div></div>`;
  if(e.photo)h+=`<div class="card"><div class="att" style="margin:0;padding:0;background:none"><div class="h"><span>Photo attached</span><span style="font-weight:400;color:var(--sub)">${e.sample?"":""}</span></div><img class="ph" alt="" src="${e.photo}">${e.photoCap?`<p class="cp">${e.photoCap}</p>`:""}</div></div>`;
  if(e.video)h+=`<div class="card"><div class="att" style="margin:0;padding:0;background:none"><div class="h"><span>Video attached</span></div><div class="vid" style="background:url(${e.video}) center/cover"><i></i></div></div></div>`;
  if(e.voice)h+=`<div class="card"><div class="att" id="dvn" style="margin:0;padding:0;background:none"><div class="h"><span>Voice note recorded</span><span style="font-weight:400;color:var(--sub)">0:${String(e.voice.dur).padStart(2,"0")}</span></div><div class="wave" id="wv">${bars.map(b=>`<i style="height:${b}px"></i>`).join("")}</div><div class="vr"><button id="vPlay">Play</button></div><div class="tr"><span class="cap">Sample transcript</span><p>${e.voice.tr}</p></div></div></div>`;
@@ -555,7 +603,7 @@ function renderViz(keep){const all=vDays();const days=all.slice(-vRange);if(!day
  $("vSub").textContent=`${n} seed${n===1?"":"s"} planted in this stretch${kept?`, ${kept} with a photo or voice note`:""}. `+(diff>.5?"Your later days feel lighter than your earlier ones.":diff<-.5?"Be gentle with yourself this week.":"That’s a normal rhythm.");
  $("vEye").textContent=`Your last ${vRange} days`;
  const d=days[vSel],e=d.e;$("vCard").dataset.id=e.id;
- $("vCard").innerHTML=`<span class="d"><span>${d.d.toLocaleDateString([],{weekday:"long",month:"short",day:"numeric"})} · ${fmtT(e.t)}</span>${e.sample?"<span>Sample</span>":""}</span><h3>${e.title}</h3><div class="m">${MOODS[e.idx]}</div>${e.note?`<p>${e.note.length>140?e.note.slice(0,137)+"…":e.note}</p>`:""}<span class="go">Open in your garden</span>`;
+ $("vCard").innerHTML=`<span class="d"><span>${d.d.toLocaleDateString([],{weekday:"long",month:"short",day:"numeric"})} · ${fmtT(e.t)}</span>${e.sample?"<span>Sample</span>":""}</span><h3>${e.title}</h3><div class="m">${MOODS[e.idx]}</div>${(e.note||qSum(e.q))?`<p>${(()=>{const t=e.note||qSum(e.q);return t.length>140?t.slice(0,137)+"…":t})()}</p>`:""}<span class="go">Open in your garden</span>`;
  $("vbg").style.background=bgOf(e.idx);
  const cnt=Array(8).fill(0);days.forEach(x=>cnt[x.e.idx]++);
  $("vMix").innerHTML=`<div class="d"><span>How your days have felt</span></div><div class="mix">${cnt.map((c,i)=>c?`<div style="flex:${c};background:${MG[i][1]}"><img alt="" src="mood/m${i}.png"></div>`:"").join("")}</div><div class="leg">${cnt.map((c,i)=>c?`<span><i style="background:${MIXC[i]}"></i>${MOODS[i]} · ${c}</span>`:"").join("")}</div>`;
@@ -594,6 +642,13 @@ function renderExtra(){const L=allEntries();const byDay=new Map();L.forEach(e=>{
   c+=e?`<button class="e${isT?" today":""}" data-id="${e.id}" data-i="${e.idx}" style="--c:${MIXC[e.idx]};animation-delay:${i*22}ms" aria-label="${d.toLocaleDateString([],{weekday:"long",month:"short",day:"numeric"})}: ${MOODS[e.idx]}"></button>`:`<button class="n${isT?" today":""}" disabled style="animation-delay:${i*22}ms" aria-label="${d.toLocaleDateString([],{month:"short",day:"numeric"})}: no entry"></button>`;}
  $("vCal").innerHTML=c+"</div>";
  $("vCal").querySelectorAll("button.e").forEach(b=>b.onclick=()=>{chime(+b.dataset.i);openEntry(b.dataset.id);});
+
+ /* what shapes your days */
+ {const m=new Map();L.forEach(e=>{if(e.q)e.q.why.forEach(w=>{const o=m.get(w)||[0,0];o[0]++;o[1]+=e.idx;m.set(w,o);});});
+  const arr=[...m.entries()].map(([k,[n,t]])=>({k,n,a:t/n})).sort((x,y)=>y.n-x.n).slice(0,6);
+  if(arr.length){const mx=arr[0].n;const big=arr.filter(x=>x.n>=3);const low=big.reduce((a,b)=>!a||b.a<a.a?b:a,null),hi=big.reduce((a,b)=>!a||b.a>a.a?b:a,null);
+   $("vWhy").innerHTML=`<div class="ttl">What shapes your days</div><div class="tsub">How often each shows up, tinted by how you felt</div><div class="why">`+arr.map((x,i)=>`<div><span>${x.k}</span><i style="width:${Math.max(8,x.n/mx*100)}%;background:${MIXC[Math.round(x.a)]};animation-delay:${i*90}ms"></i><b>${x.n}</b></div>`).join("")+`</div>`+(low&&hi&&low.k!==hi.k?`<p class="ins">${low.k} weighs on you most. ${hi.k} lifts you the most.</p>`:"");$("vWhy").style.display="block";}
+  else $("vWhy").style.display="none";}
  /* weekday rhythm */
  const sum=Array(7).fill(0),cn=Array(7).fill(0);L.forEach(e=>{const w=new Date(e.t).getDay();sum[w]+=e.idx;cn[w]++;});
  const av=sum.map((x,w)=>cn[w]?x/cn[w]:null);const order=[1,2,3,4,5,6,0];const vals=order.map(w=>av[w]).filter(v=>v!=null);
@@ -618,6 +673,24 @@ function showDone(e){const g=allEntries();const days=new Set(g.map(x=>dkey(x.t))
  go("done");chime("log");try{navigator.vibrate&&navigator.vibrate([20,40,20,40,90])}catch(_){}
  clearTimeout(window.doneT);window.doneT=setTimeout(()=>{if(cur==="done")go("rel");},10800);}
 $("dGo").onclick=()=>go("rel");
+
+/* ---------- quick questions ---------- */
+const QWHY=["Sleep","Work","Kids","Partner","Health","Money","Time for me","Something else"];
+const QEN=["Drained","Okay","Energized"],QSUP=["Not really","A little","Yes"];
+const qAny=()=>!!(CK.q&&(CK.q.why.length||CK.q.energy||CK.q.support));
+function qSum(q){if(!q)return"";const p=[];if(q.why.length)p.push("Shaped by "+q.why.map(x=>x.toLowerCase()).join(", ").replace(/, ([^,]*)$/," and $1")+".");if(q.energy)p.push("Energy felt "+q.energy.toLowerCase()+".");if(q.support)p.push(q.support==="Yes"?"Feeling supported.":q.support==="A little"?"Feeling a little supported.":"Not feeling very supported.");return p.join(" ");}
+function renderQ(){const ch=(arr,sel,key)=>arr.map(v=>`<button type="button" data-k="${key}" data-v="${v}" aria-pressed="${sel(v)}" class="${sel(v)?"on":""}">${v}</button>`).join("");
+ $("qWrap").innerHTML=`<div class="qc glass"><h3>What’s shaping this feeling?</h3><small>Pick any that fit</small><div class="qch">${ch(QWHY,v=>CK.q.why.includes(v),"why")}</div></div>
+ <div class="qc glass"><h3>How’s your energy?</h3><div class="qch">${ch(QEN,v=>CK.q.energy===v,"energy")}</div></div>
+ <div class="qc glass"><h3>Do you feel supported right now?</h3><div class="qch">${ch(QSUP,v=>CK.q.support===v,"support")}</div></div>`;
+ $("qWrap").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.dataset.v;
+  if(k==="why"){const a=CK.q.why,i=a.indexOf(v);i>=0?a.splice(i,1):a.push(v);}else CK.q[k]=CK.q[k]===v?null:v;
+  try{navigator.vibrate&&navigator.vibrate(6)}catch(e){}chime(2+Math.floor(Math.random()*3));renderQ();});
+ $("qWrap").style.display=CK.mode==="q"?"block":"none";$("wWrap").style.display=CK.mode==="w"?"block":"none";
+ $("qSeg").querySelectorAll("button").forEach(b=>{const on=b.dataset.m===CK.mode;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);});
+ const k=$("ck2k");if(k)k.style.display=(CK.photo||CK.video||CK.voice||qAny())?"none":"flex";}
+$("qSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{CK.mode=b.dataset.m;renderQ();$("ck2s").scrollTop=0;});
+renderQ();
 /* ---------- delight ---------- */
 let SND=false;try{SND=localStorage.getItem("bloom.snd")==="1"}catch(e){}
 let AC;function tone(f,t,d,v){const o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.05);}
@@ -640,6 +713,16 @@ showNtf=function(){const n=$("ntf");const L=allEntries().filter(e=>e.id!==lastRe
 $("ntf").onclick=()=>{const n=$("ntf"),id=n.dataset.relic;clearTimeout(ntfH);n.classList.remove("on");if(id)openEntry(id);else startCheckin();ntfT=setTimeout(showNtf,30000);};
 if(location.hash==="#reset"){try{localStorage.removeItem("bloom.entries");localStorage.removeItem("bloom.hidden")}catch(e){}}
 startCheckin();
+
+/* ---------- installable app: service worker + one-time install tip ---------- */
+if("serviceWorker" in navigator&&/^https?:/.test(location.protocol)){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}
+let deferredInstall=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;});
+(()=>{const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(standalone||innerWidth>=700)return;
+ let seen=false;try{seen=localStorage.getItem("bloom.tip")==="1"}catch(e){}if(seen)return;
+ setTimeout(()=>{if(cur!=="ck1"||midFlow())return;const mark=()=>{try{localStorage.setItem("bloom.tip","1")}catch(e){}};
+  if(deferredInstall)toast("Install Bloom as an app","Install",()=>{mark();deferredInstall.prompt();});
+  else if(/iphone|ipad|ipod/i.test(navigator.userAgent))toast("Share, then Add to Home Screen","Got it",mark);
+  else return;mark();},7000);})();
 </script>
 </body>
 </html>
