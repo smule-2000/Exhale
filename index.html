@@ -51,7 +51,9 @@ body.kbd button:focus-visible,body.kbd [role=slider]:focus-visible,body.kbd text
  background:var(--glass);border:1px solid var(--glass-b);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);
  box-shadow:0 10px 30px rgba(22,59,105,.14),inset 0 1px 0 rgba(255,255,255,.7)}
 #bar .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#51647d;min-height:52px}
-#bar .tab svg{width:26px;height:26px;fill:currentColor}
+#bar .tab svg{width:27px;height:27px;transition:transform .35s var(--ease)}
+#bar .tab[aria-current=page] svg{transform:translateY(-2px) scale(1.12)}
+#bar .tab[aria-current=page] svg path,#bar .tab[aria-current=page] svg circle{fill:rgba(22,59,105,.16)}
 #bar .tab span{font:500 11px/14px var(--sans);letter-spacing:.07em;text-transform:uppercase}
 #bar .tab[aria-current=page]{color:var(--navy)}
 #bar .tab[aria-current=page] span{font-weight:600}
@@ -182,7 +184,6 @@ body.kbd button:focus-visible,body.kbd [role=slider]:focus-visible,body.kbd text
 #ck2 .qopts button:active{transform:scale(.98)}
 #ck2 .qch.big{margin-top:20px}
 #ck2 .qch.big button{height:48px;padding:0 20px;font-size:16px}
-}
 @keyframes bob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.012)}}
 #ck1 .lbl{font:600 22px/32px var(--sans);flex:none;position:relative;z-index:2;color:var(--navy)}
 #ck1 .trk{position:relative;flex:none;height:54px;margin-top:30px;border-radius:12px;touch-action:none;cursor:pointer;
@@ -240,7 +241,7 @@ body.kbd button:focus-visible,body.kbd [role=slider]:focus-visible,body.kbd text
 #rel .fl{position:absolute;inset:0;pointer-events:none}
 #rel .sc{position:absolute;inset:0;overflow-y:auto;padding:100px 66px 200px;scrollbar-width:none}
 #rel .sc::-webkit-scrollbar{display:none}
-#rel h1{font:600 28px/34px var(--sans);text-align:center;color:var(--navy);padding:0 -20px;margin:0 -21px}
+#rel h1{font:600 27px/36px var(--sans);text-align:center;color:var(--navy);padding:0 -20px;margin:0 -21px}
 #rel .sb2{display:block;margin:9px auto 0;font:400 15px/24px var(--sans);color:var(--sub);text-align:center;width:100%;min-height:52px;padding-top:0}
 #rel .sb2 u{text-decoration:none;font-weight:600;color:var(--navy)}
 #rel .list{margin-top:18px;display:flex;flex-direction:column;gap:33px;position:relative}
@@ -323,6 +324,18 @@ body.kbd button:focus-visible,body.kbd [role=slider]:focus-visible,body.kbd text
 .sc{-webkit-mask-image:linear-gradient(transparent 0,#000 54px);mask-image:linear-gradient(transparent 0,#000 54px)}
 #ck2 .sc{-webkit-mask-image:linear-gradient(transparent 0,#000 54px,#000 calc(100% - 210px),transparent calc(100% - 140px));mask-image:linear-gradient(transparent 0,#000 54px,#000 calc(100% - 210px),transparent calc(100% - 140px))}
 @media (max-width:699px){
+#ck1,#done{padding:36px 28px 116px}
+#ck2 .sc{padding-top:16px;-webkit-mask-image:linear-gradient(transparent 0,#000 40px,#000 calc(100% - 189px),transparent calc(100% - 119px));mask-image:linear-gradient(transparent 0,#000 40px,#000 calc(100% - 189px),transparent calc(100% - 119px))}
+#rel .sc{padding-top:44px}
+#viz .sc{padding-top:32px}
+#det .sc{padding-top:16px}
+#snd{top:12px}
+#ntf{top:12px}
+#bar{bottom:16px}
+#ck2 .dock,#done .act2{bottom:115px}
+#toast{bottom:112px}
+}
+@media (display-mode: standalone) and (max-width:699px){
 #ck1,#done{padding:calc(36px + env(safe-area-inset-top,0px)) 28px calc(116px + env(safe-area-inset-bottom,0px))}
 #ck2 .sc{padding-top:calc(16px + env(safe-area-inset-top,0px));-webkit-mask-image:linear-gradient(transparent 0,#000 40px,#000 calc(100% - 189px),transparent calc(100% - 119px));mask-image:linear-gradient(transparent 0,#000 40px,#000 calc(100% - 189px),transparent calc(100% - 119px))}
 #rel .sc{padding-top:calc(44px + env(safe-area-inset-top,0px))}
@@ -333,6 +346,38 @@ body.kbd button:focus-visible,body.kbd [role=slider]:focus-visible,body.kbd text
 #bar{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 #ck2 .dock,#done .act2{bottom:calc(115px + env(safe-area-inset-bottom,0px))}
 #toast{bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+}
+.cap{font-size:13px}
+#ck1 .hd .cap{font-size:14px}#ck1 .hd .cap.s{font-size:13px}
+#ck1 .rng{font-size:13px}
+#viz .tsub,#viz .card .d,#viz .card .m,#viz .leg span,#rel .cnt{font-size:15px;line-height:22px}
+#viz .stats span,#viz .wk span,#viz .tod span,#viz .cal .h,#viz .dl{font-size:13px}
+#rel .sec{font-size:14px}
+.it small{font-size:16px}.it b{font-size:19px;line-height:27px}
+#rel .sc{padding-left:52px;padding-right:52px}
+#rel .srch{margin-left:-28px;margin-right:-28px}
+#rel .chips{margin-left:-52px;margin-right:-52px}
+#rel .gf{left:-52px;right:-52px}
+#ck1 .art img{max-height:min(390px,100%)}
+#det .fl{width:420px;height:420px;right:-130px;top:-140px}
+#done .fl{width:340px;height:340px}#done .fl img{width:340px;height:340px}
+#viz .mix img{width:84px;height:84px}
+#viz .wk img{max-width:52px}
+.it.rv{opacity:0;transform:translateY(22px) scale(.96)}
+.it.rv.in{opacity:1;transform:none;transition:opacity .6s var(--ease),transform .7s var(--ease)}
+.sec.rv{opacity:0;transform:translateY(10px)}.sec.rv.in{opacity:1;transform:none;transition:opacity .6s,transform .6s var(--ease)}
+.flw.pre{opacity:0;scale:.55}
+.flw.pre.in{opacity:1;scale:1;transition:opacity 1s,scale 1.2s cubic-bezier(.2,.9,.3,1.15)}
+.dew{animation:dewf 7s ease-in-out infinite alternate}
+.dew:nth-child(2n){animation-duration:9s;animation-delay:-3s}.dew:nth-child(3n){animation-duration:11s;animation-delay:-6s}
+@keyframes dewf{from{translate:0 0;opacity:.35}to{translate:8px -22px;opacity:1}}
+#rel .gf{will-change:transform}
+.it:active{transform:scale(.97)!important}
+#rel h1{white-space:nowrap;margin-left:-30px;margin-right:-30px;font-size:27px}
+#det .shr{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:52px;margin-top:24px;border-radius:14px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);font:600 16px/24px var(--sans);color:var(--navy);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#det .shr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#det .shr:active{transform:scale(.98)}
+#det .delb{margin-top:8px}
 </style>
 </head>
 <body>
@@ -388,7 +433,7 @@ body.kbd button:focus-visible,body.kbd [role=slider]:focus-visible,body.kbd text
 <!-- 3 · garden (Relics) -->
 <section class="scr" id="rel" aria-label="Your garden">
   <div class="fl" id="relF"></div>
-  <div class="sc" id="relS"><h1>Look at the Garden you’ve grown</h1><label class="srch glass"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2L17 17"/></svg><input id="rQ" type="search" placeholder="Search your garden" aria-label="Search entries" autocomplete="off"></label>
+  <div class="sc" id="relS"><h1>The garden you’ve grown</h1><label class="srch glass"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2L17 17"/></svg><input id="rQ" type="search" placeholder="Search your garden" aria-label="Search entries" autocomplete="off"></label>
   <div class="chips" id="rChips" role="group" aria-label="Filter entries"><button data-f="all" class="on">All</button><button data-f="hard">Hard days</button><button data-f="steady">Steady</button><button data-f="bright">Bright</button><button data-f="media">Photos &amp; voice</button></div>
   <p class="cnt" id="rCnt" aria-live="polite"></p>
   <div class="list" id="relList"></div></div>
@@ -420,9 +465,9 @@ body.kbd button:focus-visible,body.kbd [role=slider]:focus-visible,body.kbd text
 </section>
 
 <nav id="bar" aria-label="Main">
-  <button class="tab" data-k="echoes"><svg viewBox="0 0 24 24"><path d="M10.6 3.3a2.4 2.4 0 0 1 2.8 0l6.8 5a2.4 2.4 0 0 1 1 1.9V19a2 2 0 0 1-2 2H4.8a2 2 0 0 1-2-2v-8.8a2.4 2.4 0 0 1 1-1.9z"/></svg><span>Seeds</span></button>
-  <button class="tab" data-k="roots"><svg viewBox="0 0 24 24"><path d="M12 21v-8.5M12 12.5C12 8 9 5.5 4.5 5.5c0 4.5 3 7 7.5 7zM12 14c0-3.6 2.4-6 7.5-6 0 4-2.6 6.2-7.5 6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sprouts</span></button>
-  <button class="tab" data-k="relics"><svg viewBox="0 0 24 24"><path d="M10.6 3.3a2.4 2.4 0 0 1 2.8 0l6.8 5a2.4 2.4 0 0 1 1 1.9V19a2 2 0 0 1-2 2H4.8a2 2 0 0 1-2-2v-8.8a2.4 2.4 0 0 1 1-1.9z"/></svg><span>Blooms</span></button>
+  <button class="tab" data-k="echoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8c3.6 3.2 5.6 6.3 5.6 9.7a5.6 5.6 0 0 1-11.2 0c0-3.4 2-6.5 5.6-9.7z"/><path d="M12 9.5v7.8M12 13.2l2.2-2"/></svg><span>Seeds</span></button>
+  <button class="tab" data-k="roots"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12.5C12 8.6 9.4 6.4 5 6.4c0 4 2.6 6.1 7 6.1z"/><path d="M12 14.5c0-3.2 2.2-5.4 7-5.4 0 3.6-2.5 5.6-7 5.4z"/></svg><span>Sprouts</span></button>
+  <button class="tab" data-k="relics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(0 12 12)"><path d="M12 9.2C10.3 7.6 10.2 4.6 12 2.9c1.8 1.7 1.7 4.7 0 6.3z"/></g><g transform="rotate(72 12 12)"><path d="M12 9.2C10.3 7.6 10.2 4.6 12 2.9c1.8 1.7 1.7 4.7 0 6.3z"/></g><g transform="rotate(144 12 12)"><path d="M12 9.2C10.3 7.6 10.2 4.6 12 2.9c1.8 1.7 1.7 4.7 0 6.3z"/></g><g transform="rotate(216 12 12)"><path d="M12 9.2C10.3 7.6 10.2 4.6 12 2.9c1.8 1.7 1.7 4.7 0 6.3z"/></g><g transform="rotate(288 12 12)"><path d="M12 9.2C10.3 7.6 10.2 4.6 12 2.9c1.8 1.7 1.7 4.7 0 6.3z"/></g><circle cx="12" cy="12" r="2.4"/></svg><span>Blooms</span></button>
 </nav>
 
 <button id="ntf" aria-label="Open mood check-in"><i class="ic"><svg viewBox="0 0 24 24"><path d="M12 3c2 3 2 6 0 9 2-1 4-1 7 1-2 3-5 4-7 3-2 1-5 0-7-3 3-2 5-2 7-1-2-3-2-6 0-9z"/></svg></i><div><u>Bloom</u><b>How are you right now?</b><span>Take a moment just for you.</span></div><em>now</em></button>
@@ -459,13 +504,13 @@ const SEED=[
  [7,2,"Three Wake-Ups","Three wake-ups last night. I snapped at everyone and hated it.","9:12 AM"],
  [8,3,"Tea, Alone","Fifteen minutes alone with tea. Small, but mine.","8:30 PM",{voice:[12,"Just sitting here with a hot cup that stayed hot. It’s the smallest thing and it feels huge."]}],
  [9,5,"Park Day","Everyone was calm. I took a breath and meant it. She chased the ducks and laughed until she got the hiccups.","5:30 PM",{photo:"p_park",cap:"Duck chasing, pure joy."}],
- [10,4,"Coffee With a Friend","Coffee with a friend who has a toddler too. Didn’t feel alone.","6:45 PM"],
+ [10,4,"Coffee With a Friend","Coffee with a friend who has a toddler too. Didn’t feel alone.","6:45 PM",{photo:"p_vase",cap:"She brought me flowers."}],
  [11,1,"No Time for Me","No time to myself again. I miss who I was before all this.","10:03 PM"],
  [12,3,"Handoffs","We barely talked today. Just handoffs.","9:40 PM"],
- [13,4,"An Early Night","Early bedtime. Felt rested for the first time in a while.","9:15 PM"],
- [14,2,"Daycare Closed","Daycare closed with no warning. Worked from the kitchen table with a toddler on my lap.","11:10 AM"],
- [15,3,"Small Wins","Got everyone out the door on time. Nothing else mattered.","8:05 AM"],
- [16,5,"Date Night, Finally","Grandma came over and we went out for two hours. We talked about things that weren’t schedules.","10:40 PM",{photo:"p_tea",cap:"Dessert we split without arguing."}],
+ [13,4,"An Early Night","Early bedtime. Felt rested for the first time in a while.","9:15 PM",{photo:"p_night",cap:"Night light on. Finally quiet."}],
+ [14,2,"Daycare Closed","Daycare closed with no warning. Worked from the kitchen table with a toddler on my lap.","11:10 AM",{photo:"p_window",cap:"My office for the day: the kitchen window."}],
+ [15,3,"Small Wins","Got everyone out the door on time. Nothing else mattered.","8:05 AM",{photo:"p_path",cap:"Out the door on time. Nothing else mattered."}],
+ [16,5,"Date Night, Finally","Grandma came over and we went out for two hours. We talked about things that weren’t schedules.","10:40 PM",{photo:"p_sunset",cap:"Walking home after dessert."}],
  [17,2,"Monday Again","The week already feels long and it’s only 9 AM.","9:05 AM"],
  [18,6,"First Steps","She took four steps across the living room. We both screamed. The neighbors probably heard.","6:20 PM",{voice:[18,"Four steps! Four whole steps. I’m going to remember the look on her face forever."]}],
  [20,1,"Fever Night","Fever at 2 AM, thermometer and flashlight and worry. Finally slept at four.","4:12 AM",{voice:[11,"It’s four in the morning. Her fever is down. I’m exhausted and relieved at the same time."]}],
@@ -475,11 +520,11 @@ const SEED=[
  [24,3,"Slow Recovery","She’s better. I’m the one who’s tired now.","8:20 PM"],
  [25,5,"Sunshine Walk","First sunny day in a week. Stroller walk and a long coffee.","1:15 PM",{photo:"p_park",cap:"The bench we claimed for the whole hour."}],
  [27,3,"Laundry Mountain","The laundry won today. I let it.","9:30 PM"],
- [28,6,"Story Time","She asked for the same book six times and I loved every one.","7:05 PM",{voice:[15,"Same bunny, same page, six times. I know it by heart now and I don’t mind at all."]}],
+ [28,6,"Story Time","She asked for the same book six times and I loved every one.","7:05 PM",{voice:[15,"Same bunny, same page, six times. I know it by heart now and I don’t mind at all."],photo:"p_books",cap:"The bunny book. Again."}],
  [30,4,"A Good Cry","Cried at a commercial. Felt lighter after.","8:45 PM"],
  [31,2,"Monday Blues","Alarm, spilled cereal, missed the bus. Day one of the week was rough.","8:10 AM"],
- [32,5,"Friday Pizza","Pizza night. Nobody cooked, nobody complained.","7:30 PM"],
- [33,6,"Bath-Time Giggles","Bubbles everywhere. She laughed until she got hiccups.","6:45 PM",{photo:"p_morning",cap:"Bubble beard."}],
+ [32,5,"Friday Pizza","Pizza night. Nobody cooked, nobody complained.","7:30 PM",{photo:"p_dinner",cap:"Pizza night, table a mess."}],
+ [33,6,"Bath-Time Giggles","Bubbles everywhere. She laughed until she got hiccups.","6:45 PM",{photo:"p_bath",cap:"Bubble beard."}],
  [34,4,"One Month In","Looked back at how far we’ve come in a month. Quietly proud.","9:00 PM"],
  [1,2,"Rough Start","Cereal everywhere before 7 AM.","7:10 AM"],
  [4,1,"Couldn’t Get Going","Woke up already behind.","7:40 AM"],
@@ -554,7 +599,7 @@ let waveT;function playWave(){const w=document.querySelectorAll("#wv i");clearIn
 $("addPh").onclick=()=>dummy("photo");$("addVd").onclick=()=>dummy("video");
 $("addVo").onclick=()=>{CK.voice={dur:14,tr:VOICE_TR};renderAtt();setTimeout(()=>{$("vnote")&&$("vnote").scrollIntoView({behavior:"smooth",block:"center"})},60);};
 function shrink(src,cb){const im=new Image();im.onload=()=>{const k=Math.min(1,720/im.width);const c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.72));};im.src=src;}
-const DUMMY=["mood/p_morning.jpg","mood/p_tea.jpg","mood/p_park.jpg","mood/river.png"];
+const DUMMY=["morning","tea","park","window","bath","path","dinner","night","sunset","books","vase"].map(n=>`mood/p_${n}.jpg`).concat(["mood/river.png"]);
 function dummy(kind){const cur=kind==="photo"?CK.photo:CK.video;const pool=DUMMY.filter(p=>p!==cur);const p=pool[Math.floor(Math.random()*pool.length)];
  if(kind==="photo"){CK.photo=p;CK.photoCap="";}else CK.video=p;renderAtt();setTimeout(()=>$("ck2m").scrollIntoView({behavior:"smooth",block:"center"}),60);}
 $("ck2b").onclick=()=>{if(CK.step>0){CK.step--;renderQ();$("ck2s").scrollTop=0;}else go("ck1");};
@@ -582,15 +627,21 @@ function renderRel(){const f=$("relF");f.innerHTML="";
  $("relList").innerHTML=h;
  {const nm={hard:"hard days",steady:"steady days",bright:"bright days"}[RF];$("rCnt").textContent=q&&RF==="all"?`${L.length} of ${ALL.length} entries`:nm?`${L.length} of ${ALL.length} entries · ${nm}`:`${ALL.length} entries in your garden`;}
  const rows=[...$("relList").querySelectorAll(".it")],H=$("relList").scrollHeight;let g="";
- rows.forEach((r,i)=>{const e=L.find(x=>x.id===r.dataset.id);const sz=250+((i*53)%90);const x=(i%2?150:-120)+((i*37)%40);const y=r.offsetTop-80+((i*29)%40);
-  g+=`<img class="flw${e.id===lastId?" grow":""}" alt="" src="mood/m${e.idx}.png" style="left:${x-24}px;top:${y}px;width:${sz}px;height:${sz}px;transform:rotate(${(i*47)%360}deg)">`;if(e.id===lastId)g+=`<i class="rip" style="left:${x-24+sz/2}px;top:${y+sz/2}px"></i><i class="rip r2" style="left:${x-24+sz/2}px;top:${y+sz/2}px"></i>`;});
+ rows.forEach((r,i)=>{const e=L.find(x=>x.id===r.dataset.id);const sz=290+((i*53)%90);const x=(i%2?150:-120)+((i*37)%40);const y=r.offsetTop-80+((i*29)%40);
+  g+=`<img class="flw${e.id===lastId?" grow":" pre"}" alt="" src="mood/m${e.idx}.png" style="left:${x-24}px;top:${y}px;width:${sz}px;height:${sz}px;transform:rotate(${(i*47)%360}deg)">`;if(e.id===lastId)g+=`<i class="rip" style="left:${x-24+sz/2}px;top:${y+sz/2}px"></i><i class="rip r2" style="left:${x-24+sz/2}px;top:${y+sz/2}px"></i>`;});
+ {const last=rows.length?rows[rows.length-1].offsetTop:0;for(let k=1;k<=5;k++){const sz=290+((k*53)%90),x=(k%2?150:-120)+((k*37)%40);g+=`<img class="flw pre in" alt="" src="mood/m${(k*3)%8}.png" style="left:${x-24}px;top:${last+k*95-60}px;width:${sz}px;height:${sz}px;transform:rotate(${(k*61)%360}deg)">`;}}
  [[59,277],[315,251],[24,411],[363,488],[276,548],[66,613],[327,677],[193,279],[42,331]].forEach(([x,y],i)=>{g+=`<i class="dew" style="left:${x}px;top:${(y*(i+1))%Math.max(600,H)}px;width:${3+i%5}px;height:${3+i%5}px"></i>`;});
  $("relG").innerHTML=g;
+ {const fl=[...$("relG").querySelectorAll(".flw.pre:not(.in)")];const ros=[...$("relList").querySelectorAll(".it,.sec")];ros.forEach(r=>r.classList.add("rv"));
+  if(window._io)window._io.disconnect();
+  window._io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;const ri=rows.indexOf(el);setTimeout(()=>{el.classList.add("in");if(ri>=0&&fl[ri])fl[ri].classList.add("in");},(Math.max(ri,0)%4)*60);window._io.unobserve(el);}),{root:$("relS"),threshold:.15});
+  ros.forEach(r=>window._io.observe(r));}
  
  $("relList").querySelectorAll(".it").forEach(b=>b.onclick=()=>openEntry(b.dataset.id));
  if($("rClr"))$("rClr").onclick=()=>{if(!ALL.length)return startCheckin();RQ="";RF="all";$("rQ").value="";syncChips();renderRel();};
  lastId=null;}
 function syncChips(){$("rChips").querySelectorAll("button").forEach(b=>{const on=b.dataset.f===RF;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});}
+(()=>{const sc=$("relS");let tk=false;sc.addEventListener("scroll",()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;const g=$("relG");if(g)g.style.transform=`translate3d(0,${(sc.scrollTop*.14).toFixed(1)}px,0)`;});},{passive:true});})();
 $("rQ").oninput=e=>{RQ=e.target.value;renderRel();};
 $("rChips").querySelectorAll("button").forEach(b=>b.onclick=()=>{RF=b.dataset.f;syncChips();renderRel();});
 
@@ -604,8 +655,8 @@ function openEntry(id){const e=allEntries().find(x=>x.id===id);if(!e)return;
  if(e.photo)h+=`<div class="card"><div class="att" style="margin:0;padding:0;background:none"><div class="h"><span>Photo attached</span><span style="font-weight:400;color:var(--sub)">${e.sample?"":""}</span></div><img class="ph" alt="" src="${e.photo}">${e.photoCap?`<p class="cp">${e.photoCap}</p>`:""}</div></div>`;
  if(e.video)h+=`<div class="card"><div class="att" style="margin:0;padding:0;background:none"><div class="h"><span>Video attached</span></div><div class="vid" style="background:url(${e.video}) center/cover"><i></i></div></div></div>`;
  if(e.voice)h+=`<div class="card"><div class="att" id="dvn" style="margin:0;padding:0;background:none"><div class="h"><span>Voice note recorded</span><span style="font-weight:400;color:var(--sub)">0:${String(e.voice.dur).padStart(2,"0")}</span></div><div class="wave" id="wv">${bars.map(b=>`<i style="height:${b}px"></i>`).join("")}</div><div class="vr"><button id="vPlay">Play</button></div><div class="tr"><span class="cap">Sample transcript</span><p>${e.voice.tr}</p></div></div></div>`;
- h+=`<button class="btn ghost out delb" id="detDel">Delete this entry</button>`;
- $("detS").innerHTML=h;go("det");$("detDel").onclick=()=>askConfirm("Delete this entry?","It will be removed from your garden and your Roots.","Keep it","Delete",()=>{const hid=hiddenIds();hid.push(e.id);store.set("bloom.hidden",hid);go("rel");toast("Entry deleted","Undo",()=>{store.set("bloom.hidden",hiddenIds().filter(x=>x!==e.id));if(cur==="rel")renderRel();});});$("detB").onclick=()=>go("rel");if($("vPlay"))$("vPlay").onclick=playWave;}
+ h+=`<button class="shr" id="detShare"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 12.5V3M6.5 6.2L10 2.8l3.5 3.4M4.5 9.5v5.2a1.8 1.8 0 0 0 1.8 1.8h7.4a1.8 1.8 0 0 0 1.8-1.8V9.5"/></svg>Share this entry</button><button class="btn ghost out delb" id="detDel">Delete this entry</button>`;
+ $("detS").innerHTML=h;go("det");$("detShare").onclick=()=>shareEntry(e);$("detDel").onclick=()=>askConfirm("Delete this entry?","It will be removed from your garden and your Roots.","Keep it","Delete",()=>{const hid=hiddenIds();hid.push(e.id);store.set("bloom.hidden",hid);go("rel");toast("Entry deleted","Undo",()=>{store.set("bloom.hidden",hiddenIds().filter(x=>x!==e.id));if(cur==="rel")renderRel();});});$("detB").onclick=()=>go("rel");if($("vPlay"))$("vPlay").onclick=playWave;}
 
 /* ---------- 5 · Roots: patterns ---------- */
 let vRange=7,vSel=null;
@@ -617,7 +668,7 @@ function renderViz(keep){const all=vDays();const days=all.slice(-vRange);if(!day
  const xs=days.map((_,i)=>n===1?W/2:padX+i*((W-2*padX)/(n-1)));const ys=days.map(d=>bot-(d.e.idx/7)*(bot-top));
  let p=`M${xs[0]},${ys[0]}`;for(let i=1;i<n;i++){const cx=(xs[i-1]+xs[i])/2;p+=` C${cx},${ys[i-1]} ${cx},${ys[i]} ${xs[i]},${ys[i]}`;}
  $("vLine").innerHTML=`<defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#8a6bf0"/><stop offset=".5" stop-color="#5b8fc2"/><stop offset="1" stop-color="#e0559a"/></linearGradient></defs><path d="${p}" fill="none" stroke="url(#lg)" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>`;
- const sz=vRange===3?88:vRange===7?58:36,big=vRange===3?120:vRange===7?100:72;
+ const sz=vRange===3?100:vRange===7?68:42,big=vRange===3?136:vRange===7?114:80;
  $("vDots").innerHTML=days.map((d,i)=>`<div class="dot" data-i="${i}" style="left:${xs[i]}px;top:${ys[i]}px;width:${i===vSel?big:sz}px;height:${i===vSel?big:sz}px"><img alt="" src="mood/m${d.e.idx}.png"></div><span class="dl${i===vSel?" sel":""}" style="left:${xs[i]}px;bottom:-28px;top:auto">${vRange>=14&&i%2!==(n-1)%2?"":d.d.toLocaleDateString([],{weekday:"short"}).slice(0,vRange>=14?1:3)}</span>`).join("");
  const mean=a=>a.reduce((x,y)=>x+y.e.idx,0)/a.length,h=Math.floor(n/2);const diff=n>1?mean(days.slice(h))-mean(days.slice(0,h)):0;
  $("vH").textContent=diff>.5?"Gentler days are adding up":diff<-.5?"A heavier stretch, and you’re still showing up":"Steady, with ups and downs";
@@ -721,6 +772,14 @@ function renderQ(){const st=CK.step||0;
 $("ck2n").onclick=nextStep;$("ck2k").onclick=nextStep;
 $("ck2t").addEventListener("input",syncDock);
 renderQ();
+
+/* ---------- share an entry ---------- */
+async function shareEntry(e){const url=location.href.split("#")[0],body=e.note||qSum(e.q)||"";
+ const txt=`${e.title}\n${MOODS[e.idx]} · ${fmtD(e.t)}${body?"\n\n"+body:""}\n\nFrom my Bloom garden`;const data={title:e.title,text:txt,url};
+ try{if(e.photo){try{const r=await fetch(e.photo),b=await r.blob(),f=new File([b],"bloom.jpg",{type:b.type||"image/jpeg"});if(navigator.canShare&&navigator.canShare({files:[f]})){data.files=[f];}}catch(_){}}
+  if(navigator.share){await navigator.share(data);}
+  else{await navigator.clipboard.writeText(txt+"\n"+url);toast("Copied to clipboard");}}
+ catch(err){if(err&&err.name==="AbortError")return;try{await navigator.clipboard.writeText(txt);toast("Copied to clipboard");}catch(_){toast("Sharing isn’t available here");}}}
 /* ---------- delight ---------- */
 let SND=false;try{SND=localStorage.getItem("bloom.snd")==="1"}catch(e){}
 let AC;function tone(f,t,d,v){const o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.05);}
