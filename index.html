@@ -558,7 +558,7 @@ function toast(m,al,fn){const t=$("toast");t.textContent=m;if(al){const b=docume
 
 /* tabs, with exit confirmation in the middle of a check-in */
 const CK={step:0,i:null,note:"",photo:null,photoCap:"",video:null,voice:null,q:{why:[],energy:null,support:null},mode:"q"};
-function midFlow(){return (cur==="ck1"&&CK.i!=null)||cur==="ck2";}
+function midFlow(){return cur==="ck2";}
 function askExit(cb,custom){askExit.cb=cb;askExit.mode=custom||null;if(!custom){$("exT").textContent="Exit check-in?";$("exitD").querySelector("p").textContent="Your answers so far won’t be saved.";$("exStay").textContent="Keep going";$("exGo").textContent="Exit check-in";}const d=$("exitD");d.classList.add("on");d.setAttribute("aria-hidden","false");setTimeout(()=>$("exStay").focus({preventScroll:true}),50);}
 function closeExit(){const d=$("exitD");d.classList.remove("on");d.setAttribute("aria-hidden","true");}
 $("exStay").onclick=closeExit;$("exGo").onclick=()=>{closeExit();const f=askExit.cb,m=askExit.mode;askExit.cb=null;askExit.mode=null;if(!m)resetCK();f&&f();};
