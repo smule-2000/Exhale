@@ -61,6 +61,25 @@ body.kbd button:focus-visible,body.kbd [role=slider]:focus-visible,body.kbd text
 #bk{position:absolute;inset:0;z-index:40;pointer-events:none;overflow:hidden}
 #bk i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55) 0,rgba(255,255,255,.28) 55%,rgba(255,255,255,0) 72%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);filter:blur(1.5px);opacity:.34;animation:bkd 26s ease-in-out infinite alternate}
 @keyframes bkd{0%{transform:translate(0,0) scale(1);opacity:.2}50%{opacity:.4}100%{transform:translate(var(--dx),var(--dy)) scale(1.12);opacity:.22}}
+#snd{position:absolute;right:12px;top:54px;width:52px;height:52px;border-radius:26px;display:grid;place-items:center;color:var(--navy);background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.75);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);z-index:6}
+#snd svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#snd .w{opacity:0}#snd[aria-pressed=true] .w{opacity:1}#snd:not([aria-pressed=true]) .x{opacity:1}#snd[aria-pressed=true] .x{opacity:0}
+@keyframes swap{from{scale:.84;opacity:.35}60%{scale:1.05}to{scale:1;opacity:1}}
+#ck1 .art img.swap{animation:bob 7s ease-in-out infinite,swap .55s var(--ease)}
+@keyframes grow{from{scale:0;opacity:0}55%{scale:1.14;opacity:1}to{scale:1}}
+#rel .flw.grow{animation:grow 1.6s cubic-bezier(.2,.9,.3,1.1) both;transform-origin:50% 50%}
+@keyframes rip{from{scale:1;opacity:.85}to{scale:9;opacity:0}}
+#rel .rip{position:absolute;width:40px;height:40px;margin:-20px;border-radius:50%;border:2px solid rgba(255,255,255,.95);pointer-events:none;animation:rip 1.7s ease-out .25s both}
+#rel .rip.r2{animation-delay:.6s}
+@keyframes dotin{from{scale:0;opacity:0}to{scale:1;opacity:1}}
+#intro{position:absolute;inset:0;z-index:200;display:grid;place-items:center;background:linear-gradient(180deg,#e4eefb,#dcd3f3);transition:opacity .9s var(--ease);cursor:pointer;text-align:center;border:0;width:100%}
+#intro.out{opacity:0;pointer-events:none}
+#intro .orb{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#cdbdf7 38%,#8f7bea 80%);box-shadow:0 0 90px rgba(143,123,234,.55);animation:breathe 4s ease-in-out infinite}
+#intro.out .orb{animation:none;scale:5;transition:scale .9s var(--ease)}
+#intro h1{position:absolute;left:0;right:0;top:140px;font:600 32px/40px var(--sans);color:var(--navy);letter-spacing:.02em}
+#intro p{position:absolute;left:0;right:0;bottom:190px;font:400 17px/24px var(--sans);color:var(--sub);animation:fadeb 4s ease-in-out infinite}
+@keyframes breathe{0%,100%{scale:.7}50%{scale:1.15}}
+@keyframes fadeb{0%,100%{opacity:.5}50%{opacity:1}}
 @keyframes bob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.012)}}
 #ck1 .lbl{font:600 22px/32px var(--sans);flex:none;position:relative;z-index:2;color:var(--navy)}
 #ck1 .trk{position:relative;flex:none;height:54px;margin-top:30px;border-radius:12px;touch-action:none;cursor:pointer;
@@ -212,7 +231,7 @@ body.kbd button:focus-visible,body.kbd [role=slider]:focus-visible,body.kbd text
 <!-- 1 · mood -->
 <section class="scr" id="ck1" aria-label="Check in: how are you right now">
   <div class="hd"><span class="cap">Breathe in</span><h1>How are you right now?</h1><span class="cap s">Take a moment just for you</span></div>
-  <div class="art" id="ck1a"><img id="ck1i" alt="" src="mood/mstart.png"></div>
+  <button id="snd" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><div class="art" id="ck1a"><img id="ck1i" alt="" src="mood/mstart.png"></div>
   <div class="lbl" id="ck1l">Name how you feel</div>
   <div class="trk" id="ck1t" role="slider" tabindex="0" aria-label="Mood" aria-valuemin="0" aria-valuemax="7" aria-valuetext="Not chosen yet"><div class="thumb" id="ck1th"></div></div>
   <div class="rng cap"><span>Very unpleasant</span><span>Very pleasant</span></div>
@@ -271,6 +290,7 @@ body.kbd button:focus-visible,body.kbd [role=slider]:focus-visible,body.kbd text
 <button id="ntf" aria-label="Open mood check-in"><i class="ic"><svg viewBox="0 0 24 24"><path d="M12 3c2 3 2 6 0 9 2-1 4-1 7 1-2 3-5 4-7 3-2 1-5 0-7-3 3-2 5-2 7-1-2-3-2-6 0-9z"/></svg></i><div><u>Bloom</u><b>How are you right now?</b><span>Take a moment just for you.</span></div><em>now</em></button>
 
 <div id="exitD" role="alertdialog" aria-labelledby="exT" aria-hidden="true"><div class="box"><h3 id="exT">Exit check-in?</h3><p>Your answers so far won’t be saved.</p><button class="btn pri" id="exStay">Keep going</button><button class="btn ghost out" id="exGo">Exit check-in</button></div></div>
+<button id="intro" aria-label="Start Bloom"><h1>Bloom</h1><div class="orb"></div><p>Take a breath. Tap to begin.</p></button>
 <div id="toast" role="status"></div>
 </div>
 
@@ -375,7 +395,7 @@ function titleFor(note,i){const t=(note||"").trim().split(/[.!?\n]/)[0].trim();i
 let lastId=null;
 function logEcho(){const note=$("ck2t").value.trim();const e={id:"u"+Date.now(),t:Date.now(),idx:CK.i,title:titleFor(note,CK.i),note,photo:CK.photo,photoCap:CK.photoCap,video:CK.video,voice:CK.voice};
  const list=mine();list.push(e);if(!store.set("bloom.entries",list)){e.photo=null;e.video=null;list[list.length-1]=e;store.set("bloom.entries",list);}
- lastId=e.id;resetCK();go("rel");toast("Echo logged. Your garden grew.");}
+ lastId=e.id;resetCK();go("rel");chime("log");try{navigator.vibrate&&navigator.vibrate([20,40,20,40,90])}catch(_){}toast("Echo logged. Your garden grew.");}
 $("ck2n").onclick=logEcho;$("ck2k").onclick=logEcho;
 
 /* ---------- 3 · garden ---------- */
@@ -387,9 +407,9 @@ function renderRel(){const f=$("relF");f.innerHTML="";
  /* every echo grows a flower behind the list, so the garden fills as you log */
  const pitch=95,H=L.length*pitch;let g="";
  L.forEach((e,i)=>{const sz=250+((i*53)%90);const x=(i%2?150:-120)+((i*37)%40);const y=i*pitch-60+((i*29)%40);
-  g+=`<img class="flw" alt="" src="mood/m${e.idx}.png" style="left:${x-24}px;top:${y}px;width:${sz}px;height:${sz}px;transform:rotate(${(i*47)%360}deg)">`;});
+  g+=`<img class="flw${e.id===lastId?" grow":""}" alt="" src="mood/m${e.idx}.png" style="left:${x-24}px;top:${y}px;width:${sz}px;height:${sz}px;transform:rotate(${(i*47)%360}deg)">`;if(e.id===lastId)g+=`<i class="rip" style="left:${x-24+sz/2}px;top:${y+sz/2}px"></i><i class="rip r2" style="left:${x-24+sz/2}px;top:${y+sz/2}px"></i>`;});
  [[59,277],[315,251],[24,411],[363,488],[276,548],[66,613],[327,677],[193,279],[42,331]].forEach(([x,y],i)=>{g+=`<i class="dew" style="left:${x}px;top:${(y*(i+1))%Math.max(600,H)}px;width:${3+i%5}px;height:${3+i%5}px"></i>`;});
- $("relG").innerHTML=g;
+ $("relG").innerHTML=g;{const wk=L.filter(e=>Date.now()-e.t<7*864e5).length;$("relL").innerHTML=`Your garden grew ${wk} bloom${wk===1?"":"s"} this week. <u>Log an echo</u>`;}
  $("relList").querySelectorAll(".it").forEach(b=>b.onclick=()=>openEntry(b.dataset.id));lastId=null;}
 $("relL").onclick=startCheckin;
 
@@ -441,6 +461,21 @@ function showNtf(){if(midFlow()||cur==="det"||$("exitD").classList.contains("on"
 $("ntf").onclick=()=>{clearTimeout(ntfH);$("ntf").classList.remove("on");startCheckin();ntfT=setTimeout(showNtf,30000);};
 ntfT=setTimeout(showNtf,30000);
 
+
+/* ---------- delight ---------- */
+let SND=false;try{SND=localStorage.getItem("bloom.snd")==="1"}catch(e){}
+let AC;function tone(f,t,d,v){const o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.05);}
+function chime(k){if(!SND)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();const n=AC.currentTime,P=[261.6,293.7,329.6,392,440,523.3,587.3,659.3];
+ if(k==="log")[0,2,4,7].forEach((j,i)=>tone(P[j],n+i*.11,1,.07));else tone(P[k],n,.55,.05);}catch(e){}}
+function paintSnd(){const b=$("snd");b.setAttribute("aria-pressed",SND);b.setAttribute("aria-label",SND?"Sound on":"Sound off");}
+$("snd").onclick=()=>{SND=!SND;try{localStorage.setItem("bloom.snd",SND?"1":"0")}catch(e){}paintSnd();chime(4);};paintSnd();
+const _sm=setMood;setMood=function(i){const ch=i!==CK.i;_sm(i);if(ch){const im=$("ck1i");im.classList.remove("swap");void im.offsetWidth;im.classList.add("swap");chime(i);}};
+const _rv=renderViz;renderViz=function(keep){_rv(keep);if(keep)return;
+ $("vLine").querySelectorAll("path").forEach(p=>{try{const L=p.getTotalLength();p.style.transition="none";p.style.strokeDasharray=L;p.style.strokeDashoffset=L;void p.getBoundingClientRect();p.style.transition="stroke-dashoffset 1.2s cubic-bezier(.3,.7,.2,1)";p.style.strokeDashoffset=0;}catch(e){}});
+ $("vDots").querySelectorAll(".dot").forEach((d,i)=>{d.style.animation=`dotin .6s ${.2+i*.1}s var(--ease) both`;});};
+const NT=[["How are you right now?","Take a moment just for you."],["Your garden misses you","One breath, one bloom."],["A quiet minute?","Log an echo while it’s still fresh."],["Something small bloomed today?","Tell your garden about it."]];let nti=1;
+const _sn=showNtf;showNtf=function(){const v=NT[nti++%NT.length];const n=$("ntf");n.querySelector("b").textContent=v[0];n.querySelector("span").textContent=v[1];_sn();};
+(()=>{const it=$("intro");if(/reset|nointro/.test(location.hash)){it.remove();return;}let done=false;const end=()=>{if(done)return;done=true;it.classList.add("out");try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}setTimeout(()=>it.remove(),1000);};it.onclick=end;setTimeout(end,3600);})();
 if(location.hash==="#reset"){try{localStorage.removeItem("bloom.entries")}catch(e){}}
 resetCK();go("ck1");
 </script>
