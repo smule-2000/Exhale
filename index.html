@@ -474,7 +474,14 @@ const _rv=renderViz;renderViz=function(keep){_rv(keep);if(keep)return;
  $("vLine").querySelectorAll("path").forEach(p=>{try{const L=p.getTotalLength();p.style.transition="none";p.style.strokeDasharray=L;p.style.strokeDashoffset=L;void p.getBoundingClientRect();p.style.transition="stroke-dashoffset 1.2s cubic-bezier(.3,.7,.2,1)";p.style.strokeDashoffset=0;}catch(e){}});
  $("vDots").querySelectorAll(".dot").forEach((d,i)=>{d.style.animation=`dotin .6s ${.2+i*.1}s var(--ease) both`;});};
 const NT=[["How are you right now?","Take a moment just for you."],["Your garden misses you","One breath, one bloom."],["A quiet minute?","Log an echo while it’s still fresh."],["Something small bloomed today?","Tell your garden about it."]];let nti=1;
-const _sn=showNtf;showNtf=function(){const v=NT[nti++%NT.length];const n=$("ntf");n.querySelector("b").textContent=v[0];n.querySelector("span").textContent=v[1];_sn();};
+const _sn=showNtf;let relicTurn=false,lastRel=null;
+function ago(t){const d=Math.max(0,Math.round((Date.now()-t)/864e5));return d===0?"earlier today":d===1?"yesterday":d+" days ago";}
+showNtf=function(){const n=$("ntf");const L=allEntries().filter(e=>e.id!==lastRel&&Date.now()-e.t>36e5);
+ relicTurn=!relicTurn;
+ if(relicTurn&&L.length){const e=L[Math.floor(Math.random()*L.length)];lastRel=e.id;n.dataset.relic=e.id;n.querySelector("u").textContent="Bloom · From your garden";n.querySelector("b").textContent=e.title;n.querySelector("span").textContent=`You felt ${MOODS[e.idx].toLowerCase()} ${ago(e.t)}. Tap to revisit.`;n.setAttribute("aria-label","Open memory: "+e.title);}
+ else{const v=NT[nti++%NT.length];delete n.dataset.relic;n.querySelector("u").textContent="Bloom";n.querySelector("b").textContent=v[0];n.querySelector("span").textContent=v[1];n.setAttribute("aria-label","Open mood check-in");}
+ _sn();};
+$("ntf").onclick=()=>{const n=$("ntf"),id=n.dataset.relic;clearTimeout(ntfH);n.classList.remove("on");if(id)openEntry(id);else startCheckin();ntfT=setTimeout(showNtf,30000);};
 (()=>{const it=$("intro");if(/reset|nointro/.test(location.hash)){it.remove();return;}let done=false;const end=()=>{if(done)return;done=true;it.classList.add("out");try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}setTimeout(()=>it.remove(),1000);};it.onclick=end;setTimeout(end,3600);})();
 if(location.hash==="#reset"){try{localStorage.removeItem("bloom.entries")}catch(e){}}
 resetCK();go("ck1");
