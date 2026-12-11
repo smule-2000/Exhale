@@ -80,6 +80,29 @@ body.kbd button:focus-visible,body.kbd [role=slider]:focus-visible,body.kbd text
 #intro p{position:absolute;left:0;right:0;bottom:190px;font:400 17px/24px var(--sans);color:var(--sub);animation:fadeb 4s ease-in-out infinite}
 @keyframes breathe{0%,100%{scale:.7}50%{scale:1.15}}
 @keyframes fadeb{0%,100%{opacity:.5}50%{opacity:1}}
+#viz .ttl{font:600 18px/24px var(--sans);color:var(--navy)}
+#viz .tsub{font:400 14px/20px var(--sans);color:var(--sub);margin-top:2px}
+#viz .stats{display:flex;gap:8px;margin-top:16px}
+#viz .stats div{flex:1;text-align:center;padding:12px 4px;border-radius:16px;background:rgba(255,255,255,.5)}
+#viz .stats b{display:block;font:600 28px/36px var(--sans);color:var(--navy)}
+#viz .stats span{font:500 12px/16px var(--sans);color:var(--sub);text-transform:uppercase;letter-spacing:.04em}
+#viz .wk{display:flex;align-items:flex-end;gap:6px;height:150px;margin-top:16px}
+#viz .wk div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+#viz .wk i{display:block;width:100%;border-radius:12px;transform-origin:bottom;animation:barup .8s var(--ease) both;opacity:.85}
+#viz .wk img{width:100%;max-width:44px;aspect-ratio:1;margin-bottom:-6px;position:relative;z-index:1;-webkit-mask-image:radial-gradient(closest-side,#000 58%,transparent 100%);mask-image:radial-gradient(closest-side,#000 58%,transparent 100%)}
+#viz .wk span,#viz .tod span{font:500 12px/16px var(--sans);color:var(--sub);margin-top:8px}
+@keyframes barup{from{scale:1 0}to{scale:1 1}}
+#viz .tod{display:flex;gap:8px;margin-top:16px}
+#viz .tod div{flex:1;text-align:center;display:flex;flex-direction:column;align-items:center}
+#viz .tod img{object-fit:contain;transition:scale .3s;-webkit-mask-image:radial-gradient(closest-side,#000 58%,transparent 100%);mask-image:radial-gradient(closest-side,#000 58%,transparent 100%);animation:dotin .7s var(--ease) both}
+#viz .tod small{font:600 13px/18px var(--sans);color:var(--navy)}
+#viz .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px 0;margin-top:14px;justify-items:center}
+#viz .cal .h{font:500 12px/16px var(--sans);color:var(--sub)}
+#viz .cal button{width:44px;height:44px;border-radius:22px;border:0;position:relative;animation:dotin .5s var(--ease) both;display:grid;place-items:center}
+#viz .cal button.e{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85),var(--c) 70%);box-shadow:0 2px 10px rgba(22,59,105,.12)}
+#viz .cal button.n{background:rgba(255,255,255,.35);border:1px dashed rgba(22,59,105,.18)}
+#viz .cal button.today{outline:2px solid var(--navy);outline-offset:2px}
+#viz .ins{font:400 15px/22px var(--sans);color:var(--ink);margin-top:14px}
 @keyframes bob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.012)}}
 #ck1 .lbl{font:600 22px/32px var(--sans);flex:none;position:relative;z-index:2;color:var(--navy)}
 #ck1 .trk{position:relative;flex:none;height:54px;margin-top:30px;border-radius:12px;touch-action:none;cursor:pointer;
@@ -277,6 +300,10 @@ body.kbd button:focus-visible,body.kbd [role=slider]:focus-visible,body.kbd text
     <div class="tabs" id="vTabs" role="tablist"><button data-n="3" role="tab">3 days</button><button data-n="7" role="tab" class="on">7 days</button><button data-n="14" role="tab">14 days</button></div>
     <button class="card glass" id="vCard"></button>
     <div class="card glass" id="vMix"></div>
+    <div class="card glass" id="vStats"></div>
+    <div class="card glass" id="vCal"></div>
+    <div class="card glass" id="vWk"></div>
+    <div class="card glass" id="vTod"></div>
     <p class="note" id="vNote">Sample entries are shown until you log your own.</p>
   </div>
 </section>
@@ -323,7 +350,31 @@ const SEED=[
  [10,4,"Coffee With a Friend","Coffee with a friend who has a toddler too. Didn’t feel alone.","6:45 PM"],
  [11,1,"No Time for Me","No time to myself again. I miss who I was before all this.","10:03 PM"],
  [12,3,"Handoffs","We barely talked today. Just handoffs.","9:40 PM"],
- [13,4,"An Early Night","Early bedtime. Felt rested for the first time in a while.","9:15 PM"]];
+ [13,4,"An Early Night","Early bedtime. Felt rested for the first time in a while.","9:15 PM"],
+ [14,2,"Daycare Closed","Daycare closed with no warning. Worked from the kitchen table with a toddler on my lap.","11:10 AM"],
+ [15,3,"Small Wins","Got everyone out the door on time. Nothing else mattered.","8:05 AM"],
+ [16,5,"Date Night, Finally","Grandma came over and we went out for two hours. We talked about things that weren’t schedules.","10:40 PM",{photo:"p_tea",cap:"Dessert we split without arguing."}],
+ [17,2,"Monday Again","The week already feels long and it’s only 9 AM.","9:05 AM"],
+ [18,6,"First Steps","She took four steps across the living room. We both screamed. The neighbors probably heard.","6:20 PM",{voice:[18,"Four steps! Four whole steps. I’m going to remember the look on her face forever."]}],
+ [20,1,"Fever Night","Fever at 2 AM, thermometer and flashlight and worry. Finally slept at four.","4:12 AM",{voice:[11,"It’s four in the morning. Her fever is down. I’m exhausted and relieved at the same time."]}],
+ [21,0,"Everything at Once","Sick kid, work deadline, and the dishwasher flooded. I cried in the laundry room.","9:45 PM"],
+ [22,1,"Running on Fumes","Third day of broken sleep. I forgot why I walked into the room, twice.","3:30 PM"],
+ [23,2,"A Call From Mom","Mom called and I finally said I was struggling. She just listened.","7:50 PM"],
+ [24,3,"Slow Recovery","She’s better. I’m the one who’s tired now.","8:20 PM"],
+ [25,5,"Sunshine Walk","First sunny day in a week. Stroller walk and a long coffee.","1:15 PM",{photo:"p_park",cap:"The bench we claimed for the whole hour."}],
+ [27,3,"Laundry Mountain","The laundry won today. I let it.","9:30 PM"],
+ [28,6,"Story Time","She asked for the same book six times and I loved every one.","7:05 PM",{voice:[15,"Same bunny, same page, six times. I know it by heart now and I don’t mind at all."]}],
+ [30,4,"A Good Cry","Cried at a commercial. Felt lighter after.","8:45 PM"],
+ [31,2,"Monday Blues","Alarm, spilled cereal, missed the bus. Day one of the week was rough.","8:10 AM"],
+ [32,5,"Friday Pizza","Pizza night. Nobody cooked, nobody complained.","7:30 PM"],
+ [33,6,"Bath-Time Giggles","Bubbles everywhere. She laughed until she got hiccups.","6:45 PM",{photo:"p_morning",cap:"Bubble beard."}],
+ [34,4,"One Month In","Looked back at how far we’ve come in a month. Quietly proud.","9:00 PM"],
+ [1,2,"Rough Start","Cereal everywhere before 7 AM.","7:10 AM"],
+ [4,1,"Couldn’t Get Going","Woke up already behind.","7:40 AM"],
+ [9,2,"Morning Fog","Slow, foggy start.","8:00 AM"],
+ [16,2,"Morning Dread","Dreading the day’s schedule.","7:30 AM"],
+ [25,3,"Early Alarm","Up before the sun.","6:15 AM"],
+ [32,2,"Sleepy Start","Up at five.","5:30 AM"]];
 const VOICE_TR="I just wanted to say out loud that today was a lot. But we made it through bedtime, and that counts.";
 function parseTime(t,d){const m=/(\d+):(\d+)\s*(AM|PM)/i.exec(t);let h=+m[1]%12;if(/pm/i.test(m[3]))h+=12;const x=new Date(d);x.setHours(h,+m[2],0,0);return x;}
 function seedEntries(){const now=new Date();return SEED.map(([ago,idx,title,note,time,river],i)=>{const d=new Date(now);d.setDate(now.getDate()-ago);
@@ -462,6 +513,34 @@ $("ntf").onclick=()=>{clearTimeout(ntfH);$("ntf").classList.remove("on");startCh
 ntfT=setTimeout(showNtf,30000);
 
 
+
+/* ---------- extra roots visuals ---------- */
+const DN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],DS=["S","M","T","W","T","F","S"];
+const dkey=t=>{const d=new Date(t);return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate()};
+function countUp(el,to,ms){const t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/ms);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);}
+function renderExtra(){const L=allEntries();const byDay=new Map();L.forEach(e=>{const k=dkey(e.t);if(!byDay.has(k))byDay.set(k,e);});
+ /* stats */
+ const today=new Date();today.setHours(12,0,0,0);let st=0;const dd=new Date(today);if(!byDay.has(dkey(dd)))dd.setDate(dd.getDate()-1);while(byDay.has(dkey(dd))){st++;dd.setDate(dd.getDate()-1);}
+ const kept=L.filter(e=>e.photo||e.voice||e.video).length;
+ $("vStats").innerHTML=`<div class="ttl">Your garden so far</div><div class="stats"><div><b data-n="${st}">0</b><span>Day streak</span></div><div><b data-n="${L.length}">0</b><span>Blooms</span></div><div><b data-n="${kept}">0</b><span>Memories kept</span></div></div>`;
+ $("vStats").querySelectorAll("b").forEach(b=>countUp(b,+b.dataset.n,1100));
+ /* bloom map: 5 weeks */
+ const start=new Date(today);start.setDate(start.getDate()-28);start.setDate(start.getDate()-((start.getDay()+6)%7));
+ let c=`<div class="ttl">Bloom map</div><div class="tsub">Tap a day to hear how it felt</div><div class="cal">`+"MTWTFSS".split("").map(x=>`<span class="h">${x}</span>`).join("");let i=0;
+ for(let d=new Date(start);d<=today;d.setDate(d.getDate()+1),i++){const e=byDay.get(dkey(d));const isT=dkey(d)===dkey(today);
+  c+=e?`<button class="e${isT?" today":""}" data-id="${e.id}" data-i="${e.idx}" style="--c:${MIXC[e.idx]};animation-delay:${i*22}ms" aria-label="${d.toLocaleDateString([],{weekday:"long",month:"short",day:"numeric"})}: ${MOODS[e.idx]}"></button>`:`<button class="n${isT?" today":""}" disabled style="animation-delay:${i*22}ms" aria-label="${d.toLocaleDateString([],{month:"short",day:"numeric"})}: no entry"></button>`;}
+ $("vCal").innerHTML=c+"</div>";
+ $("vCal").querySelectorAll("button.e").forEach(b=>b.onclick=()=>{chime(+b.dataset.i);openEntry(b.dataset.id);});
+ /* weekday rhythm */
+ const sum=Array(7).fill(0),cn=Array(7).fill(0);L.forEach(e=>{const w=new Date(e.t).getDay();sum[w]+=e.idx;cn[w]++;});
+ const av=sum.map((x,w)=>cn[w]?x/cn[w]:null);const order=[1,2,3,4,5,6,0];const vals=order.map(w=>av[w]).filter(v=>v!=null);
+ const bi=order.filter(w=>av[w]!=null).reduce((a,b)=>av[b]>av[a]?b:a),lo=order.filter(w=>av[w]!=null).reduce((a,b)=>av[b]<av[a]?b:a);
+ $("vWk").innerHTML=`<div class="ttl">Your weekly rhythm</div><div class="tsub">Average mood by day of the week</div><div class="wk">`+order.map((w,k)=>{const v=av[w];if(v==null)return `<div><span>${DS[w]}</span></div>`;const r=Math.round(v);return `<div><img alt="" src="mood/m${r}.png"><i style="height:${24+(v/7)*86}px;background:linear-gradient(180deg,${MIXC[r]},${MG[r][1]});animation-delay:${k*70}ms"></i><span>${DS[w]}</span></div>`}).join("")+`</div><p class="ins">${DN[bi]}s bloom brightest${av[bi]-av[lo]>.8?`, and ${DN[lo]}s are your tender spot. Plan something kind for ${DN[lo]}.`:"."}</p>`;
+ /* time of day */
+ const B=[["Morning",5,12],["Afternoon",12,17],["Evening",17,22],["Night",22,29]];const bs=B.map(()=>[0,0]);
+ L.forEach(e=>{let h=new Date(e.t).getHours();if(h<5)h+=24;B.forEach((b,k)=>{if(h>=b[1]&&h<b[2]){bs[k][0]+=e.idx;bs[k][1]++;}});});
+ const ba=bs.map(x=>x[1]?x[0]/x[1]:null);let best=-1;ba.forEach((v,k)=>{if(v!=null&&(best<0||v>ba[best]))best=k;});
+ $("vTod").innerHTML=`<div class="ttl">When you bloom</div><div class="tsub">Average mood by time of day</div><div class="tod">`+B.map((b,k)=>{const v=ba[k];if(v==null)return `<div><small>${b[0]}</small></div>`;const r=Math.round(v),sz=46+(v/7)*52;return `<div><img alt="" src="mood/m${r}.png" style="width:${sz}px;height:${sz}px;animation-delay:${k*120}ms"><small>${b[0]}</small><span>${bs[k][1]} echoes</span></div>`}).join("")+`</div><p class="ins">${best>=0?`${B[best][0]}s are your brightest time of day.`:""}</p>`;}
 /* ---------- delight ---------- */
 let SND=false;try{SND=localStorage.getItem("bloom.snd")==="1"}catch(e){}
 let AC;function tone(f,t,d,v){const o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.05);}
@@ -470,7 +549,7 @@ function chime(k){if(!SND)return;try{AC=AC||new(window.AudioContext||window.webk
 function paintSnd(){const b=$("snd");b.setAttribute("aria-pressed",SND);b.setAttribute("aria-label",SND?"Sound on":"Sound off");}
 $("snd").onclick=()=>{SND=!SND;try{localStorage.setItem("bloom.snd",SND?"1":"0")}catch(e){}paintSnd();chime(4);};paintSnd();
 const _sm=setMood;setMood=function(i){const ch=i!==CK.i;_sm(i);if(ch){const im=$("ck1i");im.classList.remove("swap");void im.offsetWidth;im.classList.add("swap");chime(i);}};
-const _rv=renderViz;renderViz=function(keep){_rv(keep);if(keep)return;
+const _rv=renderViz;renderViz=function(keep){_rv(keep);if(keep){try{chime(vDays().slice(-vRange)[vSel].e.idx)}catch(e){}return;}renderExtra();
  $("vLine").querySelectorAll("path").forEach(p=>{try{const L=p.getTotalLength();p.style.transition="none";p.style.strokeDasharray=L;p.style.strokeDashoffset=L;void p.getBoundingClientRect();p.style.transition="stroke-dashoffset 1.2s cubic-bezier(.3,.7,.2,1)";p.style.strokeDashoffset=0;}catch(e){}});
  $("vDots").querySelectorAll(".dot").forEach((d,i)=>{d.style.animation=`dotin .6s ${.2+i*.1}s var(--ease) both`;});};
 const NT=[["How are you right now?","Take a moment just for you."],["Your garden misses you","One breath, one bloom."],["A quiet minute?","Log an echo while it’s still fresh."],["Something small bloomed today?","Tell your garden about it."]];let nti=1;
