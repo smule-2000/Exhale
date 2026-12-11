@@ -28,7 +28,7 @@ button{transition:transform .12s var(--ease),opacity .12s}
 .tab:active{transform:scale(.94)}
 .chips button:active,#snd:active,#rel .empty button:active{transform:scale(.95)}
 #stage.frame{border-radius:44px;box-shadow:0 0 0 10px #0d1420,0 40px 100px rgba(0,0,0,.55)}
-@media (max-width:699px){.sb{display:none}}
+@media (max-width:699px){.sb{display:none}html,body{background:#dfe9f7}}
 @media (min-width:700px){html,body{background:radial-gradient(circle at 30% 20%,#2c3b57,#141c2b 70%)}}
 body{font-family:var(--sans);color:var(--navy);-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
@@ -171,6 +171,17 @@ body.kbd button:focus-visible,body.kbd [role=slider]:focus-visible,body.kbd text
 #viz .why i{display:block;height:16px;border-radius:8px;transform-origin:left;animation:barx .8s var(--ease) both}
 #viz .why b{font:600 14px/20px var(--sans);color:var(--sub);text-align:right}
 @keyframes barx{from{scale:0 1}to{scale:1 1}}
+#ck2 .prog{display:flex;gap:6px;margin-top:20px}
+#ck2 .prog i{flex:1;height:6px;border-radius:3px;background:rgba(22,59,105,.14);transition:background .3s}
+#ck2 .prog i.on{background:var(--navy)}
+#ck2 .qstep{animation:fadeup .4s var(--ease) both}
+#ck2 .qq{font:600 24px/32px var(--sans);color:var(--navy);margin-top:24px}
+#ck2 .qopts{display:grid;gap:8px;margin-top:20px}
+#ck2 .qopts button{height:56px;border-radius:16px;padding:0 20px;font:500 17px/24px var(--sans);color:var(--navy);background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.85);display:flex;align-items:center;justify-content:space-between;transition:background .15s,color .15s,transform .12s}
+#ck2 .qopts button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+#ck2 .qopts button:active{transform:scale(.98)}
+#ck2 .qch.big{margin-top:20px}
+#ck2 .qch.big button{height:48px;padding:0 20px;font-size:16px}
 @keyframes bob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.012)}}
 #ck1 .lbl{font:600 22px/32px var(--sans);flex:none;position:relative;z-index:2;color:var(--navy)}
 #ck1 .trk{position:relative;flex:none;height:54px;margin-top:30px;border-radius:12px;touch-action:none;cursor:pointer;
@@ -335,8 +346,8 @@ body.kbd button:focus-visible,body.kbd [role=slider]:focus-visible,body.kbd text
 <section class="scr" id="ck2" aria-label="Add context">
   <div class="sc" id="ck2s">
     <div class="ttl"><button class="back" id="ck2b" aria-label="Back"><svg viewBox="0 0 22 22"><path d="M13.5 5L7.5 11l6 6"/></svg></button><h2>Let’s dig into that</h2></div>
-    <p class="lead">Add a little context before you log your mood.</p>
-    <div class="seg glass" id="qSeg" role="tablist" aria-label="How to add context"><button role="tab" data-m="q" class="on">Quick questions</button><button role="tab" data-m="w">Write your own</button></div>
+    <div class="prog" id="qProg" role="progressbar" aria-valuemin="1" aria-valuemax="4"></div>
+    <p class="lead" id="qLead"></p>
     <div id="qWrap"></div>
     <div id="wWrap">
     <div class="note glass"><label for="ck2t">Note</label><textarea id="ck2t" maxlength="1000" placeholder="What’s on your mind today?"></textarea></div>
@@ -418,7 +429,7 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e)
 
 /* ---------- fit to the phone: scale by width, stretch the stage to the full height ---------- */
 function fit(){const st=$("stage"),W=innerWidth,Hh=(window.visualViewport&&visualViewport.height)||innerHeight,wide=W>=700;
- let s,H,top=0;if(wide){s=Math.min((Hh-56)/874,W/402);H=874;top=(Hh-874*s)/2;}else{s=Math.min(W/402,Hh/780);H=Math.max(780,Hh/s);}
+ let s,H,top=0;if(wide){s=Math.min((Hh-56)/874,W/402);H=874;top=(Hh-874*s)/2;}else{s=W/402;H=Hh/s;if(H<660){H=660;s=Hh/660;}}
  st.classList.toggle("frame",wide);st.style.top=top+"px";st.style.height=H+"px";st.style.transform=`translateX(-${201*s}px) scale(${s})`;}
 if(window.visualViewport)visualViewport.addEventListener("resize",()=>fit());
 addEventListener("resize",fit);fit();
@@ -489,7 +500,7 @@ function paintBg(i){const b=bgOf(i);["ck1","ck2"].forEach(id=>$(id).style.backgr
 function toast(m,al,fn){const t=$("toast");t.textContent=m;if(al){const b=document.createElement("button");b.textContent=al;b.onclick=()=>{t.classList.remove("on");fn&&fn();};t.appendChild(b);}t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),al?5500:2600);}
 
 /* tabs, with exit confirmation in the middle of a check-in */
-const CK={i:null,note:"",photo:null,photoCap:"",video:null,voice:null,q:{why:[],energy:null,support:null},mode:"q"};
+const CK={step:0,i:null,note:"",photo:null,photoCap:"",video:null,voice:null,q:{why:[],energy:null,support:null},mode:"q"};
 function midFlow(){return (cur==="ck1"&&CK.i!=null)||cur==="ck2";}
 function askExit(cb,custom){askExit.cb=cb;askExit.mode=custom||null;if(!custom){$("exT").textContent="Exit check-in?";$("exitD").querySelector("p").textContent="Your answers so far won’t be saved.";$("exStay").textContent="Keep going";$("exGo").textContent="Exit check-in";}const d=$("exitD");d.classList.add("on");d.setAttribute("aria-hidden","false");setTimeout(()=>$("exStay").focus({preventScroll:true}),50);}
 function closeExit(){const d=$("exitD");d.classList.remove("on");d.setAttribute("aria-hidden","true");}
@@ -510,7 +521,7 @@ function setMood(i){CK.i=i;$("ck1th").style.left=THUMB(i)+"px";$("ck1l").textCon
  tr.addEventListener("pointerdown",e=>{drag=true;tr.setPointerCapture(e.pointerId);at(e);});
  tr.addEventListener("pointermove",e=>{if(drag)at(e);});const up=()=>drag=false;tr.addEventListener("pointerup",up);tr.addEventListener("pointercancel",up);
  tr.addEventListener("keydown",e=>{const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d){e.preventDefault();setMood(Math.max(0,Math.min(7,(CK.i==null?3:CK.i)+d)));}});})();
-function resetCK(){CK.q={why:[],energy:null,support:null};CK.mode="q";if(typeof renderQ==="function")renderQ();CK.i=null;CK.note="";CK.photo=null;CK.photoCap="";CK.video=null;CK.voice=null;$("ck2t").value="";
+function resetCK(){CK.q={why:[],energy:null,support:null};CK.step=0;if(typeof renderQ==="function")renderQ();CK.i=null;CK.note="";CK.photo=null;CK.photoCap="";CK.video=null;CK.voice=null;$("ck2t").value="";
  $("ck1").classList.remove("picked");$("ck1th").style.left="7px";$("ck1l").textContent="Name how you feel";$("ck1t").setAttribute("aria-valuetext","Not chosen yet");$("ck1i").src="mood/mstart.png";paintBg(null);renderAtt();}
 function greet(){const h=new Date().getHours();return h<5?"Still up?":h<12?"Good morning":h<17?"Good afternoon":h<21?"Good evening":"Good night";}
 function startCheckin(){resetCK();document.querySelector("#ck1 .hd .cap").textContent=greet();go("ck1");}
@@ -523,7 +534,7 @@ function renderAtt(){let h="";
  if(CK.video)h+=`<div class="att"><div class="h"><span>Video attached</span><button id="rpVd">Replace</button></div><div class="vid" style="background:url(${CK.video}) center/cover"><i></i></div></div>`;
  if(CK.voice)h+=`<div class="att" id="vnote"><div class="h"><span>Voice note recorded</span><span style="font-weight:400;color:var(--sub)">0:14</span></div><div class="wave" id="wv">${bars.map(b=>`<i style="height:${b}px"></i>`).join("")}</div><div class="vr"><button id="vPlay">Play</button><button class="g" id="vRe">Record again</button></div><div class="tr"><span class="cap">Sample transcript</span><p>${CK.voice.tr}</p></div></div>`;
  $("ck2m").innerHTML=h;
- const k=$("ck2k");k.style.display=(CK.photo||CK.video||CK.voice||qAny())?"none":"flex";
+ syncDock();
  if($("rpPh"))$("rpPh").onclick=()=>dummy("photo");if($("rpVd"))$("rpVd").onclick=()=>dummy("video");
  if($("vRe"))$("vRe").onclick=()=>{CK.voice={dur:14,tr:VOICE_TR};renderAtt();};
  if($("vPlay"))$("vPlay").onclick=playWave;}
@@ -534,13 +545,12 @@ function shrink(src,cb){const im=new Image();im.onload=()=>{const k=Math.min(1,7
 const DUMMY=["mood/p_morning.jpg","mood/p_tea.jpg","mood/p_park.jpg","mood/river.png"];
 function dummy(kind){const cur=kind==="photo"?CK.photo:CK.video;const pool=DUMMY.filter(p=>p!==cur);const p=pool[Math.floor(Math.random()*pool.length)];
  if(kind==="photo"){CK.photo=p;CK.photoCap="";}else CK.video=p;renderAtt();setTimeout(()=>$("ck2m").scrollIntoView({behavior:"smooth",block:"center"}),60);}
-$("ck2b").onclick=()=>go("ck1");
+$("ck2b").onclick=()=>{if(CK.step>0){CK.step--;renderQ();$("ck2s").scrollTop=0;}else go("ck1");};
 function titleFor(note,i){const t=(note||"").trim().split(/[.!?\n]/)[0].trim();if(t){const w=t.split(/\s+/).slice(0,5).join(" ");return w.charAt(0).toUpperCase()+w.slice(1)+(t.split(/\s+/).length>5?"…":"");}return "A "+MOODS[i].toLowerCase()+" moment";}
 let lastId=null;
 function logEcho(){const note=$("ck2t").value.trim();const e={id:"u"+Date.now(),t:Date.now(),idx:CK.i,title:titleFor(note,CK.i),note,q:qAny()?{why:CK.q.why.slice(),energy:CK.q.energy,support:CK.q.support}:null,photo:CK.photo,photoCap:CK.photoCap,video:CK.video,voice:CK.voice};
  const list=mine();list.push(e);if(!store.set("bloom.entries",list)){e.photo=null;e.video=null;list[list.length-1]=e;store.set("bloom.entries",list);}
  lastId=e.id;resetCK();showDone(e);;}
-$("ck2n").onclick=logEcho;$("ck2k").onclick=logEcho;
 
 /* ---------- 3 · garden ---------- */
 const FPOS=[[-31,565,224,4],[156,417,303,6],[-42,322,329,0],[138,245,297,1],[-78,132,359,7]];
@@ -674,22 +684,30 @@ function showDone(e){const g=allEntries();const days=new Set(g.map(x=>dkey(x.t))
  clearTimeout(window.doneT);window.doneT=setTimeout(()=>{if(cur==="done")go("rel");},10800);}
 $("dGo").onclick=()=>go("rel");
 
-/* ---------- quick questions ---------- */
+/* ---------- quick questions: 4 short steps ---------- */
 const QWHY=["Sleep","Work","Kids","Partner","Health","Money","Time for me","Something else"];
 const QEN=["Drained","Okay","Energized"],QSUP=["Not really","A little","Yes"];
 const qAny=()=>!!(CK.q&&(CK.q.why.length||CK.q.energy||CK.q.support));
 function qSum(q){if(!q)return"";const p=[];if(q.why.length)p.push("Shaped by "+q.why.map(x=>x.toLowerCase()).join(", ").replace(/, ([^,]*)$/," and $1")+".");if(q.energy)p.push("Energy felt "+q.energy.toLowerCase()+".");if(q.support)p.push(q.support==="Yes"?"Feeling supported.":q.support==="A little"?"Feeling a little supported.":"Not feeling very supported.");return p.join(" ");}
-function renderQ(){const ch=(arr,sel,key)=>arr.map(v=>`<button type="button" data-k="${key}" data-v="${v}" aria-pressed="${sel(v)}" class="${sel(v)?"on":""}">${v}</button>`).join("");
- $("qWrap").innerHTML=`<div class="qc glass"><h3>What’s shaping this feeling?</h3><small>Pick any that fit</small><div class="qch">${ch(QWHY,v=>CK.q.why.includes(v),"why")}</div></div>
- <div class="qc glass"><h3>How’s your energy?</h3><div class="qch">${ch(QEN,v=>CK.q.energy===v,"energy")}</div></div>
- <div class="qc glass"><h3>Do you feel supported right now?</h3><div class="qch">${ch(QSUP,v=>CK.q.support===v,"support")}</div></div>`;
- $("qWrap").querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=b.dataset.v;
-  if(k==="why"){const a=CK.q.why,i=a.indexOf(v);i>=0?a.splice(i,1):a.push(v);}else CK.q[k]=CK.q[k]===v?null:v;
-  try{navigator.vibrate&&navigator.vibrate(6)}catch(e){}chime(2+Math.floor(Math.random()*3));renderQ();});
- $("qWrap").style.display=CK.mode==="q"?"block":"none";$("wWrap").style.display=CK.mode==="w"?"block":"none";
- $("qSeg").querySelectorAll("button").forEach(b=>{const on=b.dataset.m===CK.mode;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);});
- const k=$("ck2k");if(k)k.style.display=(CK.photo||CK.video||CK.voice||qAny())?"none":"flex";}
-$("qSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{CK.mode=b.dataset.m;renderQ();$("ck2s").scrollTop=0;});
+const QSTEPS=[{k:"why",q:"What’s shaping this feeling?",lead:"Pick any that fit."},{k:"energy",q:"How’s your energy?",lead:"Choose one."},{k:"support",q:"Do you feel supported right now?",lead:"Choose one."},{k:"own",q:"Anything you’d like to add?",lead:"Optional."}];
+function stepAnswered(){const s=QSTEPS[CK.step].k;return s==="why"?CK.q.why.length>0:s==="own"?!!($("ck2t").value.trim()||CK.photo||CK.video||CK.voice):!!CK.q[s];}
+function syncDock(){const last=CK.step===3;$("ck2n").textContent=last?"Done":"Next";const k=$("ck2k");k.textContent=last?"Skip step":"Skip";k.style.display=stepAnswered()?"none":"flex";}
+function nextStep(){if(CK.step<3){CK.step++;renderQ();$("ck2s").scrollTop=0;}else logEcho();}
+function renderQ(){const st=CK.step||0;
+ $("qProg").innerHTML=QSTEPS.map((_,i)=>`<i class="${i<=st?"on":""}"></i>`).join("");$("qProg").setAttribute("aria-valuenow",st+1);$("qProg").setAttribute("aria-valuetext",`Step ${st+1} of 4`);
+ $("qLead").textContent=`${st+1} of 4 · ${QSTEPS[st].lead}`;
+ const S=QSTEPS[st];const w=$("qWrap"),own=S.k==="own";
+ $("wWrap").style.display=own?"block":"none";
+ if(own){w.innerHTML=`<h3 class="qq qstep">${S.q}</h3>`;}
+ else if(S.k==="why"){w.innerHTML=`<div class="qstep"><h3 class="qq">${S.q}</h3><div class="qch big">${QWHY.map(v=>`<button type="button" data-v="${v}" aria-pressed="${CK.q.why.includes(v)}" class="${CK.q.why.includes(v)?"on":""}">${v}</button>`).join("")}</div></div>`;}
+ else{const arr=S.k==="energy"?QEN:QSUP;w.innerHTML=`<div class="qstep"><h3 class="qq">${S.q}</h3><div class="qopts">${arr.map(v=>`<button type="button" data-v="${v}" aria-pressed="${CK.q[S.k]===v}" class="${CK.q[S.k]===v?"on":""}">${v}</button>`).join("")}</div></div>`;}
+ if(!own)w.querySelectorAll("button").forEach(b=>b.onclick=()=>{const v=b.dataset.v;try{navigator.vibrate&&navigator.vibrate(6)}catch(e){}
+  if(S.k==="why"){const a=CK.q.why,i=a.indexOf(v);i>=0?a.splice(i,1):a.push(v);chime(2+Math.floor(Math.random()*3));w.querySelectorAll("button").forEach(x=>{const on=CK.q.why.includes(x.dataset.v);x.classList.toggle("on",on);x.setAttribute("aria-pressed",on);});syncDock();}
+  else{const was=CK.q[S.k]===v;CK.q[S.k]=was?null:v;chime(2+Math.floor(Math.random()*3));w.querySelectorAll("button").forEach(x=>{const on=CK.q[S.k]===x.dataset.v;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on);});syncDock();
+   if(!was){const at=CK.step;setTimeout(()=>{if(cur==="ck2"&&CK.step===at)nextStep();},320);}}});
+ syncDock();}
+$("ck2n").onclick=nextStep;$("ck2k").onclick=nextStep;
+$("ck2t").addEventListener("input",syncDock);
 renderQ();
 /* ---------- delight ---------- */
 let SND=false;try{SND=localStorage.getItem("bloom.snd")==="1"}catch(e){}
